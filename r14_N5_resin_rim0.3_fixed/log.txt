@@ -113,3 +113,11 @@
 [22:49:18] it 110 beta   16 m_eq 0.941 g (design 0.424) mass 1.368 g | max vM  23.2 MPa (press@57, r 13.3 z 12.2) P-norm  23.7 | grey 0.133 change 0.020 [170s]
 [22:52:07] it 111 beta   16 m_eq 0.936 g (design 0.419) mass 1.368 g | max vM  24.7 MPa (press@36, r 12.1 z 3.7) P-norm  24.3 | grey 0.134 change 0.020 [169s]
 [22:54:56] it 112 beta   16 m_eq 0.940 g (design 0.423) mass 1.369 g | max vM  23.1 MPa (press@57, r 13.3 z 12.2) P-norm  23.4 | grey 0.134 change 0.020 [169s]
+[22:57:22] === r14_N5_resin_rim0.3_fixed: SLA resin from the team's TDS: rho 1.15 g/cc, E 2100 MPa (ASTM D638; ISO 2500), UTS 52 MPa (ASTM; ISO 56) -> allowable 26 MPa (SF 2), nu 0.38 assumed (not in the TDS); 0.3 mm rim skin and min wall; radial press only, N5; rf 1.2 (r07 used 0.8 = 1.6 x grid and never converged); from scratch | optimiser fixes: eta_e 0.5 (stress on the built design, no erosion margin) and rf_rim_r 0.45 (radial filter in the rim band = 3 x h_rim, so rim bands are sized in 0.15 mm steps instead of >= ~1 mm) | Linux-7.0.0-1018-aws-x86_64-with-glibc2.43, 4 cpus
+[22:57:32] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 10s; stress target 23.4 MPa (vM)
+[22:57:32] resuming from iteration 111 (beta 16.0), optimiser state restored
+[22:59:22] it 111 beta   16 m_eq 0.936 g (design 0.419) mass 1.368 g | max vM  24.7 MPa (press@36, r 12.1 z 3.7) P-norm  24.3 | grey 0.134 change 0.020 [110s]
+[23:01:11] it 112 beta   16 m_eq 0.940 g (design 0.423) mass 1.369 g | max vM  23.1 MPa (press@57, r 13.3 z 12.2) P-norm  23.4 | grey 0.134 change 0.020 [109s]
+[23:02:59] it 113 beta   16 m_eq 0.938 g (design 0.421) mass 1.369 g | max vM  23.7 MPa (press@36, r 12.1 z 3.7) P-norm  23.6 | grey 0.134 change 0.020 [108s]
+[23:04:48] it 114 beta   16 m_eq 0.938 g (design 0.421) mass 1.369 g | max vM  23.1 MPa (press@15, r 12.1 z 13.5) P-norm  23.3 | grey 0.134 change 0.020 [109s]
+[23:06:35] it 115 beta   16 m_eq 0.936 g (design 0.419) mass 1.367 g | max vM  23.4 MPa (press@36, r 12.1 z 3.7) P-norm  23.4 | grey 0.134 change 0.020 [107s]
