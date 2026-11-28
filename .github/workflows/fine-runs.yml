@@ -44,8 +44,8 @@ jobs:
       fail-fast: false
       matrix:
         run:
-          - r13_N5_resin_rim0.3_fixed_from_r10   # r11 + optimiser fixes (eta_e 0.5, rf_rim_r 0.45)
-          - r14_N5_resin_rim0.3_fixed            # same, from scratch
+          - r15_N5_resin_rim0.3_fixed_from_r10   # r11 + optimiser fixes (eta_e 0.55, rf_rim_r 0.45)
+          - r16_N5_resin_rim0.3_fixed            # same, from scratch
 
     steps:
       - uses: actions/checkout@v4

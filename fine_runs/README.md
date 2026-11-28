@@ -141,13 +141,19 @@ optimiser resumes from its last save (every 5 iterations), and finished stages a
 | r12_N5_resin_rim0.3 | the same from scratch |
 | r13_N5_resin_rim0.3_fixed_from_r10 | r11 with the two optimiser fixes: `eta_e` 0.5 (analyse the built design, no erosion margin) and `rf_rim_r` 0.45 (radial filter radius in the rim band, 3 × h_rim) |
 | r14_N5_resin_rim0.3_fixed | r13 from scratch |
+| r15_N5_resin_rim0.3_fixed_from_r10 | r13 with `eta_e` 0.55 |
+| r16_N5_resin_rim0.3_fixed | r15 from scratch |
 
 **Optimiser settings that set the minimum feature size and the margin** (see the r11 band study below for why):
 - `rf` — filter radius (mm), isotropic. Minimum member ≈ rf. Keep ≥ ~2.4 × h in the bulk (rf 0.8 on h 0.5 never converged, r07).
 - `rf_rim_r` — radial filter radius inside the rim band (meshed at `h_rim`). 0 = rf. With ~3 × h_rim the
   optimiser can size rim stiffening in h_rim steps; with rf 1.2 it could not make a band thinner than ~1 mm.
-- `eta_e` — 0.5 analyses exactly the built design. The old default 0.6 (robust erosion) checks stress on a
-  thinner design than the one built and weighed, which left ~4 % of I unused on r11.
+- `eta_e` — threshold of the analysed design (built design: 0.5). The old 0.6 checks stress on a design
+  ~0.12 mm per side thinner than the one built and weighed (≈ Δη × filter radius), which left ~4 % of I unused on
+  r11. **It cannot be 0.5:** with no gap the optimiser builds half-dense "grey" members that get stiffness credit in
+  the analysis but sit exactly on the extraction threshold (r13: grey spokes at density 0.50, hub detached at
+  extraction, invalid). Any gap above ~1/beta makes grey unprofitable; 0.55 halves the old gap (and with
+  `rf_rim_r` 0.45 the rim-band gap is ~0.02 mm).
 
 r08 (the same with rf 1.5) was stopped after 190 iterations: the larger filter doubled the optimised material
 (m_eq 1.31 g vs 1.06 g for r02) and peak stress kept spiking 28–45 MPa, so it would not have converged.
