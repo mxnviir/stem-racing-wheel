@@ -145,6 +145,13 @@ optimiser resumes from its last save (every 5 iterations), and finished stages a
 | r16_N5_resin_rim0.3_fixed | r15 from scratch |
 | r17_N5_resin_rim0.3_fixed_from_r11 | r15's settings, warm start from r11's converged spoked wheel |
 | r18_N5_resin_rim0.3_fixed_from_r10_b2 | r15 with the warm start at beta 2 instead of 8 |
+| r19_N5_resin_rim0.3_fixed_s085 | r17's converged design continued with `sigma_target` 22.1 MPa (0.85 × allowable) |
+
+**r17 (fixed optimiser, warm start from r11's spokes): converged at iteration 150, I 173.4 g·mm²** (m_eq 0.872 g,
+mass 1.12 g) — 12 % below r11 (196) and 8 % below the hand-trimmed r11 (188.6), with no hand edits. Full check:
+stress **1.0003 ×** allowable (spoke, r 10.5, mid-width), buckling 2.65, f1 550 Hz; walls ≥ 0.30 mm, no holes.
+Fails the ≤ 1 rule by 0.03 %: the optimiser's 0.5 mm grid reads thin-spoke stress ~10 % low, which the 0.9 target
+used to cover with room to spare only because the old erosion gap added its own margin. r19 continues it at 0.85.
 
 **r18 (from r10 at beta 2): passes** — m_eq 0.986 g (I 196, same as r11), stress 0.87, buckling 4.0, **f1 967 Hz**
 (r11: 574 Hz). Converged at iteration 154. Same inertia as r11 but ~1.7× the first natural frequency.
