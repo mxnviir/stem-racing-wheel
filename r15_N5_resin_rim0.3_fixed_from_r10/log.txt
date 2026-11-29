@@ -99,3 +99,23 @@
 [02:14:12] natural frequencies (Hz): 960, 963, 1159, 1160, 1427, 2274 (rotation 333 Hz)
 [02:14:12] done [329s]
 [02:14:28] === r15_N5_resin_rim0.3_fixed_from_r10 done
+[04:41:53] continuing the optimisation of r15_N5_resin_rim0.3_fixed_from_r10 from its checkpoint
+[04:41:53] === r15_N5_resin_rim0.3_fixed_from_r10: SLA resin from the team's TDS: rho 1.15 g/cc, E 2100 MPa (ASTM D638; ISO 2500), UTS 52 MPa (ASTM; ISO 56) -> allowable 26 MPa (SF 2), nu 0.38 assumed (not in the TDS); 0.3 mm rim skin and min wall; radial press only, N5; rf 1.2 (r07 used 0.8 = 1.6 x grid and never converged); warm start from r10's converged wheel (seeds/r10_final.npz) | optimiser fixes: eta_e 0.55 (stress on a design ~0.06 mm per side thinner than the built one in the bulk, ~0.02 mm in the rim band: half the old robust gap; eta_e 0.5 in r13/r14 let the optimiser build half-dense 'grey' spokes that vanish at extraction and detached the hub) and rf_rim_r 0.45 (radial filter in the rim band = 3 x h_rim, so rim bands are sized in 0.15 mm steps instead of >= ~1 mm) | Linux-7.0.0-1020-azure-x86_64-with-glibc2.43, 4 cpus
+[04:42:03] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 10s; stress target 23.4 MPa (vM)
+[04:42:03] resuming from iteration 84 (beta 16.0), optimiser state restored
+[04:45:25] it  84 beta   16 m_eq 1.052 g (design 0.535) mass 1.458 g | max vM  23.4 MPa (press@0, r 13.9 z 16.9) P-norm  23.4 | grey 0.030 change 0.020 [202s]
+[04:48:47] it  85 beta   16 m_eq 1.052 g (design 0.535) mass 1.458 g | max vM  23.4 MPa (press@36, r 13.9 z 16.9) P-norm  23.4 | grey 0.030 change 0.020 [202s]
+[04:52:09] it  86 beta   16 m_eq 1.052 g (design 0.535) mass 1.457 g | max vM  23.4 MPa (press@0, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [202s]
+[04:55:32] it  87 beta   16 m_eq 1.052 g (design 0.535) mass 1.457 g | max vM  23.4 MPa (press@41, r 13.9 z 16.9) P-norm  23.4 | grey 0.030 change 0.020 [203s]
+[04:58:57] it  88 beta   16 m_eq 1.052 g (design 0.535) mass 1.457 g | max vM  23.4 MPa (press@26, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [205s]
+[05:02:20] it  89 beta   16 m_eq 1.051 g (design 0.534) mass 1.457 g | max vM  23.4 MPa (press@0, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [203s]
+[05:05:44] it  90 beta   16 m_eq 1.051 g (design 0.534) mass 1.458 g | max vM  23.4 MPa (press@31, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [204s]
+[05:09:10] it  91 beta   16 m_eq 1.051 g (design 0.534) mass 1.457 g | max vM  23.4 MPa (press@10, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [206s]
+[05:12:36] it  92 beta   16 m_eq 1.051 g (design 0.534) mass 1.457 g | max vM  23.4 MPa (press@31, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [206s]
+[05:15:57] it  93 beta   16 m_eq 1.051 g (design 0.534) mass 1.457 g | max vM  23.4 MPa (press@10, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [201s]
+[05:19:20] it  94 beta   16 m_eq 1.051 g (design 0.534) mass 1.457 g | max vM  23.4 MPa (press@26, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [203s]
+[05:22:43] it  95 beta   16 m_eq 1.051 g (design 0.534) mass 1.457 g | max vM  23.4 MPa (press@26, r 13.9 z 16.9) P-norm  23.4 | grey 0.030 change 0.020 [203s]
+[05:26:07] it  96 beta   16 m_eq 1.051 g (design 0.534) mass 1.457 g | max vM  23.4 MPa (press@26, r 13.9 z 16.9) P-norm  23.4 | grey 0.030 change 0.020 [204s]
+[05:29:29] it  97 beta   16 m_eq 1.051 g (design 0.534) mass 1.456 g | max vM  23.4 MPa (press@26, r 13.9 z 0.2) P-norm  23.4 | grey 0.030 change 0.020 [202s]
+[05:29:29] converged (m_eq within 0.5 % over 30 iterations)
+[05:29:29] === r15_N5_resin_rim0.3_fixed_from_r10 done
