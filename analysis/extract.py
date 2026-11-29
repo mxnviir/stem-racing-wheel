@@ -98,7 +98,7 @@ def fill_small_voids(phi, axes, s, v_max=2.0):
     return phi, len(small), float(sum(sizes[k - 1] for k in small) * vox)
 
 
-def cavity_holes(phi, axes, s, n=2, d=3.0):
+def cavity_holes(phi, axes, s, n=2, d=3.0, d_min=1.0):
     """Find enclosed cavities (void not connected to the outside) and drill n axial powder holes of
     diameter d from the inner face (z = W) to each cavity, at the cavity's radius. Returns (phi, info)."""
     xs, ys, zs = axes
@@ -116,10 +116,16 @@ def cavity_holes(phi, axes, s, n=2, d=3.0):
         if cav.sum() < 50:
             continue
         r_c = float(np.median(rr[cav]))
-        ztop = float(Z[cav & (np.abs(rr - r_c) < 0.5)].max()) if (cav & (np.abs(rr - r_c) < 0.5)).any() else float(Z[cav].max())
+        # the hole must not cut the rim skin (r16: a dia-3 hole at r 13.52 slotted the 0.3 mm rim, 2.8 x allowable):
+        # keep its outer edge just inside the skin; shrink it to >= d_min, then move it inwards
+        r_out = s["R"] - s.get("t_rim", 0.6) - 0.05
+        d_h = float(np.clip(2 * (r_out - r_c), d_min, d))
+        r_h = min(r_c, r_out - d_h / 2)
+        near = cav & (np.abs(rr - r_h) < max(0.5, d_h / 2))
+        ztop = float(Z[near].max()) if near.any() else float(Z[cav].max())
         depth = s["W"] - ztop + 0.6
-        phi = add_holes(phi, axes, s, n, d, r_c, depth=depth)
-        info.append(dict(r=round(r_c, 2), depth=round(depth, 2), voxels=int(cav.sum())))
+        phi = add_holes(phi, axes, s, n, d_h, r_h, depth=depth)
+        info.append(dict(r=round(r_h, 2), d=round(d_h, 2), depth=round(depth, 2), voxels=int(cav.sum())))
     return phi, info
 
 

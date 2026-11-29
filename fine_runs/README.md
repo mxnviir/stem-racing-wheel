@@ -146,6 +146,14 @@ optimiser resumes from its last save (every 5 iterations), and finished stages a
 | r17_N5_resin_rim0.3_fixed_from_r11 | r15's settings, warm start from r11's converged spoked wheel |
 | r18_N5_resin_rim0.3_fixed_from_r10_b2 | r15 with the warm start at beta 2 instead of 8 |
 
+**r18 (from r10 at beta 2): passes** — m_eq 0.986 g (I 196, same as r11), stress 0.87, buckling 4.0, **f1 967 Hz**
+(r11: 574 Hz). Converged at iteration 154. Same inertia as r11 but ~1.7× the first natural frequency.
+
+**r16 (from scratch): failed the check at 2.8 × allowable — an extraction bug, not the optimiser.** Its design had
+a closed cavity just under the rim (r 13.52); the drain-hole rule drilled a dia-3 hole there, which cut a 14 mm slot
+through the 0.3 mm rim skin. Holes now keep their outer edge inside the skin (shrunk to ≥ 1 mm, then moved
+inwards). r16 also hit the 300-iteration cap unconverged at m_eq ≈ 1.09 g, so it is not a candidate anyway.
+
 **r15 first pass (valid, but stopped early):** m_eq 1.076 g, stress 0.88, buckling 4.2, f1 960 Hz. It was ahead of r11 at
 every iteration (1.052 vs 1.077 g at iteration 83), but the convergence test (m_eq within 0.2 % over 10 iterations)
 fired while it was still improving ~0.03 %/iteration with the design moving at the move limit. r11 got past that
