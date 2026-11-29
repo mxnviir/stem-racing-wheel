@@ -118,47 +118,77 @@ def run_one(spec, smoke=False, verify=True, re_extract=False, continue_opt=False
             if os.path.exists(os.path.join(d, fn)):
                 os.remove(os.path.join(d, fn))
     log(f"=== {name}: {spec.get('note', '')} | {platform.platform()}, {os.cpu_count()} cpus")
-    # 1. optimise (resumes automatically from density.npz)
-    if spec.get("seed") and not os.path.exists(npz) and "optimise" not in summary:
-        import shutil                                       # start from a committed checkpoint of an earlier run
-        shutil.copy(os.path.join(HERE, spec["seed"]), npz)
-        log(f"seeded from {spec['seed']}")
-    if "optimise" not in summary:
-        t0 = time.time()
-        init = os.path.join(HERE, spec["init_from"]) if spec.get("init_from") and not smoke else None
-        w, x, pb, hist = topo.optimise_inertia(topo.Setup(**st), npz, log=log, sigma_target=spec.get("sigma_target"),
-                                               init_from=init, beta0=spec.get("beta0", 1.0) if init else 1.0)
-        converged = len(hist) < st["iters"]                 # topo stops early only when converged
-        summary["optimise"] = dict(iterations=len(hist), converged=converged, final=hist[-1],
-                                   minutes=(time.time() - t0) / 60)
-        if not converged:
-            log(f"WARNING: iteration cap {st['iters']} reached without convergence")
-        json.dump(summary, open(summary_f, "w"), indent=1, default=float)
-    # 2. extract the geometry
-    if "extract" not in summary:
-        summary["extract"] = do_extract(npz, stl, spec.get("t_min", 0.6), spec.get("voxel", 0.15) if not smoke else 0.3, log,
-                                        chamfer=spec.get("chamfer", 0.0))
-        json.dump(summary, open(summary_f, "w"), indent=1, default=float)
-    # 3. full-accuracy verification of the real geometry
-    if summary["extract"].get("loose_bodies", 0):
-        log("design has loose (unattached) bodies -> not a valid wheel; verification skipped. "
-            "Run longer / check the density field.")
-        summary["verify"] = dict(invalid="loose bodies")
-    if verify and "verify" not in summary:
-        import verify_organic
-        s = json.loads(str(np.load(npz, allow_pickle=True)["setup"]))
-        s["chamfer"] = spec.get("chamfer", 0.0)            # press on the flat tread only, between the chamfers
-        h = spec.get("verify_h", 0.6) if not smoke else 1.2
-        n_ang = max(2, int(round(360.0 / s["N"] / spec.get("verify_step_deg", 1.0))))   # rolling sweep
-        log(f"verification: load every {360.0 / s['N'] / n_ang:.2f} deg across the sector ({n_ang} positions)")
-        try:
-            vres = verify_organic.run(stl, s, h=h, h_min=min(0.25, h / 2), n_ang=n_ang if not smoke else 2,
-                                       buckle=3 if not smoke else 0, log=log, modes=not smoke)
-        except Exception as e:                      # record it instead of failing silently
-            import traceback
-            log("verification FAILED: " + repr(e) + "\n" + traceback.format_exc())
-            raise
-        summary["verify"] = vres
+    # calibration: the optimiser's coarse grid misreads peak stress by a location-dependent amount, so the stress
+    # target is set by the full check. If the check lands outside spec["calibrate"] = [lo, hi] (x allowable), the
+    # target is rescaled by the measured error and the optimisation continues from its checkpoint (<= calibrate_loops).
+    cal = summary.setdefault("calibration", dict(loop=0, sigma=spec.get("sigma_target"), history=[]))
+    while True:
+        # 1. optimise (resumes automatically from density.npz)
+        if spec.get("seed") and not os.path.exists(npz) and "optimise" not in summary:
+            import shutil                                       # start from a committed checkpoint of an earlier run
+            shutil.copy(os.path.join(HERE, spec["seed"]), npz)
+            log(f"seeded from {spec['seed']}")
+        if "optimise" not in summary:
+            t0 = time.time()
+            init = os.path.join(HERE, spec["init_from"]) if spec.get("init_from") and not smoke else None
+            if cal["loop"] > 0 and os.path.exists(npz):     # each calibration loop gets its own iteration budget
+                done = len(json.loads(str(np.load(npz, allow_pickle=True)["hist"])))
+                st["iters"] = max(st["iters"], done + spec.get("calibrate_iters", 150))
+            w, x, pb, hist = topo.optimise_inertia(topo.Setup(**st), npz, log=log, sigma_target=cal["sigma"],
+                                                   init_from=init, beta0=spec.get("beta0", 1.0) if init else 1.0)
+            converged = len(hist) < st["iters"]                 # topo stops early only when converged
+            summary["optimise"] = dict(iterations=len(hist), converged=converged, final=hist[-1],
+                                       minutes=(time.time() - t0) / 60)
+            if not converged:
+                log(f"WARNING: iteration cap {st['iters']} reached without convergence")
+            json.dump(summary, open(summary_f, "w"), indent=1, default=float)
+        # 2. extract the geometry
+        if "extract" not in summary:
+            summary["extract"] = do_extract(npz, stl, spec.get("t_min", 0.6), spec.get("voxel", 0.15) if not smoke else 0.3, log,
+                                            chamfer=spec.get("chamfer", 0.0))
+            json.dump(summary, open(summary_f, "w"), indent=1, default=float)
+        # 3. full-accuracy verification of the real geometry
+        if summary["extract"].get("loose_bodies", 0):
+            log("design has loose (unattached) bodies -> not a valid wheel; verification skipped. "
+                "Run longer / check the density field.")
+            summary["verify"] = dict(invalid="loose bodies")
+        if verify and "verify" not in summary:
+            import verify_organic
+            s = json.loads(str(np.load(npz, allow_pickle=True)["setup"]))
+            s["chamfer"] = spec.get("chamfer", 0.0)            # press on the flat tread only, between the chamfers
+            h = spec.get("verify_h", 0.6) if not smoke else 1.2
+            n_ang = max(2, int(round(360.0 / s["N"] / spec.get("verify_step_deg", 1.0))))   # rolling sweep
+            log(f"verification: load every {360.0 / s['N'] / n_ang:.2f} deg across the sector ({n_ang} positions)")
+            try:
+                vres = verify_organic.run(stl, s, h=h, h_min=min(0.25, h / 2), n_ang=n_ang if not smoke else 2,
+                                           buckle=3 if not smoke else 0, log=log, modes=not smoke)
+            except Exception as e:                      # record it instead of failing silently
+                import traceback
+                log("verification FAILED: " + repr(e) + "\n" + traceback.format_exc())
+                raise
+            summary["verify"] = vres
+            json.dump(summary, open(summary_f, "w"), indent=1, default=float)
+        v = summary.get("verify", {})
+        band = spec.get("calibrate")
+        if not (band and verify and not smoke and isinstance(v.get("q_max"), float)):
+            break
+        q = v["q_max"]
+        if band[0] <= q <= band[1] or cal["loop"] >= spec.get("calibrate_loops", 3):
+            if not band[0] <= q <= band[1]:
+                log(f"calibration: {cal['loop']} loops used, check still {q:.3f} x allowable (band {band})")
+            break
+        allow = st.get("strength", 42.0) / 2
+        old = cal["sigma"] or 0.9 * allow
+        new = min(allow, old * min(1.15, max(0.8, 0.5 * (band[0] + band[1]) / q)))
+        cal["history"].append(dict(loop=cal["loop"], sigma=old, q_max=q, m_eq_g=v.get("m_eq_g")))
+        cal.update(loop=cal["loop"] + 1, sigma=new)
+        log(f"calibration {cal['loop']}: full check {q:.3f} x allowable is outside {band} -> stress target "
+            f"{old:.2f} -> {new:.2f} MPa; continuing the optimisation from its checkpoint")
+        for k in ("optimise", "extract", "verify"):
+            summary.pop(k, None)
+        for fn in ("wheel.stl", "wheel.png"):
+            if os.path.exists(os.path.join(d, fn)):
+                os.remove(os.path.join(d, fn))
         json.dump(summary, open(summary_f, "w"), indent=1, default=float)
     # 4. render
     png = os.path.join(d, "wheel.png")

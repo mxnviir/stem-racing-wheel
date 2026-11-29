@@ -146,6 +146,18 @@ optimiser resumes from its last save (every 5 iterations), and finished stages a
 | r17_N5_resin_rim0.3_fixed_from_r11 | r15's settings, warm start from r11's converged spoked wheel |
 | r18_N5_resin_rim0.3_fixed_from_r10_b2 | r15 with the warm start at beta 2 instead of 8 |
 | r19_N5_resin_rim0.3_fixed_s085 | r17's converged design continued with `sigma_target` 22.1 MPa (0.85 × allowable) |
+| r20_N5_resin_rim0.3_cal_from_r11 | r17's recipe + `rim_filter_depth` 1.2 + `calibrate` [0.90, 0.99] |
+| r21_N5_resin_rim0.3_cal_from_r17 | the same, continuing r17's converged design |
+
+**r19: converged (m_eq 0.895 g in the optimiser) but checked at 1.032 ×** — worse than r17 at a lower target. The
+peak moved to the spoke-to-centre-ring junction (r 12.2, mid-width): the fine radial rim filter reached 2.5 mm under
+the skin, deep enough to let that junction form a sharp notch the 0.5 mm grid cannot resolve, and the grid error is
+location-dependent, so hand-picking the target does not converge. Two changes:
+- `rim_filter_depth` — apply `rf_rim_r` only within this depth under the skin (1.2 mm: the edge bands need < 1 mm).
+- `calibrate: [lo, hi]` — after each full check outside the band, the stress target is rescaled by the measured
+  error (× mid-band / q, step limited to 0.8–1.15, ≤ allowable) and the optimisation continues from its checkpoint
+  (`calibrate_loops` 3, `calibrate_iters` 150 more iterations each). History in `summary.json["calibration"]`.
+  The trusted P2 check sets the margin, both ways: it also uses up margin a design leaves unused (r11: 0.81).
 
 **r17 (fixed optimiser, warm start from r11's spokes): converged at iteration 150, I 173.4 g·mm²** (m_eq 0.872 g,
 mass 1.12 g) — 12 % below r11 (196) and 8 % below the hand-trimmed r11 (188.6), with no hand edits. Full check:

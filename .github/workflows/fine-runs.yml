@@ -48,11 +48,8 @@ jobs:
       fail-fast: false
       matrix:
         run:
-          - r15_N5_resin_rim0.3_fixed_from_r10   # r11 + optimiser fixes (eta_e 0.55, rf_rim_r 0.45)
-          - r16_N5_resin_rim0.3_fixed            # same, from scratch
-          - r17_N5_resin_rim0.3_fixed_from_r11   # fixes, warm start from r11's spoked design
-          - r18_N5_resin_rim0.3_fixed_from_r10_b2  # fixes, warm start from r10 at beta 2
-          - r19_N5_resin_rim0.3_fixed_s085       # r17 continued with the stress target 0.85 x allowable
+          - r20_N5_resin_rim0.3_cal_from_r11   # r17 recipe + shallow rim filter + stress-target calibration
+          - r21_N5_resin_rim0.3_cal_from_r17   # same, continuing r17's converged design
 
     steps:
       - uses: actions/checkout@v4

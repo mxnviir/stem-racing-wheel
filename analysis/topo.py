@@ -57,6 +57,9 @@ class Setup:
     rf: float = 1.2                          # filter radius, mm (~2 x minimum wall keeps features >= t_min)
     rf_rim_r: float = 0.0                    # radial filter radius inside the rim band (finely meshed), mm; 0 = rf.
                                              # Lets the rim thicken in h_rim steps instead of >= ~rf-sized lumps
+    rim_filter_depth: float = 0.0            # depth under the skin where rf_rim_r applies, mm; 0 = the whole rim band.
+                                             # Keep it shallow (~1.2): deeper, it lets spoke-to-ring junctions form
+                                             # sharp notches the 0.5 mm grid cannot resolve (r19: 1.03 x at r 12.2)
     F: float = 20.0                          # handling load, N
     edge: float = 3.0                        # edge band width, mm
     n_phi: int = 3                           # load angles per sector
@@ -259,7 +262,8 @@ class Wheel:
         a, b = pairs[:, 0], pairs[:, 1]
         d2 = ((self.cent[:, a] - self.cent[:, b])**2).sum(0)
         if s.rf_rim_r > 0:
-            rim = self.rc > s.R - s.t_rim - s.rim_zone                   # receiving element in the rim band
+            depth = s.rim_filter_depth if s.rim_filter_depth > 0 else s.rim_zone
+            rim = self.rc > s.R - s.t_rim - min(depth, s.rim_zone)          # receiving element near the skin
             dr2 = (self.rc[a] - self.rc[b])**2
             rest2 = np.maximum(d2 - dr2, 0.0)
             rr = np.where(rim, s.rf_rim_r, s.rf)
