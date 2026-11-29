@@ -143,6 +143,8 @@ optimiser resumes from its last save (every 5 iterations), and finished stages a
 | r14_N5_resin_rim0.3_fixed | r13 from scratch |
 | r15_N5_resin_rim0.3_fixed_from_r10 | r13 with `eta_e` 0.55 |
 | r16_N5_resin_rim0.3_fixed | r15 from scratch |
+| r17_N5_resin_rim0.3_fixed_from_r11 | r15's settings, warm start from r11's converged spoked wheel |
+| r18_N5_resin_rim0.3_fixed_from_r10_b2 | r15 with the warm start at beta 2 instead of 8 |
 
 **r15 first pass (valid, but stopped early):** m_eq 1.076 g, stress 0.88, buckling 4.2, f1 960 Hz. It was ahead of r11 at
 every iteration (1.052 vs 1.077 g at iteration 83), but the convergence test (m_eq within 0.2 % over 10 iterations)
@@ -150,6 +152,13 @@ fired while it was still improving ~0.03 %/iteration with the design moving at t
 point only because it was still falling faster there, and kept improving to 0.98 g. The test is now m_eq within
 0.5 % over 30 iterations at full sharpness (`conv_window`, `conv_tol`), and `--continue-opt` / the workflow's
 `continue_opt` input resumes a stopped optimisation from its checkpoint.
+
+**r15 continued** with the new test: converged at iteration 97, m_eq 1.051 g — a real optimum, but of another
+layout. The rim fix works (edge bands 0.29 mm instead of r11's 1.06, plus 0.15 mm thickening where needed), but r15
+kept r10's solid web (m_eq 0.103 g between r 7 and 11 mm vs 0.025 g for r11's spokes). r11 broke the web into
+spokes only because its old, conservative stress measure made the warm start look 2× overloaded (45 MPa) and it
+churned; r15 started on target (22.9 MPa) and a gradient method at beta 8–16 does not open holes in a solid plate
+that works. r17 / r18 test the layout question separately from the sizing fixes.
 
 **Optimiser settings that set the minimum feature size and the margin** (see the r11 band study below for why):
 - `rf` — filter radius (mm), isotropic. Minimum member ≈ rf. Keep ≥ ~2.4 × h in the bulk (rf 0.8 on h 0.5 never converged, r07).

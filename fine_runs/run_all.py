@@ -105,8 +105,11 @@ def run_one(spec, smoke=False, verify=True, re_extract=False, continue_opt=False
         summary = dict(name=name, spec=spec)
     summary["spec"] = spec
     if continue_opt and "optimise" in summary:           # resume the optimiser from its saved state (e.g. after
-        summary.pop("optimise")                          # a premature convergence stop); redo everything after it
-        re_extract = True
+        for k in ("optimise", "extract", "verify"):      # a premature convergence stop); redo everything after it
+            summary.pop(k, None)
+        for fn in ("wheel.stl", "wheel.png"):
+            if os.path.exists(os.path.join(d, fn)):
+                os.remove(os.path.join(d, fn))
         log(f"continuing the optimisation of {name} from its checkpoint")
     if re_extract and "optimise" in summary:             # redo extract + verify + render from the saved design
         for k in ("extract", "verify"):
