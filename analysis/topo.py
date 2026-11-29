@@ -70,6 +70,9 @@ class Setup:
     meq_cap: float = 0.0                     # cap on the design material's m_eq = I / R^2 (g)
     frac: float = 0.25                       # initial density
     iters: int = 160
+    conv_window: int = 30                    # convergence: m_eq range over the last conv_window iterations
+    conv_tol: float = 0.005                  # (all at beta 16) below conv_tol, and peak stress within 5 % of target.
+                                             # 0.2 % over 10 iterations stopped r15 while it was still improving
     lcs: tuple = ("press", "press_e0", "press_eW", "pinch", "pinch_e0", "lip0", "lipW")
     lc_scale: dict = field(default_factory=dict)   # optional per-load-case force factor, e.g. {"lip0": 0.25}
 
@@ -653,10 +656,11 @@ def optimise_inertia(s: Setup, out="topo_inertia.npz", log=print, sigma_target=N
         log(f"it {it:3d} beta {beta:4.0f} m_eq {I_b / s.R**2:.3f} g (design {Iw / s.R**2:.3f}) mass {m_b:.3f} g | "
             f"max vM {true_max:5.1f} MPa ({w.lc_names[jw[2]]}, r {w.rc[jw[0]]:.1f} z {w.zc[jw[0]]:.1f}) "
             f"P-norm {G:5.1f} | grey {grey:.3f} change {change:.3f} [{time.time()-t1:.0f}s]")
-        if beta >= 16 and len(hist) > 20:                               # converged: m_eq flat, stress on target
-            m10 = [h["meq"] for h in hist[-10:]]
-            if (max(m10) - min(m10)) / m10[-1] < 0.002 and abs(true_max / sigma_target - 1) < 0.05:
-                log("converged"); break
+        nw = s.conv_window                                              # converged: m_eq flat over a long
+        if len(hist) >= nw and all(h["beta"] >= 16 for h in hist[-nw:]):   # window at full sharpness, stress
+            mw = [h["meq"] for h in hist[-nw:]]                          # on target (r15 stopped at 0.2 % / 10
+            if (max(mw) - min(mw)) / mw[-1] < s.conv_tol and abs(true_max / sigma_target - 1) < 0.05:
+                log(f"converged (m_eq within {100 * s.conv_tol:.1f} % over {nw} iterations)"); break
         if it % 5 == 0:
             np.savez_compressed(out, x=x, rho=pb, rho_e=pe, beta=beta, setup=json.dumps(asdict(s), default=list),
                                 r=w.r, z=w.z, nt=w.nt, hist=json.dumps(hist),

@@ -144,6 +144,13 @@ optimiser resumes from its last save (every 5 iterations), and finished stages a
 | r15_N5_resin_rim0.3_fixed_from_r10 | r13 with `eta_e` 0.55 |
 | r16_N5_resin_rim0.3_fixed | r15 from scratch |
 
+**r15 first pass (valid, but stopped early):** m_eq 1.076 g, stress 0.88, buckling 4.2, f1 960 Hz. It was ahead of r11 at
+every iteration (1.052 vs 1.077 g at iteration 83), but the convergence test (m_eq within 0.2 % over 10 iterations)
+fired while it was still improving ~0.03 %/iteration with the design moving at the move limit. r11 got past that
+point only because it was still falling faster there, and kept improving to 0.98 g. The test is now m_eq within
+0.5 % over 30 iterations at full sharpness (`conv_window`, `conv_tol`), and `--continue-opt` / the workflow's
+`continue_opt` input resumes a stopped optimisation from its checkpoint.
+
 **Optimiser settings that set the minimum feature size and the margin** (see the r11 band study below for why):
 - `rf` — filter radius (mm), isotropic. Minimum member ≈ rf. Keep ≥ ~2.4 × h in the bulk (rf 0.8 on h 0.5 never converged, r07).
 - `rf_rim_r` — radial filter radius inside the rim band (meshed at `h_rim`). 0 = rf. With ~3 × h_rim the

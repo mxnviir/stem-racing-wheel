@@ -11,6 +11,7 @@ the script can be stopped and restarted at any time.
     python run_all.py --smoke         # 2-minute install check on a very coarse grid
     python run_all.py --no-verify     # optimise + extract only
     python run_all.py r11 --re-extract   # redo extract + verify of a finished optimisation
+    python run_all.py r15 --continue-opt # resume a finished optimisation from its checkpoint, then redo the rest
 """
 import sys, os, json, time, traceback, platform
 import numpy as np
@@ -86,7 +87,7 @@ def render(stl, png, title):
     f.suptitle(title, fontsize=10); f.tight_layout(); f.savefig(png, dpi=120); plt.close(f)
 
 
-def run_one(spec, smoke=False, verify=True, re_extract=False):
+def run_one(spec, smoke=False, verify=True, re_extract=False, continue_opt=False):
     name = spec["name"] + ("_smoke" if smoke else "")
     d = os.path.join(RESULTS, name); os.makedirs(d, exist_ok=True)
     log = log_to(os.path.join(d, "log.txt"))
@@ -103,6 +104,10 @@ def run_one(spec, smoke=False, verify=True, re_extract=False):
         print(f"settings of {name} changed since the saved checkpoint -> old results moved to {old_dir}, starting fresh")
         summary = dict(name=name, spec=spec)
     summary["spec"] = spec
+    if continue_opt and "optimise" in summary:           # resume the optimiser from its saved state (e.g. after
+        summary.pop("optimise")                          # a premature convergence stop); redo everything after it
+        re_extract = True
+        log(f"continuing the optimisation of {name} from its checkpoint")
     if re_extract and "optimise" in summary:             # redo extract + verify + render from the saved design
         for k in ("extract", "verify"):
             summary.pop(k, None)
@@ -189,6 +194,7 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     smoke, verify = "--smoke" in sys.argv, "--no-verify" not in sys.argv
     re_extract = "--re-extract" in sys.argv
+    continue_opt = "--continue-opt" in sys.argv
     if "--reference" in sys.argv:          # install check of the verification stage on a shipped STL
         import shutil
         ref = os.path.join(HERE, "reference")
@@ -216,7 +222,7 @@ if __name__ == "__main__":
         if args and not any(spec["name"].startswith(a) for a in args):
             continue
         try:
-            run_one(spec, smoke=smoke, verify=verify, re_extract=re_extract)
+            run_one(spec, smoke=smoke, verify=verify, re_extract=re_extract, continue_opt=continue_opt)
         except Exception:
             traceback.print_exc()
             failed.append(spec["name"])
