@@ -45,6 +45,37 @@ def mesh_stl(stl, h=0.6, h_min=0.25, angle=40):
         return _mesh_stl(f, h, h_min, angle, reparam=False)
 
 
+def mesh_step(step, h=0.6, h_min=0.25):
+    """Tet mesh of a STEP solid: gmsh meshes the exact CAD surfaces (no STL faceting or reparametrisation)."""
+    import gmsh
+    gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0)
+    gmsh.model.occ.importShapes(step)
+    gmsh.model.occ.synchronize()
+    gmsh.option.setNumber("Mesh.MeshSizeMax", h)
+    gmsh.option.setNumber("Mesh.MeshSizeMin", h_min)
+    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 12)       # >= 12 elements per 2*pi of curvature
+    gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 0)
+    gmsh.option.setNumber("Mesh.Algorithm", 6)
+    gmsh.option.setNumber("Mesh.Optimize", 1)
+    for alg in (10, 1, 4):
+        try:
+            gmsh.option.setNumber("Mesh.Algorithm3D", alg)
+            gmsh.model.mesh.generate(3)
+            break
+        except Exception:
+            gmsh.model.mesh.clear()
+            if alg == 4:
+                gmsh.finalize(); raise
+    nt, xyz, _ = gmsh.model.mesh.getNodes()
+    et, _, en = gmsh.model.mesh.getElements(3)
+    T = np.array(en[list(et).index(4)], np.int64).reshape(-1, 4)
+    idx = np.full(int(nt.max()) + 1, -1); idx[nt.astype(int)] = np.arange(len(nt))
+    P = xyz.reshape(-1, 3).T; T = idx[T].T
+    u = np.unique(T); rm = np.full(P.shape[1], -1); rm[u] = np.arange(len(u))
+    gmsh.finalize()
+    return P[:, u].copy(), rm[T].copy()
+
+
 def _mesh_stl(stl, h, h_min, angle, reparam):
     import gmsh
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0)
@@ -141,7 +172,7 @@ def loads(m, s, n_ang=6):
 def run(stl, setup, h=0.6, h_min=0.25, n_ang=6, buckle=3, log=print, modes=True):
     s = setup
     t0 = time.time()
-    P, T = mesh_stl(stl, h, h_min)
+    P, T = (mesh_step if str(stl).lower().endswith((".step", ".stp")) else mesh_stl)(stl, h, h_min)
     mat = (Material(s.get("material", "material"), s["E"], s["nu"], s["rho"], s.get("strength", 42.0))
            if "E" in s else PA12_SLS)
     allow = mat.strength / 2
