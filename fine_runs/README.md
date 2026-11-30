@@ -377,15 +377,16 @@ How it works (decisions taken with the team: smooth spline surfaces, exact 5-fol
 3. Fuse, 0.3 mm fillets on every edge where the plate meets the revolved body, STEP export.
 4. Mass properties from a fine triangulation (OCC's default volume integration was 7 % low on these surfaces).
 
-**r20 result** (`results_verified/r20_N5_resin_rim0.3_cal_from_r11_pass1/cad/`):
+**r20 result** (`results_verified/r20_N5_resin_rim0.3_cal_from_r11_pass1/cad/`, 22 root fillets of 0.3 mm, valid solid):
 
 | | mass | I (g·mm²) | stress / allowable | buckling | f1 |
 |---|---|---|---|---|---|
 | optimised (STL) | 1.13 g | 175.4 | 0.90 | 2.9 | 573 Hz |
-| **STEP, as machined** | 1.199 g | 181.6 | **0.84** | 4.4 | 788 Hz |
-| STEP, as printed (+0.05 mm OD) | 1.287 g | 199.1 | — | — | — |
+| **STEP, 1.0 mm plate, as machined** (`cad/`) | 1.136 g | **174.5** | **0.82** | 3.0 | 611 Hz |
+| STEP, 1.0 mm plate, as printed (+0.05 mm OD) | 1.224 g | 192.0 | — | — | — |
+| STEP, 1.26 mm plate, as machined (`cad_plate1.26/`) | 1.199 g | 181.6 | 0.84 | 4.4 | 788 Hz |
 
-Geometry vs the optimised STL: median 0.002 mm, 99 % within 0.23 mm. 1.2 % of the volume (small non-axisymmetric
+Geometry vs the optimised STL: median 0.002 mm, 99 % within 0.14 mm (1.0 mm plate; 0.23 mm with the 1.26 mm plate). 1.2 % of the volume (small non-axisymmetric
 pads under the rim, m_eq 0.012 g) is neither revolved nor plate and is dropped. The CAD plate is a uniform 1.26 mm
 (iso-line of the thickest plate column) vs ~1.0 mm in most of the optimised plate: +3.5 % I, more stress margin. **Decision (2026-11-30): use the typical ~1.0 mm plate** (`plate=median`, now the default); the 1.26 mm
 variant above is `plate=max`. With `median`, the ring's deep part (same z band as the plate) is built as part of the
