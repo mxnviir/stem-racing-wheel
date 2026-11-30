@@ -131,3 +131,95 @@
 [03:44:06] natural frequencies (Hz): 573, 577, 935, 1115, 1117, 1516 (rotation 333 Hz)
 [03:44:06] done [301s]
 [03:44:22] === r20_N5_resin_rim0.3_cal_from_r11 done
+[05:31:33] continuing the optimisation of r20_N5_resin_rim0.3_cal_from_r11 from its checkpoint
+[05:31:33] === r20_N5_resin_rim0.3_cal_from_r11: SLA resin from the team's TDS: rho 1.15 g/cc, E 2100 MPa (ASTM D638; ISO 2500), UTS 52 MPa (ASTM; ISO 56) -> allowable 26 MPa (SF 2), nu 0.38 assumed (not in the TDS); 0.3 mm rim skin and min wall; radial press only, N5; rf 1.2 (r07 used 0.8 = 1.6 x grid and never converged); warm start from r11's converged spoked wheel (seeds/r11_final.npz): can the fixed optimiser re-size r11's layout (thin rim bands) by itself | optimiser fixes: eta_e 0.55 (stress on a design ~0.06 mm per side thinner than the built one in the bulk, ~0.02 mm in the rim band: half the old robust gap; eta_e 0.5 in r13/r14 let the optimiser build half-dense 'grey' spokes that vanish at extraction and detached the hub) and rf_rim_r 0.45 (radial filter in the rim band = 3 x h_rim, so rim bands are sized in 0.15 mm steps instead of >= ~1 mm) | rim_filter_depth 1.2 (fine radial filter only in the 1.2 mm under the skin) | calibrate [0.90, 0.99]: the full check sets the stress target (rescale + continue, <= 3 loops) | Linux-7.0.0-1020-azure-x86_64-with-glibc2.43, 4 cpus
+[05:31:44] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 11s; stress target 24.6 MPa (vM)
+[05:31:44] resuming from iteration 100 (beta 16.0), optimiser state restored
+[05:35:11] it 100 beta   16 m_eq 0.890 g (design 0.373) mass 1.151 g | max vM  24.2 MPa (press@10, r 13.4 z 7.8) P-norm  24.0 | grey 0.010 change 0.020 [207s]
+[05:38:34] it 101 beta   16 m_eq 0.885 g (design 0.368) mass 1.144 g | max vM  25.5 MPa (press@10, r 13.4 z 7.8) P-norm  25.1 | grey 0.010 change 0.020 [203s]
+[05:42:01] it 102 beta   16 m_eq 0.886 g (design 0.369) mass 1.146 g | max vM  24.7 MPa (press@10, r 13.4 z 9.3) P-norm  24.7 | grey 0.010 change 0.020 [206s]
+[05:45:27] it 103 beta   16 m_eq 0.887 g (design 0.370) mass 1.147 g | max vM  23.9 MPa (press@10, r 13.4 z 7.8) P-norm  24.2 | grey 0.010 change 0.020 [206s]
+[05:48:51] it 104 beta   16 m_eq 0.883 g (design 0.366) mass 1.141 g | max vM  25.0 MPa (press@10, r 13.4 z 7.8) P-norm  24.8 | grey 0.010 change 0.020 [205s]
+[05:52:15] it 105 beta   16 m_eq 0.884 g (design 0.367) mass 1.143 g | max vM  24.2 MPa (press@10, r 13.4 z 7.8) P-norm  24.4 | grey 0.009 change 0.020 [204s]
+[05:55:39] it 106 beta   16 m_eq 0.882 g (design 0.365) mass 1.140 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [203s]
+[05:59:03] it 107 beta   16 m_eq 0.882 g (design 0.365) mass 1.140 g | max vM  24.4 MPa (press@10, r 13.4 z 7.8) P-norm  24.5 | grey 0.009 change 0.020 [204s]
+[06:02:28] it 108 beta   16 m_eq 0.881 g (design 0.364) mass 1.139 g | max vM  24.5 MPa (press@10, r 13.4 z 7.8) P-norm  24.5 | grey 0.009 change 0.020 [205s]
+[06:05:53] it 109 beta   16 m_eq 0.881 g (design 0.363) mass 1.138 g | max vM  24.5 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [205s]
+[06:09:20] it 110 beta   16 m_eq 0.880 g (design 0.363) mass 1.137 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[06:12:44] it 111 beta   16 m_eq 0.880 g (design 0.363) mass 1.137 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [204s]
+[06:16:10] it 112 beta   16 m_eq 0.879 g (design 0.362) mass 1.137 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [205s]
+[06:19:36] it 113 beta   16 m_eq 0.879 g (design 0.362) mass 1.137 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[06:23:03] it 114 beta   16 m_eq 0.879 g (design 0.362) mass 1.136 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[06:26:31] it 115 beta   16 m_eq 0.879 g (design 0.362) mass 1.136 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [208s]
+[06:29:59] it 116 beta   16 m_eq 0.878 g (design 0.361) mass 1.136 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[06:33:25] it 117 beta   16 m_eq 0.878 g (design 0.361) mass 1.136 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [206s]
+[06:36:51] it 118 beta   16 m_eq 0.878 g (design 0.361) mass 1.136 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [206s]
+[06:40:16] it 119 beta   16 m_eq 0.878 g (design 0.361) mass 1.135 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [205s]
+[06:43:43] it 120 beta   16 m_eq 0.878 g (design 0.361) mass 1.135 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[06:47:09] it 121 beta   16 m_eq 0.877 g (design 0.360) mass 1.135 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[06:50:34] it 122 beta   16 m_eq 0.877 g (design 0.360) mass 1.135 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [205s]
+[06:53:59] it 123 beta   16 m_eq 0.877 g (design 0.360) mass 1.135 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [204s]
+[06:57:23] it 124 beta   16 m_eq 0.877 g (design 0.360) mass 1.135 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [205s]
+[07:00:47] it 125 beta   16 m_eq 0.877 g (design 0.360) mass 1.135 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [204s]
+[07:04:16] it 126 beta   16 m_eq 0.877 g (design 0.360) mass 1.135 g | max vM  24.5 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [208s]
+[07:07:44] it 127 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [208s]
+[07:11:13] it 128 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.5 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [209s]
+[07:14:41] it 129 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [208s]
+[07:18:10] it 130 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [209s]
+[07:21:35] it 131 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [205s]
+[07:25:00] it 132 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [206s]
+[07:28:27] it 133 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[07:31:53] it 134 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [206s]
+[07:35:18] it 135 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [205s]
+[07:38:45] it 136 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[07:42:12] it 137 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [207s]
+[07:45:38] it 138 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [206s]
+[07:49:06] it 139 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 7.8) P-norm  24.6 | grey 0.009 change 0.020 [209s]
+[07:49:06] converged (m_eq within 0.5 % over 30 iterations)
+[07:49:14] min-wall rule added 0.000 g (OK)
+[07:50:14] extract: {'triangles': 1015512, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 980.6127448489864, 'mass_g': 1.1277046565763342, 'min_wall_added_g': 0.0, 'wall_p1_mm': 0.3010182366389208, 'wall_median_mm': 0.3228544982975545, 'holes': None}
+[07:50:14] verification: load every 1.00 deg across the sector (72 positions)
+[07:51:20] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[07:51:20] mesh: 20863 nodes, 65166 tets, 379875 dof [66s]; mass 1.115 g, m_eq 0.868 g (wheel only, no bearings)
+[07:53:10] stress: q_max 1.006 (press@70); next: press@69 1.01, press@71 0.99, press@68 0.99, press@67 0.97, press@38 0.95
+[07:53:10] running stiffness 2.26..5.10 um/N over the sector (spoke-passing ripple 81 %)
+[07:54:19] buckling press@70: lambda_1 = 2.73
+[07:55:38] buckling press@69: lambda_1 = 2.75
+[07:56:48] buckling press@71: lambda_1 = 2.71
+[07:57:22] natural frequencies (Hz): 575, 579, 936, 1089, 1091, 1425 (rotation 333 Hz)
+[07:57:22] done [428s]
+[07:57:22] calibration 2: full check 1.006 x allowable is outside [0.9, 0.99] -> stress target 24.58 -> 23.09 MPa; continuing the optimisation from its checkpoint
+[07:57:33] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 11s; stress target 23.1 MPa (vM)
+[07:57:33] resuming from iteration 140 (beta 16.0), optimiser state restored
+[08:04:42] it 140 beta   16 m_eq 0.876 g (design 0.359) mass 1.134 g | max vM  24.6 MPa (press@10, r 13.4 z 9.3) P-norm  24.6 | grey 0.009 change 0.020 [429s]
+[08:10:14] it 141 beta   16 m_eq 0.883 g (design 0.366) mass 1.145 g | max vM  23.9 MPa (press@26, r 13.4 z 9.3) P-norm  24.1 | grey 0.011 change 0.020 [331s]
+[08:15:38] it 142 beta   16 m_eq 0.890 g (design 0.373) mass 1.157 g | max vM  23.9 MPa (press@26, r 13.4 z 9.3) P-norm  23.9 | grey 0.012 change 0.020 [324s]
+[08:20:58] it 143 beta   16 m_eq 0.899 g (design 0.382) mass 1.170 g | max vM  23.8 MPa (press@26, r 13.4 z 9.3) P-norm  23.7 | grey 0.014 change 0.020 [319s]
+[08:26:19] it 144 beta   16 m_eq 0.910 g (design 0.393) mass 1.186 g | max vM  23.5 MPa (press@26, r 13.4 z 9.3) P-norm  23.6 | grey 0.017 change 0.020 [322s]
+[08:31:36] it 145 beta   16 m_eq 0.923 g (design 0.406) mass 1.205 g | max vM  23.0 MPa (press@26, r 13.4 z 7.8) P-norm  23.2 | grey 0.019 change 0.020 [316s]
+[08:36:59] it 146 beta   16 m_eq 0.937 g (design 0.420) mass 1.226 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.022 change 0.020 [324s]
+[08:42:16] it 147 beta   16 m_eq 0.923 g (design 0.406) mass 1.209 g | max vM  23.2 MPa (press@10, r 13.4 z 9.3) P-norm  23.2 | grey 0.019 change 0.020 [317s]
+[08:47:36] it 148 beta   16 m_eq 0.920 g (design 0.403) mass 1.206 g | max vM  23.2 MPa (press@26, r 13.4 z 7.8) P-norm  23.2 | grey 0.018 change 0.020 [319s]
+[08:52:53] it 149 beta   16 m_eq 0.918 g (design 0.401) mass 1.205 g | max vM  22.7 MPa (press@26, r 13.4 z 7.8) P-norm  22.9 | grey 0.017 change 0.020 [317s]
+[08:58:09] it 150 beta   16 m_eq 0.904 g (design 0.387) mass 1.183 g | max vM  23.4 MPa (press@10, r 13.4 z 9.3) P-norm  23.3 | grey 0.014 change 0.020 [316s]
+[09:03:26] it 151 beta   16 m_eq 0.907 g (design 0.390) mass 1.188 g | max vM  23.1 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.014 change 0.020 [317s]
+[09:08:44] it 152 beta   16 m_eq 0.904 g (design 0.387) mass 1.184 g | max vM  23.1 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.013 change 0.020 [318s]
+[09:13:59] it 153 beta   16 m_eq 0.903 g (design 0.386) mass 1.183 g | max vM  23.1 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.013 change 0.020 [315s]
+[09:19:18] it 154 beta   16 m_eq 0.904 g (design 0.387) mass 1.183 g | max vM  23.2 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.012 change 0.020 [319s]
+[09:24:36] it 155 beta   16 m_eq 0.904 g (design 0.387) mass 1.183 g | max vM  23.1 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.012 change 0.020 [318s]
+[09:29:55] it 156 beta   16 m_eq 0.904 g (design 0.387) mass 1.182 g | max vM  23.1 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.012 change 0.020 [319s]
+[09:35:14] it 157 beta   16 m_eq 0.903 g (design 0.386) mass 1.180 g | max vM  23.1 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.012 change 0.020 [318s]
+[09:40:33] it 158 beta   16 m_eq 0.902 g (design 0.385) mass 1.177 g | max vM  23.0 MPa (press@26, r 13.4 z 9.3) P-norm  23.0 | grey 0.011 change 0.020 [319s]
+[09:45:59] it 159 beta   16 m_eq 0.900 g (design 0.383) mass 1.173 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.011 change 0.020 [326s]
+[09:51:22] it 160 beta   16 m_eq 0.900 g (design 0.383) mass 1.173 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.011 change 0.020 [322s]
+[09:56:40] it 161 beta   16 m_eq 0.900 g (design 0.383) mass 1.174 g | max vM  23.2 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.011 change 0.020 [318s]
+[10:01:53] it 162 beta   16 m_eq 0.902 g (design 0.385) mass 1.176 g | max vM  23.1 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.011 change 0.020 [313s]
+[10:07:08] it 163 beta   16 m_eq 0.902 g (design 0.385) mass 1.176 g | max vM  23.0 MPa (press@26, r 13.4 z 7.8) P-norm  23.1 | grey 0.011 change 0.020 [315s]
+[10:12:20] it 164 beta   16 m_eq 0.901 g (design 0.384) mass 1.174 g | max vM  23.0 MPa (press@26, r 13.4 z 9.3) P-norm  23.0 | grey 0.010 change 0.020 [312s]
+[10:17:35] it 165 beta   16 m_eq 0.899 g (design 0.382) mass 1.171 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.010 change 0.020 [315s]
+[10:22:49] it 166 beta   16 m_eq 0.899 g (design 0.382) mass 1.170 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.010 change 0.020 [314s]
+[10:28:04] it 167 beta   16 m_eq 0.899 g (design 0.382) mass 1.171 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.010 change 0.020 [314s]
+[10:33:18] it 168 beta   16 m_eq 0.900 g (design 0.383) mass 1.171 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.010 change 0.020 [314s]
+[10:38:31] it 169 beta   16 m_eq 0.899 g (design 0.382) mass 1.170 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.010 change 0.020 [313s]
+[10:43:42] it 170 beta   16 m_eq 0.898 g (design 0.381) mass 1.169 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.010 change 0.020 [312s]
+[10:48:58] it 171 beta   16 m_eq 0.898 g (design 0.381) mass 1.169 g | max vM  23.1 MPa (press@26, r 13.4 z 9.3) P-norm  23.1 | grey 0.010 change 0.020 [315s]
