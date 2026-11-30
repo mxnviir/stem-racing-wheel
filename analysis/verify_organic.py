@@ -45,12 +45,24 @@ def mesh_stl(stl, h=0.6, h_min=0.25, angle=40):
         return _mesh_stl(f, h, h_min, angle, reparam=False)
 
 
-def mesh_step(step, h=0.6, h_min=0.25):
-    """Tet mesh of a STEP solid: gmsh meshes the exact CAD surfaces (no STL faceting or reparametrisation)."""
+def mesh_step(step, h=0.6, h_min=0.25, edge=0.2, R=14.1, W=17.2, band=1.5):
+    """Tet mesh of a STEP solid: gmsh meshes the exact CAD surfaces (no STL faceting or reparametrisation).
+    Elements of size `edge` near both rim edges (r > R - band, within 2 mm of an end face) in the region where
+    the rolling loads are applied (+-50 deg around 126 deg): with 0.6 mm elements the ~1 mm rim edge bands
+    read 0.94 (0.8 mm: 1.14) where 0.25 / 0.2 mm elements converge to 0.84 elsewhere (r20 CAD)."""
     import gmsh
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0)
     gmsh.model.occ.importShapes(step)
     gmsh.model.occ.synchronize()
+    if edge and edge < h:
+        A = f"Max(0, Min(1, (Sqrt(x*x + y*y) - {R - band}) * 100))"
+        B = f"Min(1, Max(0, Min(1, (2.0 - z) * 100)) + Max(0, Min(1, (z - {W - 2.0}) * 100)))"
+        C = "Max(0, Min(1, ((x*(-0.5878) + y*0.8090) / Sqrt(x*x + y*y + 1e-9) - 0.6428) * 100))"
+        fld = gmsh.model.mesh.field.add("MathEval")
+        gmsh.model.mesh.field.setString(fld, "F", f"{h} - ({h} - {edge}) * {A} * {B} * {C}")
+        gmsh.model.mesh.field.setAsBackgroundMesh(fld)
+        gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)
+        h_min = min(h_min, edge)
     gmsh.option.setNumber("Mesh.MeshSizeMax", h)
     gmsh.option.setNumber("Mesh.MeshSizeMin", h_min)
     gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 12)       # >= 12 elements per 2*pi of curvature

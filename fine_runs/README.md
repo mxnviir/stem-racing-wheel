@@ -355,6 +355,40 @@ Checkpoints now hold the full optimiser state, and a stop/resume reproduces the 
 **r01b** and **r07b** continue r01 and r07 from their last healthy checkpoints (`seeds/`, via the `seed` field in
 `runs.json`). They replace r01 and r07 in the workflow matrix.
 
+## CAD export: density field -> manufacturable STEP (`analysis/to_step.py`)
+
+```bash
+cd analysis
+../.venv/bin/python to_step.py <run>/density.npz <out_dir> 0.3 0.05     # fillet radius, OD stock (mm)
+```
+needs `cadquery-ocp` (OpenCASCADE). Writes `wheel_as_machined.step`, `wheel_as_printed.step` (+ OD stock shell for
+finish-turning) and `step_report.json`. Check the as-machined part with the same full check:
+`verify_organic.run("wheel_as_machined.step", setup, ...)` meshes the STEP directly (gmsh OCC import), with 0.2 mm
+elements at the loaded rim edges (0.6 mm elements there over-read the 1 mm edge bands: 0.94 / 1.14 vs 0.84 converged).
+
+How it works (decisions taken with the team: smooth spline surfaces, exact 5-fold symmetry, 0.3 mm root fillets,
+0.05 mm OD stock):
+1. **Revolved body** — material present at every angle (hub, rim skin, edge bands, centre ring; 82 % of r20). Its
+   r-z section is the 0.5 iso-line of min over angle of the density, united with the exact skin and hub tube,
+   concave corners rounded, smoothed (0.2 mm) and revolved: exact lines -> cylinders/planes, the rest B-splines.
+2. **Spoke plate** — the rest is a flat plate at mid-width; its outline (seen along the axle) is the 0.5 iso-line of
+   the plate density. The 2 hole shapes of one 72° sector are smoothed, fitted as periodic B-splines and patterned
+   5× at exactly 72°; the holes reach 0.3 mm into the hub and rim so the spoke walls meet them cleanly.
+3. Fuse, 0.3 mm fillets on every edge where the plate meets the revolved body, STEP export.
+4. Mass properties from a fine triangulation (OCC's default volume integration was 7 % low on these surfaces).
+
+**r20 result** (`results_verified/r20_N5_resin_rim0.3_cal_from_r11_pass1/cad/`):
+
+| | mass | I (g·mm²) | stress / allowable | buckling | f1 |
+|---|---|---|---|---|---|
+| optimised (STL) | 1.13 g | 175.4 | 0.90 | 2.9 | 573 Hz |
+| **STEP, as machined** | 1.199 g | 181.6 | **0.84** | 4.4 | 788 Hz |
+| STEP, as printed (+0.05 mm OD) | 1.287 g | 199.1 | — | — | — |
+
+Geometry vs the optimised STL: median 0.002 mm, 99 % within 0.23 mm. 1.2 % of the volume (small non-axisymmetric
+pads under the rim, m_eq 0.012 g) is neither revolved nor plate and is dropped. The CAD plate is a uniform 1.26 mm
+(iso-line of the thickest plate column) vs ~1.0 mm in most of the optimised plate: +3.5 % I, more stress margin.
+
 ## Rim thickness vs process — read this
 
 The rim skin can't be thinner than the process's minimum printable wall. Extraction forces every wall,
