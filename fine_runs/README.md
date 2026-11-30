@@ -387,7 +387,7 @@ How it works (decisions taken with the team: smooth spline surfaces, exact 5-fol
 
 Geometry vs the optimised STL: median 0.002 mm, 99 % within 0.23 mm. 1.2 % of the volume (small non-axisymmetric
 pads under the rim, m_eq 0.012 g) is neither revolved nor plate and is dropped. The CAD plate is a uniform 1.26 mm
-(iso-line of the thickest plate column) vs ~1.0 mm in most of the optimised plate: +3.5 % I, more stress margin.
+(iso-line of the thickest plate column) vs ~1.0 mm in most of the optimised plate: +3.5 % I, more stress margin. **Kept by decision (2026-11-30):** the margin is preferred over the ~6 g·mm².
 
 ## Rim thickness vs process — read this
 
