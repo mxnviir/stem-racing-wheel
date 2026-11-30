@@ -359,14 +359,20 @@ def _fillet_junctions(shape, z_lo, z_hi, radius, log=print):
     return cur, done, failed
 
 
-def mass_props(shape, rho_kgm3):
-    from OCP.GProp import GProp_GProps
-    from OCP.BRepGProp import BRepGProp
-    from OCP.gp import gp_Ax1, gp_Pnt, gp_Dir
-    g = GProp_GProps(); BRepGProp.VolumeProperties_s(shape, g)
-    dens = rho_kgm3 * 1e-6                                          # g/mm^3
-    Izz = g.MomentOfInertia(gp_Ax1(gp_Pnt(0, 0, 0), gp_Dir(0, 0, 1))) * dens
-    return g.Mass() * dens, Izz, g.Mass()
+def mass_props(shape, rho_kgm3, deflection=0.005):
+    """Mass, Izz (axis z) and volume from a fine watertight triangulation of the solid. OCC's default volume
+    integration is not reliable on these B-spline/fillet faces (r20: 967 mm^3 vs 1042 mm^3 from the
+    triangulation and from the FE mesh), so it is not used."""
+    import tempfile, trimesh
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.StlAPI import StlAPI_Writer
+    BRepMesh_IncrementalMesh(shape, deflection, False, 0.1, True)
+    fn = os.path.join(tempfile.mkdtemp(), "t.stl"); StlAPI_Writer().Write(shape, fn)
+    m = trimesh.load(fn)
+    dens = rho_kgm3 * 1e-6                                         # g/mm^3
+    m.density = dens
+    Izz = float(m.moment_inertia_frame(np.eye(4))[2, 2])
+    return float(m.volume * dens), Izz, float(m.volume)
 
 
 def write_step(shape, path):
