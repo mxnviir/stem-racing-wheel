@@ -105,14 +105,14 @@ def run_one(spec, smoke=False, verify=True, re_extract=False, continue_opt=False
         summary = dict(name=name, spec=spec)
     summary["spec"] = spec
     if continue_opt and "optimise" in summary:           # resume the optimiser from its saved state (e.g. after
-        for k in ("optimise", "extract", "verify"):      # a premature convergence stop); redo everything after it
+        for k in ("optimise", "extract", "verify", "rolling"):   # a premature stop); redo everything after it
             summary.pop(k, None)
         for fn in ("wheel.stl", "wheel.png"):
             if os.path.exists(os.path.join(d, fn)):
                 os.remove(os.path.join(d, fn))
         log(f"continuing the optimisation of {name} from its checkpoint")
     if re_extract and "optimise" in summary:             # redo extract + verify + render from the saved design
-        for k in ("extract", "verify"):
+        for k in ("extract", "verify", "rolling"):
             summary.pop(k, None)
         for fn in ("wheel.stl", "wheel.png"):
             if os.path.exists(os.path.join(d, fn)):
@@ -168,7 +168,30 @@ def run_one(spec, smoke=False, verify=True, re_extract=False, continue_opt=False
                 raise
             summary["verify"] = vres
             json.dump(summary, open(summary_f, "w"), indent=1, default=float)
-        v = summary.get("verify", {})
+        # 3b. rolling dynamics (spec "rolling"): the 20 N patch rolling round the spinning wheel, steady state at every
+        #     speed up to 1.1 x rpm_max (resonances included); the gate is the worst stress up to rpm_max
+        rl = spec.get("rolling")
+        if rl and verify and not smoke and isinstance(summary.get("verify", {}).get("q_max"), float) \
+                and "rolling" not in summary:
+            import rolling_dynamics as rd
+            s_r = json.loads(str(np.load(npz, allow_pickle=True)["setup"]))
+            s_r["chamfer"] = spec.get("chamfer", 0.0)
+            h = spec.get("verify_h", 0.6)
+            rpm_max = rl.get("rpm_max", 20000.0)
+            rr = rd.run(stl, s_r, h=h, h_min=min(0.25, h / 2), edge=None, n_modes=rl.get("n_modes", 80),
+                        zeta=rl.get("zeta", 0.02), rpm_max=1.1 * rpm_max, rpm_step=rl.get("rpm_step", 250.0), log=log)
+            inrange = [o for o in rr["sweep"] if o["rpm"] <= rpm_max + 1e-6]
+            gate = max(inrange, key=lambda o: o["q_max"])
+            summary["rolling"] = dict(rpm_max=rpm_max, zeta=rr["zeta"], n_modes=rr["n_modes"], static_q=rr["static_q"],
+                                      q_max=gate["q_max"], at_rpm=gate["rpm"], at=gate["at"], driver=gate["driver"],
+                                      worst_to_110pct=rr["worst"], modes_Hz=rr["modes_Hz"][:12],
+                                      sweep=[[o["rpm"], o["q_max"]] for o in rr["sweep"]])
+            log(f"rolling dynamics: worst {gate['q_max']:.3f} x allowable up to {rpm_max:.0f} rpm (at {gate['rpm']:.0f} rpm); "
+                f"up to {1.1 * rpm_max:.0f} rpm {rr['worst']['q_max']:.3f} at {rr['worst']['rpm']:.0f} rpm")
+            json.dump(summary, open(summary_f, "w"), indent=1, default=float)
+        v = dict(summary.get("verify", {}))
+        if isinstance(summary.get("rolling", {}).get("q_max"), float) and isinstance(v.get("q_max"), float):
+            v["q_max"] = max(v["q_max"], summary["rolling"]["q_max"])   # calibrate on the worse of the two checks
         band = spec.get("calibrate")
         if not (band and verify and not smoke and isinstance(v.get("q_max"), float)):
             break
@@ -192,7 +215,7 @@ def run_one(spec, smoke=False, verify=True, re_extract=False, continue_opt=False
         cal.update(loop=cal["loop"] + 1, sigma=new)
         log(f"calibration {cal['loop']}: full check {q:.3f} x allowable is outside {band} -> stress target "
             f"{old:.2f} -> {new:.2f} MPa; continuing the optimisation from its checkpoint")
-        for k in ("optimise", "extract", "verify"):
+        for k in ("optimise", "extract", "verify", "rolling"):
             summary.pop(k, None)
         for fn in ("wheel.stl", "wheel.png"):
             if os.path.exists(os.path.join(d, fn)):

@@ -392,6 +392,37 @@ pads under the rim, m_eq 0.012 g) is neither revolved nor plate and is dropped. 
 variant above is `plate=max`. With `median`, the ring's deep part (same z band as the plate) is built as part of the
 plate, so the plate faces meet the ring shoulders cleanly and all fillets build.
 
+## Rolling dynamics and resonance (`analysis/rolling_dynamics.py`)
+
+The static check applies the 20 N press as snapshots at every 1°. The rolling check solves the wheel actually
+rolling: it spins on its clamped bearing seats, the patch travels round the rim in the wheel's frame, and the response
+includes inertia, Coriolis coupling, spin softening, centrifugal stiffening and the centrifugal stress, in steady
+state at every speed (250 rpm steps, refined to 25 rpm round peaks). Stresses by mode acceleration (exact static
+field + 80-mode dynamic correction); 2 % modal damping (assumed: the resin TDS gives none; rigid SLA resins are
+1.5-3 %). At 0 rpm it reproduces the static check exactly.
+
+**r20 CAD wheel (1.0 mm plate):** 0.82-0.86 x allowable up to 18,000 rpm; a resonance at ~19,900 rpm reaches 1.51 x
+(`results_verified/r20_N5_resin_rim0.3_cal_from_r11_pass1/cad/rolling_dynamics.png`): the 5 spokes passing the
+contact (5 kicks per revolution) drive the in-plane sector-repeating mode at 1660 Hz. **Team decision: top speed
+< 18,000 rpm (26.6 m/s), so this wheel passes**; above ~19,000 rpm it would not.
+
+**Optimiser:**
+- `freq_min_hz` — resonance rule, a second constraint: the lowest *in-plane* sector-repeating mode (the shape the
+  spoke-passing rhythm drives; axial modes are ignored because the radial press hardly excites them) must stay at or
+  above it. Computed every iteration on one sector with cyclic-symmetric coupling; exact eigenvalue gradient
+  (checked against finite differences to 1e-8); mass interpolation guards against spurious void modes. The grid model
+  reads this mode 12-20 % low (r20: 1322-1467 Hz vs 1660 Hz in the CAD), so `freq_min_hz` = N x rpm_max / 60
+  (1500 Hz) gives ~12-20 % real margin.
+- `rolling` in a run spec — the rolling check runs after the static check (0 to 1.1 x rpm_max); the gate is its worst
+  stress up to rpm_max, and `calibrate` uses the worse of the two checks.
+
+**Not done (deliberately): full dynamics inside the optimiser.** The optimiser still sizes against static stress
+snapshots; it sees dynamics only through the frequency rule and the calibration from the rolling check. A resonance of
+another mode family (excited by another rhythm) would be caught by the rolling gate, but the optimiser could only
+respond by raising margins everywhere, not by re-shaping that mode. A dynamic-stress constraint with frequency-response
+gradients would close that gap; it is a larger build and slower per iteration. Steady state at each speed is
+conservative where the car only passes through a speed while accelerating.
+
 ## Rim thickness vs process — read this
 
 The rim skin can't be thinner than the process's minimum printable wall. Extraction forces every wall,

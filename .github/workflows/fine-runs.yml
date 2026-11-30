@@ -48,8 +48,7 @@ jobs:
       fail-fast: false
       matrix:
         run:
-          - r20_N5_resin_rim0.3_cal_from_r11   # r17 recipe + shallow rim filter + stress-target calibration
-          - r21_N5_resin_rim0.3_cal_from_r17   # same, continuing r17's converged design
+          - r22_N5_resin_rim0.3_freq_rolling   # r20 + resonance rule + rolling-dynamics gate (18,000 rpm)
 
     steps:
       - uses: actions/checkout@v4
@@ -202,6 +201,10 @@ jobs:
                         f"stress/allowable {v['q_max']:.2f} ({v['governing']}), buckling {b:.1f}, f1 {f1:.0f} Hz, "
                         f"min-wall rule added {s['extract'].get('min_wall_added_g', 0):.3f} g")
                   if v["q_max"] > 1.0: bad.append(f"stress ratio {v['q_max']:.2f} > 1")
+                  rl = s.get("rolling")
+                  if rl:
+                      print(f"rolling dynamics: {rl['q_max']:.2f} x allowable up to {rl['rpm_max']:.0f} rpm (at {rl['at_rpm']:.0f} rpm)")
+                      if rl["q_max"] > 1.0: bad.append(f"rolling stress {rl['q_max']:.2f} > 1 below {rl['rpm_max']:.0f} rpm")
                   if b < 2.0: bad.append(f"buckling factor {b:.1f} < 2")
                   if f1 < 1000: print(f"::warning::first natural frequency {f1:.0f} Hz < 3 x rotation (1000 Hz)")
           for m in bad:

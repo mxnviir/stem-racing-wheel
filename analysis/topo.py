@@ -73,6 +73,9 @@ class Setup:
     meq_cap: float = 0.0                     # cap on the design material's m_eq = I / R^2 (g)
     frac: float = 0.25                       # initial density
     iters: int = 160
+    freq_min_hz: float = 0.0                 # resonance rule: lowest sector-repeating mode >= this (Hz); 0 = off.
+                                             # That mode family is what the N spokes passing the contact drive
+                                             # (N kicks per revolution): use margin * N * rpm_max / 60
     conv_window: int = 30                    # convergence: m_eq range over the last conv_window iterations
     conv_tol: float = 0.005                  # (all at beta 16) below conv_tol, and peak stress within 5 % of target.
                                              # 0.2 % over 10 iterations stopped r15 while it was still improving
@@ -425,6 +428,84 @@ class Wheel:
             out[idx] = np.einsum('eal,ab,ebl->el', ul, self.Ke0[k], ul)
         return out * self.s.E
 
+    # ---------- sector-repeating (cyclic index 0) modes ----------
+    def _cyclic0(self):
+        """T: full dofs = T @ sector dofs for displacement fields that repeat (rotated) in every sector."""
+        if hasattr(self, "_T0"):
+            return self._T0, self._free0
+        s, nr, nt, m = self.s, self.nr, self.nt, self.m
+        k, j, i = np.meshgrid(np.arange(self.nz), np.arange(nt), np.arange(nr), indexing="ij")
+        k, j, i = k.ravel(), j.ravel(), i.ravel()
+        nfull = (k * nt + j) * nr + i
+        ns = (k * m + j % m) * nr + i
+        a = 2 * np.pi * (j // m) / s.N
+        c, sn = np.cos(a), np.sin(a)
+        rows, cols, vals = [], [], []
+        for (ra, cb, v) in ((0, 0, c), (0, 1, -sn), (1, 0, sn), (1, 1, c), (2, 2, np.ones_like(c))):
+            rows.append(3 * nfull + ra); cols.append(3 * ns + cb); vals.append(v)
+        nsd = 3 * self.nz * m * nr
+        T = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(self.ndofs, nsd))
+        fixed = np.zeros(nsd, bool)
+        Dn = self.D // 3
+        kk, rem = np.divmod(Dn, nt * nr); jj, ii = np.divmod(rem, nr)
+        fixed[3 * ((kk * m + jj % m) * nr + ii) + self.D % 3] = True
+        self._T0, self._free0 = T, np.nonzero(~fixed)[0]
+        return self._T0, self._free0
+
+    def _mass_interp(self, p):
+        """Mass interpolation that keeps near-void elements from making spurious low modes (rho^6 below 0.1)."""
+        c = 0.1**-5
+        m = np.where(p > 0.1, p, c * p**6)
+        dm = np.where(p > 0.1, 1.0, 6 * c * p**5)
+        return m, dm
+
+    def cyclic0_mode(self, pe, n=3, inplane=0.0, info=None):
+        """Lowest sector-repeating natural frequency (Hz) of the analysed design and its derivative w.r.t. the
+        analysed densities pe: d(omega^2)/d pe (simple eigenvalue, mass-normalised mode). With inplane > 0 only
+        modes whose kinetic energy is at least that fraction in-plane (x, y) count: the rolling radial press
+        drives those (r20: the axial 979 Hz mode is barely excited, the in-plane 1660 Hz mode resonates)."""
+        import scipy.sparse.linalg as spla
+        s = self.s
+        T, free0 = self._cyclic0()
+        Ee = s.Emin + pe**s.simp * (1 - s.Emin)
+        K = self.K(Ee)
+        K = K + sp.triu(K, 1).T                                                   # stored as upper triangle
+        mi, dmi = self._mass_interp(pe)
+        me = s.rho * 1e-12 * self.vol * mi / 8.0                                 # per node of each element
+        nodal = np.bincount(self.conn.ravel(), weights=np.repeat(me, 8), minlength=self.nn)
+        Mfull = sp.diags(np.repeat(nodal, 3))
+        Ks = (T.T @ K @ T).tocsr()[free0][:, free0]
+        Ms = (T.T @ Mfull @ T).tocsr()[free0][:, free0]
+        try:
+            import pypardiso
+            solver = pypardiso.PyPardisoSolver(); solver.factorize(Ks.tocsr())
+            op = spla.LinearOperator(Ks.shape, matvec=lambda x: solver.solve(Ks, np.ascontiguousarray(x)), dtype=float)
+        except ImportError:
+            lu = spla.splu(Ks.tocsc()); op = spla.LinearOperator(Ks.shape, matvec=lu.solve, dtype=float)
+            solver = None
+        w2, V = spla.eigsh(Ks, k=n, M=Ms, sigma=0.0, which="LM", OPinv=op)
+        if solver is not None:
+            solver.free_memory(everything=True)
+        o = np.argsort(w2)
+        mdiag = Mfull.diagonal()
+        cands = []
+        for kk in o:
+            vs = np.zeros(T.shape[1]); vs[free0] = V[:, kk]
+            ph = T @ vs
+            ke = mdiag * ph**2
+            xy = float(ke.reshape(-1, 3)[:, :2].sum() / ke.sum())
+            cands.append((float(w2[kk]), ph, xy))
+        if info is not None:
+            info.extend([(np.sqrt(max(c[0], 0)) / (2 * np.pi), c[2]) for c in cands])
+        pick = [c for c in cands if c[2] >= inplane] or cands
+        lam, phi, _ = pick[0]
+        phi = phi / np.sqrt(phi @ (Mfull @ phi))                                  # mass-normalised, whole wheel
+        eK = self.element_energy(phi[:, None])[:, 0]                              # phi_e^T Ke0 phi_e * E
+        dK = s.simp * pe**(s.simp - 1) * (1 - s.Emin) * eK
+        u2 = (phi.reshape(-1, 3)**2).sum(1)
+        dM = s.rho * 1e-12 * self.vol * dmi / 8.0 * u2[self.conn].sum(1)
+        return np.sqrt(max(lam, 0.0)) / (2 * np.pi), lam, dK - lam * dM
+
     # ---------- density chain ----------
     def densities(self, x, beta):
         xf = x[self.var_of]
@@ -555,6 +636,43 @@ def mma_step(x, df0, g, dg, xmin, xmax, L, U, x1, x2, it, move=0.1):
     return xof(lam), L, U
 
 
+def mma_step_multi(x, df0, gs, dgs, xmin, xmax, L, U, x1, x2, it, move=0.1):
+    """MMA step with several constraints g_i(x) <= 0: same asymptotes and approximations as mma_step; the
+    dual over the multipliers lambda >= 0 is maximised with L-BFGS-B (concave, smooth, cheap)."""
+    from scipy.optimize import minimize
+    rng = xmax - xmin
+    if it < 2 or L is None:
+        L = x - 0.2 * rng; U = x + 0.2 * rng
+    else:
+        sgn = (x - x1) * (x1 - x2)
+        gam = np.where(sgn > 0, 1.2, np.where(sgn < 0, 0.7, 1.0))
+        L = x - gam * (x1 - L); U = x + gam * (U - x1)
+        L = np.clip(L, x - 10 * rng, x - 0.01 * rng); U = np.clip(U, x + 0.01 * rng, x + 10 * rng)
+    alpha = np.maximum.reduce([xmin, L + 0.1 * (x - L), x - move])
+    beta = np.minimum.reduce([xmax, U - 0.1 * (U - x), x + move])
+    ux, xl = U - x, x - L
+    eps = 1e-5 / rng
+    p0 = ux**2 * (1.001 * np.maximum(df0, 0) + 0.001 * np.maximum(-df0, 0) + eps)
+    q0 = xl**2 * (0.001 * np.maximum(df0, 0) + 1.001 * np.maximum(-df0, 0) + eps)
+    dg = np.atleast_2d(dgs)
+    p = ux**2 * (1.001 * np.maximum(dg, 0) + 0.001 * np.maximum(-dg, 0) + eps)
+    q = xl**2 * (0.001 * np.maximum(dg, 0) + 1.001 * np.maximum(-dg, 0) + eps)
+    b = (p / ux + q / xl).sum(1) - np.asarray(gs, float)
+    def xof(lam):
+        P, Q = p0 + lam @ p, q0 + lam @ q
+        sp_, sq = np.sqrt(P), np.sqrt(Q)
+        return np.clip((sp_ * L + sq * U) / (sp_ + sq), alpha, beta)
+    def negW(lam):
+        xx = xof(lam)
+        P, Q = p0 + lam @ p, q0 + lam @ q
+        W = (P / (U - xx) + Q / (xx - L)).sum() - lam @ b
+        grad = (p / (U - xx) + q / (xx - L)).sum(1) - b
+        return -W, -grad
+    res = minimize(negW, np.zeros(len(b)), jac=True, method="L-BFGS-B", bounds=[(0, None)] * len(b),
+                   options=dict(maxiter=500, ftol=1e-14, gtol=1e-10))
+    return xof(res.x), L, U
+
+
 def _mma_state(L, U, x1, x2, cn):
     """MMA asymptotes, the two previous iterates and the stress normalisation, saved in every checkpoint
     so that a resumed run (e.g. the next 6 h GitHub job) continues exactly where it stopped."""
@@ -648,25 +766,37 @@ def optimise_inertia(s: Setup, out="topo_inertia.npz", log=print, sigma_target=N
         Iw = (pb * wI * w.design).sum()
         gI = w.back(wI * w.design, dpb) / I_full
         g = G / sigma_target - 1.0
-        xn, L, U_ = mma_step(x, gI, g, gG, xmin, xmax, L, U_, x1 if x1 is not None else x,
-                             x2 if x2 is not None else x, it, move=0.03 if beta < 8 else 0.02)
+        fz = None
+        if s.freq_min_hz > 0:                                            # resonance rule (second constraint)
+            fz, lam, dlam = w.cyclic0_mode(pe, n=6, inplane=0.5)
+            lam_req = (2 * np.pi * s.freq_min_hz)**2
+            gF = 1.0 - lam / lam_req
+            dgF = w.back(-dlam / lam_req, dpe)
+            xn, L, U_ = mma_step_multi(x, gI, [g, gF], [gG, dgF], xmin, xmax, L, U_, x1 if x1 is not None else x,
+                                       x2 if x2 is not None else x, it, move=0.03 if beta < 8 else 0.02)
+        else:
+            xn, L, U_ = mma_step(x, gI, g, gG, xmin, xmax, L, U_, x1 if x1 is not None else x,
+                                 x2 if x2 is not None else x, it, move=0.03 if beta < 8 else 0.02)
         x2, x1 = x1, x.copy()
         change = np.abs(xn - x).max(); x = xn
         m_b, I_b = w.mass_props(pb)
         grey = 4 * (pb * (1 - pb) * w.vol * w.design).sum() / (w.vol * w.design).sum()
         jw = np.unravel_index(np.argmax(rel), rel.shape)
         hist.append(dict(it=it, beta=beta, meq=(I_b) / s.R**2, mass=m_b, smax=true_max, G=G, grey=grey,
-                         worst=w.lc_names[jw[2]], target=float(sigma_target)))
+                         worst=w.lc_names[jw[2]], target=float(sigma_target),
+                         **({} if fz is None else dict(f_cyc0=float(fz)))))
         log(f"it {it:3d} beta {beta:4.0f} m_eq {I_b / s.R**2:.3f} g (design {Iw / s.R**2:.3f}) mass {m_b:.3f} g | "
             f"max vM {true_max:5.1f} MPa ({w.lc_names[jw[2]]}, r {w.rc[jw[0]]:.1f} z {w.zc[jw[0]]:.1f}) "
-            f"P-norm {G:5.1f} | grey {grey:.3f} change {change:.3f} [{time.time()-t1:.0f}s]")
+            f"P-norm {G:5.1f} | grey {grey:.3f} change {change:.3f}" + ("" if fz is None else
+            f" | f_spoke-mode {fz:.0f} Hz (>= {s.freq_min_hz:.0f})") + f" [{time.time()-t1:.0f}s]")
         nw = s.conv_window                                              # converged: m_eq flat over a long
         if len(hist) >= nw and all(h["beta"] >= 16 and abs(h.get("target", -1) - sigma_target) < 1e-6
                                    for h in hist[-nw:]):                 # window at full sharpness and at the
                                                                          # current target (a calibration change
                                                                          # restarts the window), stress
             mw = [h["meq"] for h in hist[-nw:]]                          # on target (r15 stopped at 0.2 % / 10
-            if (max(mw) - min(mw)) / mw[-1] < s.conv_tol and abs(true_max / sigma_target - 1) < 0.05:
+            if ((max(mw) - min(mw)) / mw[-1] < s.conv_tol and abs(true_max / sigma_target - 1) < 0.05
+                    and (fz is None or fz >= 0.99 * s.freq_min_hz)):
                 log(f"converged (m_eq within {100 * s.conv_tol:.1f} % over {nw} iterations)"); break
         if it % 5 == 0:
             np.savez_compressed(out, x=x, rho=pb, rho_e=pe, beta=beta, setup=json.dumps(asdict(s), default=list),
