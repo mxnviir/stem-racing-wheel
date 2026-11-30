@@ -123,6 +123,30 @@ jobs:
           else
             echo "no earlier checkpoint for $NAME"
           fi
+          # a lost runner uploads nothing, but the job pushes its checkpoint to fine-run-results every 30 min:
+          # use that copy if it is further along than the artifact (compared by optimiser iterations)
+          RUN="${{ matrix.run }}"
+          if git clone -q --depth 1 --branch fine-run-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" /tmp/frr \
+             && [ -f "/tmp/frr/$RUN/density.npz" ]; then
+            python3 - "$RUN" <<'PY'
+          import json, os, shutil, sys
+          import numpy as np
+          run = sys.argv[1]; a, b = f"fine_runs/results/{run}", f"/tmp/frr/{run}"
+          def its(d):
+              try:
+                  return len(json.loads(str(np.load(os.path.join(d, "density.npz"), allow_pickle=True)["hist"])))
+              except Exception:
+                  return -1
+          ia, ib = its(a), its(b)
+          print(f"checkpoint: artifact {ia} iterations, fine-run-results branch {ib}")
+          if ib > ia:
+              os.makedirs(a, exist_ok=True)
+              for f in ("density.npz", "summary.json", "log.txt"):
+                  if os.path.exists(os.path.join(b, f)):
+                      shutil.copy(os.path.join(b, f), os.path.join(a, f))
+              print("resuming from the branch checkpoint")
+          PY
+          fi
 
       - name: Run optimisation
         id: opt
@@ -134,9 +158,27 @@ jobs:
           [ "${{ inputs.no_verify }}" = "true" ] && FLAGS="$FLAGS --no-verify"
           [ "${{ inputs.re_extract }}" = "true" ] && FLAGS="$FLAGS --re-extract"
           [ "${{ inputs.continue_opt }}" = "true" ] && FLAGS="$FLAGS --continue-opt"
+          # every 30 min push the checkpoint + log to fine-run-results, so a lost runner costs <= 30 min
+          RUN="${{ matrix.run }}"
+          REPO_URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          (
+            while sleep 1800; do
+              D="results/$RUN"; [ -f "$D/density.npz" ] || continue
+              rm -rf /tmp/ckpt && git clone -q --depth 1 --branch fine-run-results "$REPO_URL" /tmp/ckpt || continue
+              mkdir -p "/tmp/ckpt/$RUN" && cp "$D"/density.npz "$D"/log.txt "/tmp/ckpt/$RUN/" 2>/dev/null
+              [ -f "$D/summary.json" ] && cp "$D/summary.json" "/tmp/ckpt/$RUN/"
+              cd /tmp/ckpt && git config user.name "github-actions[bot]" \
+                && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
+                && git add -A && git commit -q -m "checkpoint $RUN (run ${{ github.run_id }})" \
+                && for i in 1 2 3; do git push -q origin HEAD:fine-run-results && break; git pull -q --rebase -X theirs origin fine-run-results; done
+              cd "$GITHUB_WORKSPACE/fine_runs"
+            done
+          ) &
+          PUSHER=$!
           set +e
           timeout 320m python run_all.py "${{ matrix.run }}" $FLAGS 2>&1 | tee /tmp/run.log
           EXIT=${PIPESTATUS[0]}
+          kill $PUSHER 2>/dev/null
           set -e
           if [ "$EXIT" -eq 124 ]; then
             echo "timeout=true" >> "$GITHUB_OUTPUT"

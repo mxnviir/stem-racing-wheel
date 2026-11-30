@@ -468,13 +468,14 @@ class Wheel:
         s = self.s
         T, free0 = self._cyclic0()
         Ee = s.Emin + pe**s.simp * (1 - s.Emin)
-        K = self.K(Ee)
-        K = K + sp.triu(K, 1).T                                                   # stored as upper triangle
+        Ku = self.K(Ee)                                                           # stored as upper triangle:
         mi, dmi = self._mass_interp(pe)
         me = s.rho * 1e-12 * self.vol * mi / 8.0                                 # per node of each element
         nodal = np.bincount(self.conn.ravel(), weights=np.repeat(me, 8), minlength=self.nn)
         Mfull = sp.diags(np.repeat(nodal, 3))
-        Ks = (T.T @ K @ T).tocsr()[free0][:, free0]
+        A = (T.T @ Ku @ T).tocsr()                                               # T'(Ku + Ku' - D)T without
+        Ks = (A + A.T - T.T @ sp.diags(Ku.diagonal()) @ T).tocsr()[free0][:, free0]   # a full copy of K
+        del A, Ku
         Ms = (T.T @ Mfull @ T).tocsr()[free0][:, free0]
         try:
             import pypardiso
