@@ -179,8 +179,16 @@ def run_one(spec, smoke=False, verify=True, re_extract=False, continue_opt=False
             break
         allow = st.get("strength", 42.0) / 2
         old = cal["sigma"] or 0.9 * allow
-        new = min(allow, old * min(1.15, max(0.8, 0.5 * (band[0] + band[1]) / q)))
+        mid = 0.5 * (band[0] + band[1])
         cal["history"].append(dict(loop=cal["loop"], sigma=old, q_max=q, m_eq_g=v.get("m_eq_g")))
+        pts = [(h["sigma"], h["q_max"]) for h in cal["history"]]
+        s2, q2 = pts[-1]
+        s1, q1 = pts[-2] if len(pts) > 1 else (s2, q2)
+        if abs(q2 - q1) > 1e-3 and abs(s2 - s1) > 1e-6 and (q2 - q1) * (s2 - s1) > 0:
+            new = s2 + (mid - q2) * (s2 - s1) / (q2 - q1)        # secant through the last two checks
+        else:                                                    # first step: half the proportional step
+            new = old * (1 + 0.5 * (mid / q - 1))                # (r20: +5 % target gave +11.8 % check)
+        new = min(allow, old * min(1.10, max(0.85, new / old)))
         cal.update(loop=cal["loop"] + 1, sigma=new)
         log(f"calibration {cal['loop']}: full check {q:.3f} x allowable is outside {band} -> stress target "
             f"{old:.2f} -> {new:.2f} MPa; continuing the optimisation from its checkpoint")

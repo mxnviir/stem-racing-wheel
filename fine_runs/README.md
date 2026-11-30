@@ -154,7 +154,13 @@ m_eq 0.882 g, mass 1.13 g, stress 0.903 × allowable, buckling 2.9, f1 573 Hz; w
 7 % below the hand-trimmed r11 (188.6) and 11 % below r11 (196). The first check read 0.900 (a hair under the band);
 calibration raised the target 23.40 → 24.58 MPa, but the convergence test accepted stress within 5 % of the new
 target after one iteration, so the extra margin was not used. Fixed: the 30-iteration window must now all be at the
-current target. r20 continues (`continue_opt`) to use it. r21's runner was lost mid-job (no log, no checkpoint);
+current target. r20 continues (`continue_opt`) to use it.
+
+**r20 calibration so far:** target 23.40 → check 0.900 (I 175.4, saved as pass 1); 24.58 → 1.006 (I 172.6). The
+check is ~2× as sensitive to the target as the proportional rule assumed (+5 % target → +11.8 % check), so that
+rule overshoots both ways. The update is now a half proportional step for the first loop and a secant through the
+last two (target, check) points afterwards, step-limited to 0.85–1.10× (r20's two points give 23.90 MPa for 0.945).
+r20's loop 2 (23.09 MPa) was already running with the old rule. r21's runner was lost mid-job (no log, no checkpoint);
 not re-run.
 
 **r19: converged (m_eq 0.895 g in the optimiser) but checked at 1.032 ×** — worse than r17 at a lower target. The
