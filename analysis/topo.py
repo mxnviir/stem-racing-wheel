@@ -656,12 +656,15 @@ def optimise_inertia(s: Setup, out="topo_inertia.npz", log=print, sigma_target=N
         grey = 4 * (pb * (1 - pb) * w.vol * w.design).sum() / (w.vol * w.design).sum()
         jw = np.unravel_index(np.argmax(rel), rel.shape)
         hist.append(dict(it=it, beta=beta, meq=(I_b) / s.R**2, mass=m_b, smax=true_max, G=G, grey=grey,
-                         worst=w.lc_names[jw[2]]))
+                         worst=w.lc_names[jw[2]], target=float(sigma_target)))
         log(f"it {it:3d} beta {beta:4.0f} m_eq {I_b / s.R**2:.3f} g (design {Iw / s.R**2:.3f}) mass {m_b:.3f} g | "
             f"max vM {true_max:5.1f} MPa ({w.lc_names[jw[2]]}, r {w.rc[jw[0]]:.1f} z {w.zc[jw[0]]:.1f}) "
             f"P-norm {G:5.1f} | grey {grey:.3f} change {change:.3f} [{time.time()-t1:.0f}s]")
         nw = s.conv_window                                              # converged: m_eq flat over a long
-        if len(hist) >= nw and all(h["beta"] >= 16 for h in hist[-nw:]):   # window at full sharpness, stress
+        if len(hist) >= nw and all(h["beta"] >= 16 and abs(h.get("target", -1) - sigma_target) < 1e-6
+                                   for h in hist[-nw:]):                 # window at full sharpness and at the
+                                                                         # current target (a calibration change
+                                                                         # restarts the window), stress
             mw = [h["meq"] for h in hist[-nw:]]                          # on target (r15 stopped at 0.2 % / 10
             if (max(mw) - min(mw)) / mw[-1] < s.conv_tol and abs(true_max / sigma_target - 1) < 0.05:
                 log(f"converged (m_eq within {100 * s.conv_tol:.1f} % over {nw} iterations)"); break

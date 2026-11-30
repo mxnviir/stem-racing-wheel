@@ -149,6 +149,14 @@ optimiser resumes from its last save (every 5 iterations), and finished stages a
 | r20_N5_resin_rim0.3_cal_from_r11 | r17's recipe + `rim_filter_depth` 1.2 + `calibrate` [0.90, 0.99] |
 | r21_N5_resin_rim0.3_cal_from_r17 | the same, continuing r17's converged design |
 
+**r20: passes — I 175.4 g·mm², with no hand edits** (`results_verified/r20_N5_resin_rim0.3_cal_from_r11_pass1/`):
+m_eq 0.882 g, mass 1.13 g, stress 0.903 × allowable, buckling 2.9, f1 573 Hz; walls ≥ 0.30 mm, one body, no holes.
+7 % below the hand-trimmed r11 (188.6) and 11 % below r11 (196). The first check read 0.900 (a hair under the band);
+calibration raised the target 23.40 → 24.58 MPa, but the convergence test accepted stress within 5 % of the new
+target after one iteration, so the extra margin was not used. Fixed: the 30-iteration window must now all be at the
+current target. r20 continues (`continue_opt`) to use it. r21's runner was lost mid-job (no log, no checkpoint);
+not re-run.
+
 **r19: converged (m_eq 0.895 g in the optimiser) but checked at 1.032 ×** — worse than r17 at a lower target. The
 peak moved to the spoke-to-centre-ring junction (r 12.2, mid-width): the fine radial rim filter reached 2.5 mm under
 the skin, deep enough to let that junction form a sharp notch the 0.5 mm grid cannot resolve, and the grid error is
