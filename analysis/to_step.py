@@ -16,7 +16,7 @@ The organic wheels decompose into two parts (checked on r20: 82 % of the materia
   Then: fuse, 3D fillets of radius `fillet` on the edges where the plate meets the hub / centre ring / rim,
   and an optional OD stock (as-printed part = machined part + a shell of thickness `od_stock` on the OD).
 
-    python to_step.py density.npz out_dir [fillet=0.3] [od_stock=0.05]
+    python to_step.py density.npz out_dir [fillet=0.3] [od_stock=0.05] [plate=median|max]
 """
 import sys, os, json
 import numpy as np
@@ -79,14 +79,18 @@ def axisym_profile(s, r, z, rho, fillet):
     return reg
 
 
-def plate_band(s, r, z, rho, r_in, r_out):
+def plate_band(s, r, z, rho, r_in, r_out, rule="median"):
     """z-range of the spoke plate: iso-0.5 of the largest non-axisymmetric density per z-row, looked for in
     the open gap between the hub part (r <= r_in) and the rim part (r >= r_out) of the axisymmetric body."""
     zc, rc = 0.5 * (z[1:] + z[:-1]), 0.5 * (r[1:] + r[:-1])
     axi = rho.min(axis=1, keepdims=True)
     rem = np.where(axi < 0.5, rho, 0.0)                            # material that is not at every angle
     gap = (rc > r_in + 0.2) & (rc < r_out - 0.2)
-    prof = rem[gap].max(axis=(0, 1))
+    cols = rem[gap].reshape(-1, len(zc))
+    cols = cols[cols.max(1) >= 0.5]                                # columns through the plate
+    # "median": the typical plate column (r20: 1.00 mm; 90 % of columns are 0.91-1.02 mm)
+    # "max": the thickest column anywhere (r20: 1.26 mm, set by a few columns at the spoke roots)
+    prof = np.median(cols, axis=0) if rule == "median" else cols.max(axis=0)
     on = np.where(prof >= 0.5)[0]
     if not len(on):
         return None
@@ -137,7 +141,7 @@ def radial_limits(prof, z_lo, z_hi, s):
     return min(hub_r), max(hub_r), min(rim_r), max(rim_r)
 
 
-def plate_holes(s, r, z, nt, rho, k0, k1, lim, fillet):
+def plate_holes(s, r, z, nt, rho, k0, k1, lim, fillet, merge_ring=False):
     """Canonical holes of the spoke plate (one sector), as shapely polygons in (x, y)."""
     rc = 0.5 * (r[1:] + r[:-1]); N = s["N"]; dth = 2 * np.pi / nt
     P = rho[:, :, k0:k1 + 1].max(axis=2)                           # plate field (r, theta)
@@ -155,7 +159,12 @@ def plate_holes(s, r, z, nt, rho, k0, k1, lim, fillet):
     vals[(rr < r_a) | (rr > r_b)] = 1.0                            # outside the plate annulus: solid
     solid = _region(vals, xs, xs)
     ann = Point(0, 0).buffer(r_b, quad_segs=256).difference(Point(0, 0).buffer(r_a, quad_segs=256))
-    holes = ann.difference(solid)
+    if merge_ring:        # the plate itself is solid from the ring's inner radius out to the skin (see build)
+        ann_h = Point(0, 0).buffer(rim_lo, quad_segs=256).difference(Point(0, 0).buffer(r_a, quad_segs=256))
+        ann = Point(0, 0).buffer(rim_hi + 0.1, quad_segs=256).difference(Point(0, 0).buffer(r_a, quad_segs=256))
+    else:
+        ann_h = ann
+    holes = ann_h.difference(solid)
     holes = [h for h in (holes.geoms if hasattr(holes, "geoms") else [holes]) if h.area > 0.01]
     if fillet > 0:                                                 # round hole corners = spoke concave corners
         holes = [h.buffer(-fillet, quad_segs=32).buffer(fillet, quad_segs=32) for h in holes]
@@ -345,18 +354,64 @@ def _fillet_junctions(shape, z_lo, z_hi, radius, log=print):
             return mk.Shape(), len(edges), 0
     except Exception as ex:
         log(f"fillet all at once failed ({ex}); trying edge by edge")
-    done = failed = 0
-    cur = shape
-    for e in edges:
+    from OCP.BRepAdaptor import BRepAdaptor_Curve
+    def where(e):
+        c = BRepAdaptor_Curve(e); p = c.Value(0.5 * (c.FirstParameter() + c.LastParameter()))
+        return float(np.hypot(p.X(), p.Y())), float(p.Z())
+    def attempt(sh, group, rad):
         try:
-            mk = BRepFilletAPI_MakeFillet(cur); mk.Add(radius, e); mk.Build()
-            if mk.IsDone():
-                cur = mk.Shape(); done += 1
-            else:
-                failed += 1
+            mk = BRepFilletAPI_MakeFillet(sh)
+            for e in group:
+                mk.Add(rad, e)
+            mk.Build()
+            return mk.Shape() if mk.IsDone() else None
         except Exception:
-            failed += 1
-    return cur, done, failed
+            return None
+    # 1. groups that share corners must be filleted together: hub side and rim side
+    rs = [where(e)[0] for e in edges]
+    r_mid = 0.5 * (min(rs) + max(rs))
+    cur, left = shape, []
+    for grp in ([e for e, r_ in zip(edges, rs) if r_ < r_mid], [e for e, r_ in zip(edges, rs) if r_ >= r_mid]):
+        out = attempt(cur, grp, radius) if grp else cur
+        if out is not None:
+            cur = out
+        else:
+            left += grp
+    # 2. what is left: one at a time, smaller radius if needed (edge references are re-found on the new shape)
+    done_r = {}
+    def remap(sh, e0):
+        r0, z0 = where(e0)
+        m2 = EdgeFaceMap(); TopExp.MapShapesAndAncestors_s(sh, TopAbs_EDGE, TopAbs_FACE, m2)
+        best = None
+        for k in range(1, m2.Extent() + 1):
+            fs = list(m2.FindFromIndex(k))
+            if len(fs) != 2 or sorted(kind(f) for f in fs) != ["body", "plate"]:
+                continue
+            e = TopoDS.Edge(m2.FindKey(k)); r1, z1 = where(e)
+            d = abs(r1 - r0) + abs(z1 - z0)
+            if d < 1e-3 and (best is None or d < best[0]):
+                best = (d, e)
+        return None if best is None else best[1]
+    report = []
+    for e0 in left:
+        loc = tuple(round(v, 2) for v in where(e0))
+        e = remap(cur, e0)
+        got = None
+        for rad in (radius, 0.2, 0.15, 0.1):
+            if e is None:
+                break
+            out = attempt(cur, [e], rad)
+            if out is not None:
+                cur, got = out, rad
+                break
+        report.append((loc, got))
+    reduced = [(l, g) for l, g in report if g is not None and g < radius]
+    missing = [l for l, g in report if g is None]
+    if reduced:
+        log(f"fillet: {len(reduced)} edges needed a smaller radius: {sorted(set(reduced))[:10]}")
+    if missing:
+        log(f"fillet: {len(missing)} edges NOT filleted (sharp corner left) at (r, z): {sorted(set(missing))[:10]}")
+    return cur, len(edges) - len(missing), len(missing)
 
 
 def mass_props(shape, rho_kgm3, deflection=0.005):
@@ -386,12 +441,14 @@ def valid(shape):
     return BRepCheck_Analyzer(shape).IsValid()
 
 
-def build(s, prof, canon, ann, z_lo, z_hi, fillet, od_stock=0.0, log=print):
+def build(s, prof, canon, ann, z_lo, z_hi, fillet, od_stock=0.0, log=print, merge_ring=None):
     """Solid of the wheel. od_stock > 0 grows the rim OD outwards (as-printed part)."""
     R_out = s["R"] + od_stock
     if od_stock > 0:
         prof = unary_union([prof, box(s["R"] - s["t_rim"], 0.0, R_out, s["W"])])
-    parts = list(prof.geoms) if isinstance(prof, MultiPolygon) else [prof]
+    if merge_ring:        # inside the plate band the ring is part of the plate (solid annulus out to the skin)
+        prof = prof.difference(box(merge_ring[0], z_lo, merge_ring[1], z_hi))   # plate overlaps 0.1 into the rest
+    parts = [p for p in (list(prof.geoms) if hasattr(prof, "geoms") else [prof]) if p.area > 1e-6]
     body = _fuse([_revolve(_profile_face(p, s, R_out)) for p in parts])
     plate = _plate(s, canon, ann, z_lo, z_hi)
     shape = _fuse([body, plate])
@@ -410,17 +467,19 @@ if __name__ == "__main__":
     s, r, z, nt, rho = load(npz)
     prof = axisym_profile(s, r, z, rho, fillet)
     r_in, r_out = body_limits(prof, s)
-    z_lo, z_hi, (k0, k1) = plate_band(s, r, z, rho, r_in, r_out)
+    rule = sys.argv[5] if len(sys.argv) > 5 else "median"
+    z_lo, z_hi, (k0, k1) = plate_band(s, r, z, rho, r_in, r_out, rule)
     lost = unrepresented(s, r, z, rho, z_lo, z_hi, r_in, r_out)
     print(f"not represented by revolve + plate: {100 * lost[0]:.2f} % of the solid volume, m_eq {lost[1]:.4f} g")
     lim = radial_limits(prof, z_lo, z_hi, s)
-    canon, holes, ann = plate_holes(s, r, z, nt, rho, k0, k1, lim, fillet)
+    merge = (lim[2], lim[3]) if rule == "median" else None        # ring's inner radius range over the band
+    canon, holes, ann = plate_holes(s, r, z, nt, rho, k0, k1, lim, fillet, merge_ring=bool(merge))
     print(f"plate z {z_lo:.3f}..{z_hi:.3f} (t {z_hi - z_lo:.3f}); over the plate band the hub surface is at r "
           f"{lim[0]:.3f}..{lim[1]:.3f}, the rim surface at r {lim[2]:.3f}..{lim[3]:.3f}; holes {len(holes)} -> {len(canon)} per sector")
     od = float(sys.argv[4]) if len(sys.argv) > 4 else 0.05
     rep = dict(plate_z=[z_lo, z_hi], hole_shapes_per_sector=len(canon), unrepresented_volume_frac=lost[0],
-               unrepresented_meq_g=lost[1], fillet_mm=fillet, od_stock_mm=od)
-    machined, info_m = build(s, prof, canon, ann, z_lo, z_hi, fillet)
+               unrepresented_meq_g=lost[1], fillet_mm=fillet, od_stock_mm=od, plate_rule=rule)
+    machined, info_m = build(s, prof, canon, ann, z_lo, z_hi, fillet, merge_ring=merge)
     printed = machined
     if od > 0:                                                     # as printed = as machined + OD stock shell
         from OCP.BRepPrimAPI import BRepPrimAPI_MakeCylinder
