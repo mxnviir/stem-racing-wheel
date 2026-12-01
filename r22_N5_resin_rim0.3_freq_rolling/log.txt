@@ -79,3 +79,16 @@
 [02:42:40] it  75 beta   16 m_eq 0.882 g (design 0.365) mass 1.154 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
 [02:46:07] it  76 beta   16 m_eq 0.882 g (design 0.365) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [207s]
 [02:49:33] it  77 beta   16 m_eq 0.882 g (design 0.365) mass 1.154 g | max vM  23.3 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[02:52:57] it  78 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[02:56:23] it  79 beta   16 m_eq 0.882 g (design 0.365) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[02:59:48] it  80 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[03:03:13] it  81 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[03:06:39] it  82 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.3 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[03:10:06] it  83 beta   16 m_eq 0.881 g (design 0.364) mass 1.152 g | max vM  23.5 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[03:13:32] it  84 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [207s]
+[03:16:58] it  85 beta   16 m_eq 0.881 g (design 0.363) mass 1.152 g | max vM  23.5 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[03:20:21] it  86 beta   16 m_eq 0.881 g (design 0.364) mass 1.152 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[03:20:21] converged (m_eq within 0.5 % over 30 iterations)
+[03:20:27] min-wall rule added 0.000 g (OK)
+[03:21:14] extract: {'triangles': 1018168, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 996.8177397330215, 'mass_g': 1.1463404006929747, 'min_wall_added_g': 0.0, 'wall_p1_mm': 0.3010724448071369, 'wall_median_mm': 0.32863998918892623, 'holes': None}
+[03:21:14] verification: load every 1.00 deg across the sector (72 positions)
