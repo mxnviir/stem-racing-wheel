@@ -424,6 +424,8 @@ contact (5 kicks per revolution) drive the in-plane sector-repeating mode at 166
 | calibration round 1 (it 154) | 20.6 MPa | 0.926 g | 0.80 | 0.85 | 1.13 | 3.35 | 1705 / 1536 Hz (resonance ~20,500 rpm) | **passes** (`results_verified/r22_N5_resin_rim0.3_freq_rolling_cal1/`) |
 | calibration round 2 | 21.3 MPa | running | | | | | | |
 
+Static-only vs resonance-aware, same grid and seed: r20's raw design (no frequency rule) **fails** the rolling check, 1.85 x allowable at 18,000 rpm (resonance 18,225 rpm, 2.14 x; spoke-passing mode 1516 Hz; `results_verified/r20_N5_resin_rim0.3_cal_from_r11_pass1/rolling_dynamics_stl.json`). Its CAD conversion only passed (0.86 x) because the plate decomposition happened to stiffen that mode to 1660 Hz. r22 round 1 is 94 % the same solid as r20 (IoU of the solid voxels): it adds 63 mm3, removes 2 mm3, all as one-cell thickening of the spoke edges and the web under the rim (`r22_..._cal1/r20_vs_r22_difference.png`).
+
 Lessons: (1) the rule moved the resonance from ~18,200 rpm (r20 STL: 1516 Hz) to ~20,200 rpm at no mass cost, but
 1500 Hz on the grid is too close: at 18,000 rpm the spokes kick at 89 % of the mode and the rolling stress is 1.2 x
 static. A grid rule of ~1650 Hz (real ~1800 Hz, 83 %) would leave the margin. (2) The calibration loop then fixes it
