@@ -1,0 +1,60 @@
+{
+ "name": "r22_N5_resin_rim0.3_freq_rolling (calibration round 1)",
+ "source": "fine-run-results checkpoint 387a34a, CI run 46570370946",
+ "optimise": {
+  "iterations": 154,
+  "converged": true,
+  "sigma_target_MPa": 20.63,
+  "grid_f_spoke_mode_Hz": 1536
+ },
+ "extract": {
+  "triangles": 1025764,
+  "shells": 1,
+  "cavities": 0,
+  "loose_bodies": 0,
+  "watertight": true,
+  "volume_mm3": 1050.466056958283,
+  "mass_g": 1.2080359655020252,
+  "min_wall_added_g": 0.0,
+  "wall_p1_mm": 0.3010826225109112,
+  "wall_median_mm": 0.4278512029528716,
+  "holes": null
+ },
+ "verify": {
+  "q_max": 0.795,
+  "governing": "press@65",
+  "mass_g": 1.196,
+  "m_eq_g": 0.926,
+  "buckling_lambda1": 3.35,
+  "natural_Hz": [
+   598,
+   600,
+   968,
+   1198,
+   1201,
+   1705
+  ],
+  "running_stiffness_um_per_N": [
+   1.88,
+   3.96
+  ]
+ },
+ "rolling": {
+  "rpm_max": 18000,
+  "zeta": 0.02,
+  "n_modes": 80,
+  "static_q": 0.795,
+  "q_max_to_18000": 0.852,
+  "at_rpm": 18000,
+  "q_max_to_19800": 1.129,
+  "at_rpm_19800": 19800,
+  "spoke_passing_resonance_rpm": 20460
+ },
+ "gates": {
+  "converged": true,
+  "static_q_le_1": true,
+  "buckling_ge_2": true,
+  "rolling_q_le_1": true
+ },
+ "note": "Passing fallback saved before calibration round 2 (target 21.3 MPa) overwrote the checkpoint."
+}

@@ -416,6 +416,20 @@ contact (5 kicks per revolution) drive the in-plane sector-repeating mode at 166
 - `rolling` in a run spec — the rolling check runs after the static check (0 to 1.1 x rpm_max); the gate is its worst
   stress up to rpm_max, and `calibrate` uses the worse of the two checks.
 
+**r22 (r20 + the 1500 Hz rule + the rolling gate, resin, 0.3 mm rim):**
+
+| step | stress target | m_eq | static q | rolling q to 18k rpm | to 19.8k rpm | buckling | spoke-passing mode (real / grid) | result |
+|---|---|---|---|---|---|---|---|---|
+| first convergence (it 86) | 23.4 MPa | 0.873 g | 1.02 | 1.24 | 1.89 | 3.30 | 1680 / 1500 Hz (resonance ~20,200 rpm) | fails |
+| calibration round 1 (it 154) | 20.6 MPa | 0.926 g | 0.80 | 0.85 | 1.13 | 3.35 | 1705 / 1536 Hz (resonance ~20,500 rpm) | **passes** (`results_verified/r22_N5_resin_rim0.3_freq_rolling_cal1/`) |
+| calibration round 2 | 21.3 MPa | running | | | | | | |
+
+Lessons: (1) the rule moved the resonance from ~18,200 rpm (r20 STL: 1516 Hz) to ~20,200 rpm at no mass cost, but
+1500 Hz on the grid is too close: at 18,000 rpm the spokes kick at 89 % of the mode and the rolling stress is 1.2 x
+static. A grid rule of ~1650 Hz (real ~1800 Hz, 83 %) would leave the margin. (2) The calibration loop then fixes it
+by lowering the stress target, which thickens everything (+6 % m_eq): it works but buys the dynamic margin with mass
+in places that do not set the frequency.
+
 **Not done (deliberately): full dynamics inside the optimiser.** The optimiser still sizes against static stress
 snapshots; it sees dynamics only through the frequency rule and the calibration from the rolling check. A resonance of
 another mode family (excited by another rhythm) would be caught by the rolling gate, but the optimiser could only
