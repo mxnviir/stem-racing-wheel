@@ -142,7 +142,10 @@ def run_one(spec, smoke=False, verify=True, re_extract=False, continue_opt=False
             if not converged:
                 log(f"WARNING: iteration cap {st['iters']} reached without convergence")
             json.dump(summary, open(summary_f, "w"), indent=1, default=float)
-        # 2. extract the geometry
+        # 2. extract the geometry (again if the STL is missing: the 30-min branch checkpoint carries no STL)
+        if "extract" in summary and not os.path.exists(stl):
+            for k in ("extract", "verify", "rolling"):
+                summary.pop(k, None)
         if "extract" not in summary:
             summary["extract"] = do_extract(npz, stl, spec.get("t_min", 0.6), spec.get("voxel", 0.15) if not smoke else 0.3, log,
                                             chamfer=spec.get("chamfer", 0.0))
