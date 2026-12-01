@@ -270,3 +270,8 @@
 [09:30:20] 80 modes: 594 .. 18576 Hz [300s]
 [09:31:07] modal forces of the moving patch [347s]
 [09:32:28] static sweep (no spin): q_max 0.889 [428s]
+[09:33:35] 33860 candidate nodes (static q > 0.25 or most stressed by a mode) [495s]
+[09:39:21] speed sweep: 127 speeds (refined round 3 peaks) [841s]
+[09:39:21] rolling: worst q_max 1.388 at 19800 rpm (static 0.889); at 19800 rpm 1.388 [841s]
+[09:39:22] rolling dynamics: worst 0.922 x allowable up to 18000 rpm (at 10950 rpm); up to 19800 rpm 1.388 at 19800 rpm
+[09:39:42] === r22_N5_resin_rim0.3_freq_rolling done
