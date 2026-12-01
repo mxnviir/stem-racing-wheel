@@ -92,3 +92,24 @@
 [03:20:27] min-wall rule added 0.000 g (OK)
 [03:21:14] extract: {'triangles': 1018168, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 996.8177397330215, 'mass_g': 1.1463404006929747, 'min_wall_added_g': 0.0, 'wall_p1_mm': 0.3010724448071369, 'wall_median_mm': 0.32863998918892623, 'holes': None}
 [03:21:14] verification: load every 1.00 deg across the sector (72 positions)
+[03:22:06] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[03:22:06] mesh: 22676 nodes, 71174 tets, 413598 dof [53s]; mass 1.135 g, m_eq 0.873 g (wheel only, no bearings)
+[03:23:42] stress: q_max 1.022 (press@50); next: press@51 1.02, press@49 1.01, press@52 1.00, press@48 0.98, press@53 0.97
+[03:23:42] running stiffness 2.08..4.84 um/N over the sector (spoke-passing ripple 85 %)
+[03:24:51] buckling press@50: lambda_1 = 3.30
+[03:26:00] buckling press@51: lambda_1 = 3.31
+[03:27:09] buckling press@49: lambda_1 = 3.29
+[03:27:42] natural frequencies (Hz): 622, 626, 994, 1101, 1102, 1680 (rotation 333 Hz)
+[03:27:42] done [389s]
+[03:28:35] mesh 22676 nodes, 71174 tets, 413598 dof [52s]
+[03:28:45] centrifugal at 19800 rpm: peak 2.14 MPa [63s]
+[03:32:13] 80 modes: 622 .. 18000 Hz [271s]
+[03:32:42] modal forces of the moving patch [300s]
+[03:33:42] static sweep (no spin): q_max 1.022 [360s]
+[03:34:32] 34522 candidate nodes (static q > 0.25 or most stressed by a mode) [410s]
+[03:39:10] speed sweep: 127 speeds (refined round 3 peaks) [687s]
+[03:39:10] rolling: worst q_max 1.889 at 19800 rpm (static 1.022); at 19800 rpm 1.889 [687s]
+[03:39:10] rolling dynamics: worst 1.238 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 1.889 at 19800 rpm
+[03:39:10] calibration 1: full check 1.238 x allowable is outside [0.9, 0.99] -> stress target 23.40 -> 20.63 MPa; continuing the optimisation from its checkpoint
+[03:39:22] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 12s; stress target 20.6 MPa (vM)
+[03:39:22] resuming from iteration 87 (beta 16.0), optimiser state restored

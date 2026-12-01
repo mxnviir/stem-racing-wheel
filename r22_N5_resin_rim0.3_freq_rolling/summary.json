@@ -43,38 +43,15 @@
   }
  },
  "calibration": {
-  "loop": 0,
-  "sigma": null,
-  "history": []
- },
- "optimise": {
-  "iterations": 87,
-  "converged": true,
-  "final": {
-   "it": 86,
-   "beta": 16.0,
-   "meq": 0.8810102734849267,
-   "mass": 1.152465644574271,
-   "smax": 23.341836110889524,
-   "G": 23.372137651680827,
-   "grey": 0.00907221015714173,
-   "worst": "press@0",
-   "target": 23.400000000000002,
-   "f_cyc0": 1499.8632496963287
-  },
-  "minutes": 298.92487029631934
- },
- "extract": {
-  "triangles": 1018168,
-  "shells": 1,
-  "cavities": 0,
-  "loose_bodies": 0,
-  "watertight": true,
-  "volume_mm3": 996.8177397330215,
-  "mass_g": 1.1463404006929747,
-  "min_wall_added_g": 0.0,
-  "wall_p1_mm": 0.3010724448071369,
-  "wall_median_mm": 0.32863998918892623,
-  "holes": null
+  "loop": 1,
+  "sigma": 20.63079319631959,
+  "history": [
+   {
+    "loop": 0,
+    "sigma": 23.400000000000002,
+    "q_max": 1.2380199336108717,
+    "m_eq_g": 0.8732530350274993
+   }
+  ]
  }
 }
