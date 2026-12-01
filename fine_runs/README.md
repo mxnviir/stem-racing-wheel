@@ -422,7 +422,9 @@ contact (5 kicks per revolution) drive the in-plane sector-repeating mode at 166
 |---|---|---|---|---|---|---|---|---|
 | first convergence (it 86) | 23.4 MPa | 0.873 g | 1.02 | 1.24 | 1.89 | 3.30 | 1680 / 1500 Hz (resonance ~20,200 rpm) | fails |
 | calibration round 1 (it 154) | 20.6 MPa | 0.926 g | 0.80 | 0.85 | 1.13 | 3.35 | 1705 / 1536 Hz (resonance ~20,500 rpm) | **passes** (`results_verified/r22_N5_resin_rim0.3_freq_rolling_cal1/`) |
-| calibration round 2 | 21.3 MPa | running | | | | | | |
+| calibration round 2 (it 193) | 21.3 MPa | 0.922 g | 0.89 | 0.92 (at 10,950 rpm; 0.91 at 18k, 1.03 at 19k) | 1.39 | 3.43 | 1679 / 1501 Hz (resonance ~20,100 rpm) | passes, CI green (`results_verified/r22_N5_resin_rim0.3_freq_rolling_cal2/`) |
+
+Round 2 is 0.4 % lower in m_eq than round 1 but has less margin: 0.92 vs 0.85 up to 18,000 rpm, and it already exceeds the allowable at 19,000 rpm. Its worst point below 18,000 rpm is a second, smaller resonance (1198 Hz mode, 6th harmonic, 10,950 rpm) that the frequency rule does not cover; the rolling gate catches it. **Recommended: round 1** (the 0.004 g m_eq difference is within the check's accuracy; the overspeed margin is not).
 
 Static-only vs resonance-aware, same grid and seed: r20's raw design (no frequency rule) **fails** the rolling check, 1.85 x allowable at 18,000 rpm (resonance 18,225 rpm, 2.14 x; spoke-passing mode 1516 Hz; `results_verified/r20_N5_resin_rim0.3_cal_from_r11_pass1/rolling_dynamics_stl.json`). Its CAD conversion only passed (0.86 x) because the plate decomposition happened to stiffen that mode to 1660 Hz. r22 round 1 is 94 % the same solid as r20 (IoU of the solid voxels): it adds 63 mm3, removes 2 mm3, all as one-cell thickening of the spoke edges and the web under the rim (`r22_..._cal1/r20_vs_r22_difference.png`).
 
