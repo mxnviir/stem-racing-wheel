@@ -23,7 +23,7 @@ import numpy as np
 import topo
 
 
-def optimise_beso(s: topo.Setup, out="beso.npz", log=print, sigma_target=None, ER=0.02, AR_max=0.01,
+def optimise_beso(s: topo.Setup, out="beso.npz", log=print, sigma_target=None, ER=0.02, ER_max=0.06, AR_max=0.01,
                   xmin=1e-3, P=10.0, max_steps=300, conv_window=10, conv_tol=0.005, snap_every=5):
     t0 = time.time()
     w = topo.Wheel(s)
@@ -76,8 +76,9 @@ def optimise_beso(s: topo.Setup, out="beso.npz", log=print, sigma_target=None, E
             if (max(mw) - min(mw)) / mw[-1] < conv_tol and abs(true_max / sigma_target - 1) < 0.05:
                 log(f"converged (m_eq within {100 * conv_tol:.1f} % over {conv_window} steps)"); break
         # next target inertia
-        if true_max <= sigma_target:
-            target = max(I_now * (1 - ER), 0.02 * Ivar.sum())
+        if true_max <= sigma_target:                                   # adaptive removal rate: big steps far
+            er = ER_max if true_max < 0.5 * sigma_target else (ER if true_max < 0.9 * sigma_target else ER / 2)
+            target = max(I_now * (1 - er), 0.02 * Ivar.sum())          # from the limit, fine ones near it
         else:                                                          # over the limit: give some back
             target = I_now * (1 + min(ER, 0.5 * ER * (true_max / sigma_target - 1) + 0.25 * ER))
         # threshold: keep the highest-alpha variables until the target inertia is reached
@@ -110,5 +111,5 @@ if __name__ == "__main__":
     kw = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
     out = sys.argv[2] if len(sys.argv) > 2 else "beso.npz"
     st = float(sys.argv[3]) if len(sys.argv) > 3 else None
-    beso_kw = {k: kw.pop(k) for k in ("ER", "AR_max", "max_steps", "conv_window", "conv_tol") if k in kw}
+    beso_kw = {k: kw.pop(k) for k in ("ER", "ER_max", "AR_max", "max_steps", "conv_window", "conv_tol") if k in kw}
     optimise_beso(topo.Setup(**kw), out, sigma_target=st, **beso_kw)
