@@ -448,7 +448,7 @@ def build(s, prof, canon, ann, z_lo, z_hi, fillet, od_stock=0.0, log=print, merg
         prof = unary_union([prof, box(s["R"] - s["t_rim"], 0.0, R_out, s["W"])])
     if merge_ring:        # inside the plate band the ring is part of the plate (solid annulus out to the skin)
         prof = prof.difference(box(merge_ring[0], z_lo, merge_ring[1], z_hi))   # plate overlaps 0.1 into the rest
-    parts = [p for p in (list(prof.geoms) if hasattr(prof, "geoms") else [prof]) if p.area > 1e-6]
+    parts = [p for p in (list(prof.geoms) if hasattr(prof, "geoms") else [prof]) if p.area > 1e-3]      # drop slivers from the ring cut
     body = _fuse([_revolve(_profile_face(p, s, R_out)) for p in parts])
     plate = _plate(s, canon, ann, z_lo, z_hi)
     shape = _fuse([body, plate])
@@ -480,15 +480,31 @@ if __name__ == "__main__":
     rep = dict(plate_z=[z_lo, z_hi], hole_shapes_per_sector=len(canon), unrepresented_volume_frac=lost[0],
                unrepresented_meq_g=lost[1], fillet_mm=fillet, od_stock_mm=od, plate_rule=rule)
     machined, info_m = build(s, prof, canon, ann, z_lo, z_hi, fillet, merge_ring=merge)
-    printed = machined
-    if od > 0:                                                     # as printed = as machined + OD stock shell
-        from OCP.BRepPrimAPI import BRepPrimAPI_MakeCylinder
+    printed, how = machined, "none"
+    if od > 0:                    # as printed = as machined + an OD stock shell; the boolean can silently drop the
+        from OCP.BRepPrimAPI import BRepPrimAPI_MakeCylinder        # shell (r22), so each try is checked by volume
         from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
         from OCP.gp import gp_Ax2, gp_Pnt, gp_Dir
         ax = gp_Ax2(gp_Pnt(0, 0, 0), gp_Dir(0, 0, 1))
+        dv_want = np.pi * ((s["R"] + od)**2 - s["R"]**2) * s["W"]
+        v0 = mass_props(machined, s["rho"])[2]
+        def ok(sh):
+            try:
+                return valid(sh) and abs(mass_props(sh, s["rho"])[2] - v0 - dv_want) < 0.1 * dv_want
+            except Exception:
+                return False
         shell = BRepAlgoAPI_Cut(BRepPrimAPI_MakeCylinder(ax, s["R"] + od, s["W"]).Shape(),
                                 BRepPrimAPI_MakeCylinder(ax, s["R"], s["W"]).Shape()).Shape()
-        printed = _fuse([machined, shell])
+        cand = _fuse([machined, shell])
+        if ok(cand):
+            printed, how = cand, "machined + shell"
+        else:                     # grow the revolved profile instead, then the same plate and fillets
+            cand, _ = build(s, prof, canon, ann, z_lo, z_hi, fillet, od_stock=od, merge_ring=merge)
+            if ok(cand):
+                printed, how = cand, "profile grown by od_stock"
+            else:
+                print("WARNING: as-printed OD stock could not be added; as_printed = as_machined")
+        rep["as_printed_method"] = how
     for tag, shape, info in (("as_machined", machined, info_m), ("as_printed", printed, dict(valid=valid(printed)))):
         m, Izz, V = mass_props(shape, s["rho"])
         path = os.path.join(out, f"wheel_{tag}.step")
