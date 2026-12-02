@@ -48,7 +48,12 @@ jobs:
       fail-fast: false
       matrix:
         run:
-          - r22_N5_resin_rim0.3_freq_rolling   # r20 + resonance rule + rolling-dynamics gate (18,000 rpm)
+          - r23_N3_spoke_count_scratch         # spoke-count study: identical settings except N, all from scratch
+          - r24_N4_spoke_count_scratch
+          - r25_N5_spoke_count_scratch         # control: N5 from scratch vs r22's warm start
+          - r26_N6_spoke_count_scratch
+          - r27_N7_spoke_count_scratch
+          - r28_N8_spoke_count_scratch
 
     steps:
       - uses: actions/checkout@v4
