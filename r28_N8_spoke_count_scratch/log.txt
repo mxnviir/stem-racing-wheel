@@ -201,3 +201,20 @@
 [01:45:30] it 191 beta   16 m_eq 1.018 g (design 0.501) mass 1.396 g | max vM  23.6 MPa (press@30, r 13.4 z 6.3) P-norm  23.5 | grey 0.047 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [177s]
 [01:48:29] it 192 beta   16 m_eq 1.017 g (design 0.500) mass 1.396 g | max vM  23.2 MPa (press@15, r 13.4 z 6.3) P-norm  23.3 | grey 0.047 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [179s]
 [01:51:31] it 193 beta   16 m_eq 1.016 g (design 0.499) mass 1.393 g | max vM  23.5 MPa (press@30, r 13.4 z 6.3) P-norm  23.4 | grey 0.047 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [182s]
+[01:53:01] === r28_N8_spoke_count_scratch: SPOKE-COUNT STUDY (r23-r28: N = 3..8, identical except N): 8-fold symmetry, started from scratch (uniform 0.5, no seed, so no run inherits the 5-spoke lineage of r11-r22; r25 = N5 from scratch is the control against r22's warm start). Same resin, 0.3 mm rim and min wall, radial 20 N press, filters, eta_e 0.55, calibration on the worse of the static and rolling checks, rolling gate 18,000 rpm 2 % damping. Scaled with N: load angles n_phi 9 per 45 deg sector (~5 deg spacing as r22), resonance rule 8 spokes x 18,000 rpm / 60 = 2400 Hz (same rule as r22). | Linux-7.0.0-1020-azure-x86_64-with-glibc2.43, 4 cpus
+[01:53:11] grid: nr 36 nt 176 nz 37 -> 221760 elements, 703296 dof, 27720 variables, 9 load cases; setup 11s; stress target 23.4 MPa (vM)
+[01:53:11] resuming from iteration 191 (beta 16.0), optimiser state restored
+[01:55:08] it 191 beta   16 m_eq 1.018 g (design 0.501) mass 1.396 g | max vM  23.6 MPa (press@30, r 13.4 z 6.3) P-norm  23.5 | grey 0.047 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [116s]
+[01:57:06] it 192 beta   16 m_eq 1.017 g (design 0.500) mass 1.396 g | max vM  23.2 MPa (press@15, r 13.4 z 6.3) P-norm  23.3 | grey 0.047 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [118s]
+[01:59:04] it 193 beta   16 m_eq 1.016 g (design 0.499) mass 1.393 g | max vM  23.5 MPa (press@30, r 13.4 z 6.3) P-norm  23.4 | grey 0.047 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [118s]
+[02:01:00] it 194 beta   16 m_eq 1.015 g (design 0.498) mass 1.392 g | max vM  23.5 MPa (press@15, r 13.4 z 6.3) P-norm  23.4 | grey 0.047 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [117s]
+[02:03:00] it 195 beta   16 m_eq 1.014 g (design 0.497) mass 1.391 g | max vM  23.5 MPa (press@15, r 13.4 z 6.3) P-norm  23.5 | grey 0.046 change 0.020 | f_spoke-mode 2400 Hz (>= 2400) [120s]
+[02:05:05] it 196 beta   16 m_eq 1.013 g (design 0.496) mass 1.391 g | max vM  23.6 MPa (press@15, r 13.4 z 6.3) P-norm  23.5 | grey 0.046 change 0.020 | f_spoke-mode 2397 Hz (>= 2400) [124s]
+[02:07:05] it 197 beta   16 m_eq 1.012 g (design 0.495) mass 1.389 g | max vM  23.7 MPa (press@15, r 13.4 z 6.3) P-norm  23.6 | grey 0.046 change 0.020 | f_spoke-mode 2394 Hz (>= 2400) [120s]
+[02:09:05] it 198 beta   16 m_eq 1.013 g (design 0.496) mass 1.390 g | max vM  23.2 MPa (press@15, r 13.4 z 6.3) P-norm  23.4 | grey 0.046 change 0.020 | f_spoke-mode 2395 Hz (>= 2400) [120s]
+[02:11:04] it 199 beta   16 m_eq 1.011 g (design 0.494) mass 1.387 g | max vM  23.6 MPa (press@15, r 13.4 z 6.3) P-norm  23.6 | grey 0.046 change 0.020 | f_spoke-mode 2398 Hz (>= 2400) [119s]
+[02:13:09] it 200 beta   16 m_eq 1.011 g (design 0.494) mass 1.387 g | max vM  23.7 MPa (press@15, r 13.4 z 6.3) P-norm  23.6 | grey 0.046 change 0.020 | f_spoke-mode 2400 Hz (>= 2400) [124s]
+[02:15:13] it 201 beta   16 m_eq 1.011 g (design 0.494) mass 1.387 g | max vM  23.1 MPa (press@15, r 13.4 z 6.3) P-norm  23.3 | grey 0.046 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [124s]
+[02:17:13] it 202 beta   16 m_eq 1.009 g (design 0.492) mass 1.385 g | max vM  23.6 MPa (press@15, r 13.4 z 6.3) P-norm  23.5 | grey 0.045 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [120s]
+[02:19:10] it 203 beta   16 m_eq 1.009 g (design 0.492) mass 1.385 g | max vM  23.4 MPa (press@15, r 13.4 z 6.3) P-norm  23.4 | grey 0.045 change 0.020 | f_spoke-mode 2400 Hz (>= 2400) [117s]
+[02:21:13] it 204 beta   16 m_eq 1.009 g (design 0.492) mass 1.385 g | max vM  23.5 MPa (press@15, r 13.4 z 6.3) P-norm  23.4 | grey 0.045 change 0.020 | f_spoke-mode 2400 Hz (>= 2400) [123s]
