@@ -501,3 +501,9 @@
 [13:29:39] centrifugal at 19800 rpm: peak 2.13 MPa [127s]
 [13:33:54] 80 modes: 695 .. 19363 Hz [382s]
 [13:34:38] modal forces of the moving patch [426s]
+[13:36:44] static sweep (no spin): q_max 0.867 [552s]
+[13:38:00] 25065 candidate nodes (static q > 0.25 or most stressed by a mode) [628s]
+[13:42:19] speed sweep: 127 speeds (refined round 3 peaks) [887s]
+[13:42:19] rolling: worst q_max 0.922 at 15325 rpm (static 0.867); at 19800 rpm 0.908 [887s]
+[13:42:19] rolling dynamics: worst 0.922 x allowable up to 18000 rpm (at 15325 rpm); up to 19800 rpm 0.922 at 15325 rpm
+[13:42:44] === r28_N8_spoke_count_scratch done
