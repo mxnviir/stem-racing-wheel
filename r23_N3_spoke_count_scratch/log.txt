@@ -295,3 +295,15 @@
 [10:06:36] modal forces of the moving patch [481s]
 [10:09:13] static sweep (no spin): q_max 0.714 [638s]
 [10:11:17] 30447 candidate nodes (static q > 0.25 or most stressed by a mode) [762s]
+[10:14:38] speed sweep: 91 speeds (refined round 1 peaks) [962s]
+[10:14:38] rolling: worst q_max 0.793 at 19800 rpm (static 0.714); at 19800 rpm 0.793 [962s]
+[10:14:38] rolling dynamics: worst 0.779 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 0.793 at 19800 rpm
+[10:14:38] calibration 1: full check 0.779 x allowable is outside [0.9, 0.99] -> stress target 23.40 -> 25.74 MPa; continuing the optimisation from its checkpoint
+[10:14:48] grid: nr 36 nt 174 nz 37 -> 219240 elements, 695304 dof, 73080 variables, 23 load cases; setup 10s; stress target 25.7 MPa (vM)
+[10:14:48] resuming from iteration 257 (beta 16.0), optimiser state restored
+[10:19:47] it 257 beta   16 m_eq 1.083 g (design 0.566) mass 1.667 g | max vM  23.4 MPa (press@21, r 12.7 z 11.8) P-norm  23.4 | grey 0.077 change 0.020 | f_spoke-mode 1496 Hz (>= 900) [299s]
+[10:24:29] it 258 beta   16 m_eq 1.064 g (design 0.547) mass 1.634 g | max vM  24.8 MPa (press@21, r 12.7 z 11.8) P-norm  25.6 | grey 0.078 change 0.020 | f_spoke-mode 1420 Hz (>= 900) [282s]
+[10:28:58] it 259 beta   16 m_eq 1.058 g (design 0.541) mass 1.627 g | max vM  26.5 MPa (press@37, r 13.6 z 5.4) P-norm  26.5 | grey 0.077 change 0.020 | f_spoke-mode 1375 Hz (>= 900) [269s]
+[10:33:28] it 260 beta   16 m_eq 1.057 g (design 0.540) mass 1.628 g | max vM  26.8 MPa (press@21, r 12.7 z 11.8) P-norm  26.7 | grey 0.077 change 0.020 | f_spoke-mode 1464 Hz (>= 900) [270s]
+[10:38:01] it 261 beta   16 m_eq 1.058 g (design 0.541) mass 1.627 g | max vM  26.1 MPa (press@21, r 12.7 z 11.8) P-norm  26.3 | grey 0.077 change 0.020 | f_spoke-mode 1387 Hz (>= 900) [273s]
+[10:42:31] it 262 beta   16 m_eq 1.058 g (design 0.541) mass 1.628 g | max vM  26.7 MPa (press@21, r 12.7 z 11.8) P-norm  26.5 | grey 0.077 change 0.020 | f_spoke-mode 1436 Hz (>= 900) [270s]
