@@ -325,3 +325,9 @@
 [09:05:06] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 31500 variables, 10 load cases; setup 13s; stress target 22.7 MPa (vM)
 [09:05:06] resuming from iteration 284 (beta 16.0), optimiser state restored
 [09:12:02] it 284 beta   16 m_eq 1.023 g (design 0.506) mass 1.565 g | max vM  23.4 MPa (press@15, r 12.7 z 6.8) P-norm  23.4 | grey 0.066 change 0.020 | f_spoke-mode 2478 Hz (>= 2100) [416s]
+[09:17:55] it 285 beta   16 m_eq 1.031 g (design 0.514) mass 1.580 g | max vM  22.8 MPa (press@15, r 12.7 z 6.8) P-norm  22.8 | grey 0.066 change 0.020 | f_spoke-mode 2565 Hz (>= 2100) [352s]
+[09:23:35] it 286 beta   16 m_eq 1.032 g (design 0.515) mass 1.580 g | max vM  22.6 MPa (press@15, r 12.7 z 6.8) P-norm  22.7 | grey 0.066 change 0.020 | f_spoke-mode 2556 Hz (>= 2100) [341s]
+[09:29:14] it 287 beta   16 m_eq 1.031 g (design 0.514) mass 1.579 g | max vM  22.6 MPa (press@15, r 12.7 z 6.8) P-norm  22.7 | grey 0.066 change 0.020 | f_spoke-mode 2550 Hz (>= 2100) [338s]
+[09:34:52] it 288 beta   16 m_eq 1.030 g (design 0.513) mass 1.577 g | max vM  22.7 MPa (press@31, r 12.7 z 6.8) P-norm  22.7 | grey 0.066 change 0.020 | f_spoke-mode 2543 Hz (>= 2100) [338s]
+[09:40:29] it 289 beta   16 m_eq 1.030 g (design 0.513) mass 1.576 g | max vM  22.7 MPa (press@5, r 12.7 z 6.8) P-norm  22.7 | grey 0.066 change 0.020 | f_spoke-mode 2539 Hz (>= 2100) [337s]
+[09:46:06] it 290 beta   16 m_eq 1.029 g (design 0.512) mass 1.576 g | max vM  22.7 MPa (press@5, r 12.7 z 6.8) P-norm  22.7 | grey 0.066 change 0.020 | f_spoke-mode 2537 Hz (>= 2100) [337s]
