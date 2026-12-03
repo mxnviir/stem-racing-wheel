@@ -454,3 +454,15 @@
 [21:21:55] buckling press@24: lambda_1 = 5.79
 [21:24:16] natural frequencies (Hz): 1428, 2366, 2368, 2381, 4653, 4672 (rotation 333 Hz)
 [21:24:16] done [1311s]
+[21:26:21] mesh 42080 nodes, 124802 tets, 750522 dof [125s]
+[21:27:38] centrifugal at 19800 rpm: peak 2.09 MPa [203s]
+[21:36:15] 80 modes: 1428 .. 18817 Hz [720s]
+[21:37:05] modal forces of the moving patch [769s]
+[21:41:30] static sweep (no spin): q_max 0.840 [1034s]
+[21:44:48] 46968 candidate nodes (static q > 0.25 or most stressed by a mode) [1232s]
+[21:52:29] speed sweep: 100 speeds (refined round 2 peaks) [1693s]
+[21:52:29] rolling: worst q_max 0.893 at 19800 rpm (static 0.840); at 19800 rpm 0.893 [1693s]
+[21:52:30] rolling dynamics: worst 0.883 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 0.893 at 19800 rpm
+[21:52:30] calibration 2: full check 0.883 x allowable is outside [0.9, 0.99] -> stress target 25.74 -> 26.00 MPa; continuing the optimisation from its checkpoint
+[21:52:42] grid: nr 36 nt 174 nz 37 -> 219240 elements, 695304 dof, 73080 variables, 23 load cases; setup 13s; stress target 26.0 MPa (vM)
+[21:52:42] resuming from iteration 385 (beta 16.0), optimiser state restored
