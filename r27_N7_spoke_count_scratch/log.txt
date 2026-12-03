@@ -307,3 +307,21 @@
 [08:43:20] mesh: 26003 nodes, 80023 tets, 473118 dof [110s]; mass 1.579 g, m_eq 1.032 g (wheel only, no bearings)
 [08:45:26] stress: q_max 0.958 (press@8); next: press@7 0.96, press@9 0.94, press@6 0.94, press@16 0.91, press@17 0.91
 [08:45:26] running stiffness 6.90..7.25 um/N over the sector (spoke-passing ripple 5 %)
+[08:47:11] buckling press@8: lambda_1 = 5.22
+[08:48:53] buckling press@7: lambda_1 = 5.22
+[08:50:30] buckling press@9: lambda_1 = 5.21
+[08:51:55] natural frequencies (Hz): 2346, 2380, 2744, 4224, 5933, 5938 (rotation 333 Hz)
+[08:51:55] done [624s]
+[08:53:47] mesh 26003 nodes, 80023 tets, 473118 dof [112s]
+[08:54:03] centrifugal at 19800 rpm: peak 3.06 MPa [128s]
+[08:58:25] 80 modes: 2346 .. 19818 Hz [391s]
+[08:59:08] modal forces of the moving patch [433s]
+[09:01:00] static sweep (no spin): q_max 0.960 [545s]
+[09:02:15] 21797 candidate nodes (static q > 0.25 or most stressed by a mode) [620s]
+[09:04:53] speed sweep: 91 speeds (refined round 1 peaks) [778s]
+[09:04:53] rolling: worst q_max 1.013 at 19800 rpm (static 0.960); at 19800 rpm 1.013 [778s]
+[09:04:53] rolling dynamics: worst 1.004 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 1.013 at 19800 rpm
+[09:04:53] calibration 1: full check 1.004 x allowable is outside [0.9, 0.99] -> stress target 23.40 -> 22.71 MPa; continuing the optimisation from its checkpoint
+[09:05:06] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 31500 variables, 10 load cases; setup 13s; stress target 22.7 MPa (vM)
+[09:05:06] resuming from iteration 284 (beta 16.0), optimiser state restored
+[09:12:02] it 284 beta   16 m_eq 1.023 g (design 0.506) mass 1.565 g | max vM  23.4 MPa (press@15, r 12.7 z 6.8) P-norm  23.4 | grey 0.066 change 0.020 | f_spoke-mode 2478 Hz (>= 2100) [416s]
