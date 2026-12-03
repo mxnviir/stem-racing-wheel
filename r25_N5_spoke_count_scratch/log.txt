@@ -292,3 +292,25 @@
 [02:47:31] it 281 beta   16 m_eq 0.975 g (design 0.458) mass 1.492 g | max vM  23.5 MPa (press@21, r 13.9 z 10.3) P-norm  23.5 | grey 0.062 change 0.019 | f_spoke-mode 1951 Hz (>= 1500) [154s]
 [02:50:05] it 282 beta   16 m_eq 0.976 g (design 0.459) mass 1.492 g | max vM  23.5 MPa (press@67, r 13.9 z 6.8) P-norm  23.4 | grey 0.062 change 0.013 | f_spoke-mode 1943 Hz (>= 1500) [154s]
 [02:52:38] it 283 beta   16 m_eq 0.976 g (design 0.459) mass 1.493 g | max vM  23.5 MPa (press@21, r 13.9 z 10.3) P-norm  23.4 | grey 0.062 change 0.014 | f_spoke-mode 1953 Hz (>= 1500) [153s]
+[02:55:09] it 284 beta   16 m_eq 0.977 g (design 0.460) mass 1.494 g | max vM  23.5 MPa (press@21, r 13.9 z 10.3) P-norm  23.4 | grey 0.061 change 0.014 | f_spoke-mode 1957 Hz (>= 1500) [151s]
+[02:57:35] it 285 beta   16 m_eq 0.977 g (design 0.460) mass 1.494 g | max vM  23.4 MPa (press@21, r 13.9 z 10.3) P-norm  23.4 | grey 0.061 change 0.013 | f_spoke-mode 1961 Hz (>= 1500) [146s]
+[03:00:05] it 286 beta   16 m_eq 0.977 g (design 0.460) mass 1.495 g | max vM  23.4 MPa (press@21, r 13.9 z 10.3) P-norm  23.4 | grey 0.061 change 0.009 | f_spoke-mode 1964 Hz (>= 1500) [150s]
+[03:02:31] it 287 beta   16 m_eq 0.977 g (design 0.460) mass 1.495 g | max vM  23.4 MPa (press@21, r 13.9 z 10.3) P-norm  23.4 | grey 0.061 change 0.008 | f_spoke-mode 1966 Hz (>= 1500) [145s]
+[03:04:57] it 288 beta   16 m_eq 0.977 g (design 0.460) mass 1.495 g | max vM  23.4 MPa (press@21, r 13.9 z 10.3) P-norm  23.4 | grey 0.061 change 0.009 | f_spoke-mode 1969 Hz (>= 1500) [146s]
+[03:07:28] it 289 beta   16 m_eq 0.978 g (design 0.461) mass 1.496 g | max vM  23.4 MPa (press@21, r 13.9 z 10.3) P-norm  23.4 | grey 0.061 change 0.010 | f_spoke-mode 1970 Hz (>= 1500) [151s]
+[03:07:28] converged (m_eq within 0.5 % over 30 iterations)
+[03:07:37] min-wall rule added 0.000 g (OK)
+[03:07:49] closed cavity found -> powder holes (2 x dia 3.0 from the inner face) [{'r': 10.57, 'd': 3.0, 'depth': 3.62, 'voxels': 5394226}]; cavities now 0 (open)
+[03:09:02] extract: {'triangles': 1398540, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 1302.3357079790921, 'mass_g': 1.497686064175956, 'min_wall_added_g': 0.0, 'wall_p1_mm': 0.29555453511732055, 'wall_median_mm': 0.46932448418423955, 'holes': [{'r': 10.57, 'd': 3.0, 'depth': 3.62, 'voxels': 5394226}]}
+[03:09:02] verification: load every 1.00 deg across the sector (72 positions)
+[03:10:27] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[03:10:28] mesh: 25021 nodes, 76882 tets, 454833 dof [86s]; mass 1.498 g, m_eq 0.980 g (wheel only, no bearings)
+[03:13:04] stress: q_max 0.872 (press@36); next: press@24 0.87, press@31 0.87, press@16 0.87, press@34 0.87, press@21 0.87
+[03:13:04] running stiffness 9.81..9.94 um/N over the sector (spoke-passing ripple 1 %)
+[03:14:42] buckling press@36: lambda_1 = 4.61
+[03:16:19] buckling press@24: lambda_1 = 4.63
+[03:17:55] buckling press@31: lambda_1 = 4.62
+[03:19:06] natural frequencies (Hz): 2341, 2374, 2408, 3848, 5534, 5563 (rotation 333 Hz)
+[03:19:06] done [604s]
+[03:20:33] mesh 25021 nodes, 76882 tets, 454833 dof [86s]
+[03:20:48] centrifugal at 19800 rpm: peak 2.20 MPa [102s]
