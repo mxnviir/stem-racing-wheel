@@ -210,12 +210,19 @@ class Model3D:
         I = np.setdiff1d(np.arange(self.ndofs), D)
         Kc = K[I][:, I].tocsr()
         multi = isinstance(f, (list, tuple))
-        F = np.ascontiguousarray(np.column_stack(f if multi else [f])[I])
+        fl = list(f) if multi else [f]
+        U = np.zeros((self.ndofs, len(fl)))
+        # factorise once, solve in batches: all right-hand sides at once (r23, N 3: 240 x 580k dof) ran the
+        # runner out of memory next to the factor
         if pypardiso is None:
-            X = spla.splu(Kc.tocsc()).solve(F).reshape(len(I), -1)
+            lu = spla.splu(Kc.tocsc()); sol = lambda B: lu.solve(B)
         else:
-            X = pypardiso.spsolve(Kc, F).reshape(len(I), -1)
-        U = np.zeros((self.ndofs, X.shape[1])); U[I] = X
+            ps = pypardiso.PyPardisoSolver(); ps.factorize(Kc); sol = lambda B: ps.solve(Kc, B)
+        for k0 in range(0, len(fl), 24):
+            B = np.ascontiguousarray(np.column_stack([v[I] for v in fl[k0:k0 + 24]]))
+            U[I, k0:k0 + B.shape[1]] = np.asarray(sol(B)).reshape(len(I), -1)
+        if pypardiso is not None:
+            ps.free_memory(everything=True)
         return [U[:, k] for k in range(U.shape[1])] if multi else U[:, 0]
 
     def eigs(self, A, B, D, k=6, mode="modes"):
