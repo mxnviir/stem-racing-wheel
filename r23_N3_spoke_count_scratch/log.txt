@@ -438,3 +438,19 @@
 [20:45:18] it 380 beta   16 m_eq 1.023 g (design 0.506) mass 1.579 g | max vM  25.7 MPa (press@94, r 12.7 z 5.4) P-norm  25.7 | grey 0.068 change 0.020 | f_spoke-mode 1425 Hz (>= 900) [229s]
 [20:49:05] it 381 beta   16 m_eq 1.023 g (design 0.506) mass 1.578 g | max vM  25.7 MPa (press@94, r 12.7 z 5.4) P-norm  25.7 | grey 0.068 change 0.020 | f_spoke-mode 1424 Hz (>= 900) [227s]
 [20:52:52] it 382 beta   16 m_eq 1.023 g (design 0.506) mass 1.578 g | max vM  25.7 MPa (press@94, r 12.7 z 5.4) P-norm  25.7 | grey 0.068 change 0.020 | f_spoke-mode 1424 Hz (>= 900) [226s]
+[20:56:37] it 383 beta   16 m_eq 1.023 g (design 0.506) mass 1.577 g | max vM  25.7 MPa (press@16, r 12.7 z 11.8) P-norm  25.7 | grey 0.068 change 0.020 | f_spoke-mode 1423 Hz (>= 900) [225s]
+[21:00:24] it 384 beta   16 m_eq 1.022 g (design 0.505) mass 1.577 g | max vM  25.7 MPa (press@16, r 12.7 z 11.8) P-norm  25.7 | grey 0.068 change 0.020 | f_spoke-mode 1423 Hz (>= 900) [228s]
+[21:00:24] converged (m_eq within 0.5 % over 30 iterations)
+[21:00:37] min-wall rule added 0.000 g (OK)
+[21:00:52] closed cavity found -> powder holes (2 x dia 3.0 from the inner face) [{'r': 10.27, 'd': 3.0, 'depth': 2.62, 'voxels': 6668970}]; cavities now 0 (open)
+[21:02:25] extract: {'triangles': 1498192, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 1381.6663476143947, 'mass_g': 1.5889162997565538, 'min_wall_added_g': 4.140000000000001e-05, 'wall_p1_mm': 0.29711705255058424, 'wall_median_mm': 0.4817386726216407, 'holes': [{'r': 10.27, 'd': 3.0, 'depth': 2.62, 'voxels': 6668970}]}
+[21:02:25] verification: load every 1.00 deg across the sector (120 positions)
+[21:04:28] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[21:04:29] mesh: 42080 nodes, 124802 tets, 750522 dof [124s]; mass 1.587 g, m_eq 1.030 g (wheel only, no bearings)
+[21:12:38] stress: q_max 0.840 (press@0); next: press@23 0.84, press@24 0.83, press@22 0.83, press@25 0.81, press@1 0.81
+[21:12:38] running stiffness 7.57..8.38 um/N over the sector (spoke-passing ripple 10 %)
+[21:15:27] buckling press@0: lambda_1 = 6.64
+[21:18:41] buckling press@23: lambda_1 = 5.80
+[21:21:55] buckling press@24: lambda_1 = 5.79
+[21:24:16] natural frequencies (Hz): 1428, 2366, 2368, 2381, 4653, 4672 (rotation 333 Hz)
+[21:24:16] done [1311s]
