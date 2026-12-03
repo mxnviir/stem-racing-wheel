@@ -260,3 +260,18 @@
 [05:15:15] it 246 beta   16 m_eq 1.078 g (design 0.561) mass 1.662 g | max vM  23.9 MPa (press@21, r 12.7 z 11.8) P-norm  23.8 | grey 0.078 change 0.020 | f_spoke-mode 1476 Hz (>= 900) [192s]
 [05:18:29] it 247 beta   16 m_eq 1.080 g (design 0.563) mass 1.664 g | max vM  23.8 MPa (press@99, r 12.7 z 11.8) P-norm  23.7 | grey 0.078 change 0.020 | f_spoke-mode 1486 Hz (>= 900) [194s]
 [05:21:53] it 248 beta   16 m_eq 1.081 g (design 0.564) mass 1.665 g | max vM  23.6 MPa (press@21, r 12.7 z 11.8) P-norm  23.6 | grey 0.078 change 0.020 | f_spoke-mode 1485 Hz (>= 900) [204s]
+[05:25:14] it 249 beta   16 m_eq 1.082 g (design 0.565) mass 1.667 g | max vM  23.5 MPa (press@21, r 12.7 z 11.8) P-norm  23.5 | grey 0.078 change 0.020 | f_spoke-mode 1492 Hz (>= 900) [200s]
+[05:28:31] it 250 beta   16 m_eq 1.082 g (design 0.565) mass 1.667 g | max vM  23.5 MPa (press@21, r 12.7 z 11.8) P-norm  23.5 | grey 0.077 change 0.020 | f_spoke-mode 1489 Hz (>= 900) [198s]
+[05:31:49] it 251 beta   16 m_eq 1.082 g (design 0.565) mass 1.667 g | max vM  23.6 MPa (press@21, r 12.7 z 11.8) P-norm  23.5 | grey 0.077 change 0.020 | f_spoke-mode 1492 Hz (>= 900) [198s]
+[05:35:06] it 252 beta   16 m_eq 1.083 g (design 0.566) mass 1.668 g | max vM  23.4 MPa (press@21, r 12.7 z 11.8) P-norm  23.4 | grey 0.077 change 0.020 | f_spoke-mode 1494 Hz (>= 900) [197s]
+[05:38:19] it 253 beta   16 m_eq 1.082 g (design 0.565) mass 1.667 g | max vM  23.5 MPa (press@21, r 12.7 z 11.8) P-norm  23.5 | grey 0.077 change 0.020 | f_spoke-mode 1494 Hz (>= 900) [192s]
+[05:41:32] it 254 beta   16 m_eq 1.083 g (design 0.566) mass 1.668 g | max vM  23.5 MPa (press@21, r 12.7 z 11.8) P-norm  23.4 | grey 0.077 change 0.020 | f_spoke-mode 1499 Hz (>= 900) [194s]
+[05:44:47] it 255 beta   16 m_eq 1.083 g (design 0.566) mass 1.667 g | max vM  23.5 MPa (press@21, r 12.7 z 11.8) P-norm  23.4 | grey 0.077 change 0.020 | f_spoke-mode 1496 Hz (>= 900) [194s]
+[05:48:01] it 256 beta   16 m_eq 1.083 g (design 0.566) mass 1.668 g | max vM  23.4 MPa (press@21, r 12.7 z 11.8) P-norm  23.4 | grey 0.077 change 0.020 | f_spoke-mode 1508 Hz (>= 900) [194s]
+[05:48:01] converged (m_eq within 0.5 % over 30 iterations)
+[05:48:07] min-wall rule added 0.000 g (OK)
+[05:48:15] closed cavity found -> powder holes (2 x dia 3.0 from the inner face) [{'r': 10.24, 'd': 3.0, 'depth': 2.62, 'voxels': 6612444}]; cavities now 0 (open)
+[05:49:08] extract: {'triangles': 1542344, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 1448.2734559220335, 'mass_g': 1.6655144743103385, 'min_wall_added_g': 5.290000000000001e-05, 'wall_p1_mm': 0.29717934957163084, 'wall_median_mm': 0.48325063779896477, 'holes': [{'r': 10.24, 'd': 3.0, 'depth': 2.62, 'voxels': 6612444}]}
+[05:49:08] verification: load every 1.00 deg across the sector (120 positions)
+[05:50:25] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[05:50:25] mesh: 32145 nodes, 97554 tets, 580605 dof [77s]; mass 1.667 g, m_eq 1.085 g (wheel only, no bearings)
