@@ -331,3 +331,17 @@
 [05:49:57] 80 modes: 711 .. 18734 Hz [350s]
 [05:50:32] modal forces of the moving patch [384s]
 [05:52:30] static sweep (no spin): q_max 1.018 [503s]
+[05:54:26] 24723 candidate nodes (static q > 0.25 or most stressed by a mode) [619s]
+[05:58:17] speed sweep: 127 speeds (refined round 3 peaks) [849s]
+[05:58:17] rolling: worst q_max 1.092 at 19650 rpm (static 1.018); at 19800 rpm 1.089 [849s]
+[05:58:17] rolling dynamics: worst 1.075 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 1.092 at 19650 rpm
+[05:58:17] calibration 1: full check 1.075 x allowable is outside [0.9, 0.99] -> stress target 23.40 -> 21.98 MPa; continuing the optimisation from its checkpoint
+[05:58:29] grid: nr 36 nt 176 nz 37 -> 221760 elements, 703296 dof, 27720 variables, 9 load cases; setup 12s; stress target 22.0 MPa (vM)
+[05:58:29] resuming from iteration 300 (beta 16.0), optimiser state restored
+[06:02:13] it 300 beta   16 m_eq 0.935 g (design 0.418) mass 1.279 g | max vM  23.3 MPa (press@20, r 13.4 z 10.8) P-norm  23.4 | grey 0.035 change 0.020 | f_spoke-mode 2401 Hz (>= 2400) [223s]
+[06:05:24] it 301 beta   16 m_eq 0.952 g (design 0.435) mass 1.301 g | max vM  21.5 MPa (press@15, r 13.7 z 11.3) P-norm  21.9 | grey 0.036 change 0.020 | f_spoke-mode 2443 Hz (>= 2400) [191s]
+[06:08:35] it 302 beta   16 m_eq 0.947 g (design 0.430) mass 1.293 g | max vM  21.3 MPa (press@15, r 13.7 z 11.3) P-norm  21.7 | grey 0.036 change 0.020 | f_spoke-mode 2402 Hz (>= 2400) [191s]
+[06:11:40] it 303 beta   16 m_eq 0.942 g (design 0.425) mass 1.286 g | max vM  22.4 MPa (press@25, r 13.4 z 10.8) P-norm  22.2 | grey 0.035 change 0.020 | f_spoke-mode 2400 Hz (>= 2400) [186s]
+[06:14:47] it 304 beta   16 m_eq 0.944 g (design 0.427) mass 1.289 g | max vM  21.5 MPa (press@15, r 13.7 z 11.3) P-norm  21.7 | grey 0.035 change 0.020 | f_spoke-mode 2400 Hz (>= 2400) [186s]
+[06:17:54] it 305 beta   16 m_eq 0.940 g (design 0.423) mass 1.284 g | max vM  22.4 MPa (press@20, r 13.4 z 10.8) P-norm  22.2 | grey 0.035 change 0.020 | f_spoke-mode 2400 Hz (>= 2400) [187s]
+[06:21:01] it 306 beta   16 m_eq 0.942 g (design 0.425) mass 1.287 g | max vM  21.7 MPa (press@20, r 13.4 z 10.8) P-norm  21.8 | grey 0.035 change 0.020 | f_spoke-mode 2400 Hz (>= 2400) [187s]
