@@ -41,50 +41,14 @@
   }
  },
  "calibration": {
-  "loop": 0,
-  "sigma": null,
-  "history": []
- },
- "optimise": {
-  "iterations": 300,
-  "converged": false,
-  "final": {
-   "it": 299,
-   "beta": 16.0,
-   "meq": 1.2073795760569317,
-   "mass": 1.8400439413692031,
-   "smax": 23.064844358329513,
-   "G": 23.229012427617803,
-   "grey": 0.10492079596559564,
-   "worst": "press@0",
-   "target": 23.400000000000002,
-   "f_cyc0": 1691.7107293317558
-  },
-  "minutes": 205.0945067803065
- },
- "extract": {
-  "triangles": 1717832,
-  "shells": 1,
-  "cavities": 0,
-  "loose_bodies": 0,
-  "watertight": true,
-  "volume_mm3": 1634.9496641240894,
-  "mass_g": 1.880192113742703,
-  "min_wall_added_g": 0.0003312000000000001,
-  "wall_p1_mm": 0.2957297336274828,
-  "wall_median_mm": 0.4825334965767817,
-  "holes": [
+  "loop": 1,
+  "sigma": 25.740000000000006,
+  "history": [
    {
-    "r": 10.02,
-    "d": 3.0,
-    "depth": 3.82,
-    "voxels": 5089780
-   },
-   {
-    "r": 12.86,
-    "d": 1.77,
-    "depth": 3.12,
-    "voxels": 367184
+    "loop": 0,
+    "sigma": 23.400000000000002,
+    "q_max": 0.6504343421878743,
+    "m_eq_g": 1.2448535210284568
    }
   ]
  }

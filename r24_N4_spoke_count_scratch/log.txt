@@ -324,3 +324,22 @@
 [10:42:50] verification: load every 1.00 deg across the sector (90 positions)
 [10:44:46] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
 [10:44:47] mesh: 32558 nodes, 102159 tets, 597960 dof [117s]; mass 1.892 g, m_eq 1.245 g (wheel only, no bearings)
+[10:49:07] stress: q_max 0.650 (press@87); next: press@0 0.65, press@2 0.65, press@89 0.65, press@40 0.65, press@39 0.65
+[10:49:07] running stiffness 4.33..4.42 um/N over the sector (spoke-passing ripple 2 %)
+[10:51:19] buckling press@87: lambda_1 = 9.22
+[10:53:23] buckling press@0: lambda_1 = 9.15
+[10:55:27] buckling press@2: lambda_1 = 9.17
+[10:57:03] natural frequencies (Hz): 2096, 2377, 2402, 3209, 5783, 5808 (rotation 333 Hz)
+[10:57:03] done [853s]
+[10:59:07] mesh 32558 nodes, 102159 tets, 597960 dof [124s]
+[10:59:44] centrifugal at 19800 rpm: peak 4.57 MPa [161s]
+[11:05:53] 80 modes: 2096 .. 25058 Hz [530s]
+[11:06:36] modal forces of the moving patch [572s]
+[11:08:31] static sweep (no spin): q_max 0.649 [688s]
+[11:09:54] 12642 candidate nodes (static q > 0.25 or most stressed by a mode) [770s]
+[11:11:02] speed sweep: 89 speeds (refined round 1 peaks) [839s]
+[11:11:02] rolling: worst q_max 0.649 at 0 rpm (static 0.649); at 19800 rpm 0.629 [839s]
+[11:11:02] rolling dynamics: worst 0.649 x allowable up to 18000 rpm (at 0 rpm); up to 19800 rpm 0.649 at 0 rpm
+[11:11:03] calibration 1: full check 0.650 x allowable is outside [0.9, 0.99] -> stress target 23.40 -> 25.74 MPa; continuing the optimisation from its checkpoint
+[11:11:17] grid: nr 36 nt 172 nz 37 -> 216720 elements, 687312 dof, 54180 variables, 18 load cases; setup 14s; stress target 25.7 MPa (vM)
+[11:11:17] resuming from iteration 300 (beta 16.0), optimiser state restored
