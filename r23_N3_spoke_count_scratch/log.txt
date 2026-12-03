@@ -275,3 +275,23 @@
 [05:49:08] verification: load every 1.00 deg across the sector (120 positions)
 [05:50:25] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
 [05:50:25] mesh: 32145 nodes, 97554 tets, 580605 dof [77s]; mass 1.667 g, m_eq 1.085 g (wheel only, no bearings)
+[09:43:38] === r23_N3_spoke_count_scratch: SPOKE-COUNT STUDY (r23-r28: N = 3..8, identical except N): 3-fold symmetry, started from scratch (uniform 0.5, no seed, so no run inherits the 5-spoke lineage of r11-r22; r25 = N5 from scratch is the control against r22's warm start). Same resin, 0.3 mm rim and min wall, radial 20 N press, filters, eta_e 0.55, calibration on the worse of the static and rolling checks, rolling gate 18,000 rpm 2 % damping. Scaled with N: load angles n_phi 23 per 120 deg sector (~5 deg spacing as r22), resonance rule 3 spokes x 18,000 rpm / 60 = 900 Hz (same rule as r22). | Linux-7.0.0-1020-azure-x86_64-with-glibc2.43, 4 cpus
+[09:43:47] min-wall rule added 0.000 g (OK)
+[09:43:59] closed cavity found -> powder holes (2 x dia 3.0 from the inner face) [{'r': 10.24, 'd': 3.0, 'depth': 2.62, 'voxels': 6612444}]; cavities now 0 (open)
+[09:45:17] extract: {'triangles': 1542344, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 1448.2734559220335, 'mass_g': 1.6655144743103385, 'min_wall_added_g': 5.290000000000001e-05, 'wall_p1_mm': 0.29717934957163084, 'wall_median_mm': 0.48325063779896477, 'holes': [{'r': 10.24, 'd': 3.0, 'depth': 2.62, 'voxels': 6612444}]}
+[09:45:17] verification: load every 1.00 deg across the sector (120 positions)
+[09:46:53] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[09:46:53] mesh: 32145 nodes, 97554 tets, 580605 dof [97s]; mass 1.667 g, m_eq 1.085 g (wheel only, no bearings)
+[09:51:45] stress: q_max 0.717 (press@76); next: press@23 0.71, press@75 0.71, press@77 0.71, press@22 0.71, press@24 0.70
+[09:51:45] running stiffness 6.02..7.00 um/N over the sector (spoke-passing ripple 15 %)
+[09:53:39] buckling press@76: lambda_1 = 8.19
+[09:55:32] buckling press@23: lambda_1 = 6.77
+[09:57:26] buckling press@75: lambda_1 = 8.26
+[09:58:35] natural frequencies (Hz): 1422, 2330, 2342, 2357, 4589, 4610 (rotation 333 Hz)
+[09:58:35] done [799s]
+[10:00:11] mesh 32145 nodes, 97554 tets, 580605 dof [95s]
+[10:00:54] centrifugal at 19800 rpm: peak 2.52 MPa [139s]
+[10:06:03] 80 modes: 1422 .. 19272 Hz [448s]
+[10:06:36] modal forces of the moving patch [481s]
+[10:09:13] static sweep (no spin): q_max 0.714 [638s]
+[10:11:17] 30447 candidate nodes (static q > 0.25 or most stressed by a mode) [762s]
