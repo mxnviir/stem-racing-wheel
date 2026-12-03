@@ -357,3 +357,6 @@
 [12:02:06] it 314 beta   16 m_eq 1.038 g (design 0.521) mass 1.593 g | max vM  22.5 MPa (press@41, r 12.7 z 6.8) P-norm  22.7 | grey 0.067 change 0.020 | f_spoke-mode 2608 Hz (>= 2100) [342s]
 [12:07:49] it 315 beta   16 m_eq 1.035 g (design 0.518) mass 1.585 g | max vM  22.4 MPa (press@41, r 12.7 z 6.8) P-norm  22.6 | grey 0.067 change 0.020 | f_spoke-mode 2558 Hz (>= 2100) [342s]
 [12:13:31] it 316 beta   16 m_eq 1.031 g (design 0.514) mass 1.580 g | max vM  22.5 MPa (press@10, r 12.7 z 6.8) P-norm  22.6 | grey 0.066 change 0.020 | f_spoke-mode 2553 Hz (>= 2100) [342s]
+[12:19:14] it 317 beta   16 m_eq 1.029 g (design 0.512) mass 1.575 g | max vM  22.6 MPa (press@36, r 12.7 z 6.8) P-norm  22.7 | grey 0.066 change 0.020 | f_spoke-mode 2514 Hz (>= 2100) [343s]
+[12:24:55] it 318 beta   16 m_eq 1.028 g (design 0.511) mass 1.576 g | max vM  22.7 MPa (press@15, r 12.7 z 6.8) P-norm  22.7 | grey 0.066 change 0.020 | f_spoke-mode 2571 Hz (>= 2100) [342s]
+[12:30:38] it 319 beta   16 m_eq 1.027 g (design 0.510) mass 1.573 g | max vM  22.8 MPa (press@36, r 12.7 z 6.8) P-norm  22.8 | grey 0.066 change 0.020 | f_spoke-mode 2516 Hz (>= 2100) [343s]
