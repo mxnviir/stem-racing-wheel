@@ -466,3 +466,8 @@
 [21:52:30] calibration 2: full check 0.883 x allowable is outside [0.9, 0.99] -> stress target 25.74 -> 26.00 MPa; continuing the optimisation from its checkpoint
 [21:52:42] grid: nr 36 nt 174 nz 37 -> 219240 elements, 695304 dof, 73080 variables, 23 load cases; setup 13s; stress target 26.0 MPa (vM)
 [21:52:42] resuming from iteration 385 (beta 16.0), optimiser state restored
+[22:01:58] it 385 beta   16 m_eq 1.022 g (design 0.505) mass 1.577 g | max vM  25.7 MPa (press@16, r 12.7 z 11.8) P-norm  25.7 | grey 0.068 change 0.020 | f_spoke-mode 1423 Hz (>= 900) [556s]
+[22:07:52] it 386 beta   16 m_eq 1.020 g (design 0.503) mass 1.573 g | max vM  25.9 MPa (press@94, r 12.7 z 5.4) P-norm  26.0 | grey 0.068 change 0.020 | f_spoke-mode 1413 Hz (>= 900) [353s]
+[22:13:35] it 387 beta   16 m_eq 1.020 g (design 0.503) mass 1.573 g | max vM  26.0 MPa (press@16, r 12.7 z 11.8) P-norm  26.0 | grey 0.068 change 0.020 | f_spoke-mode 1416 Hz (>= 900) [343s]
+[22:19:27] it 388 beta   16 m_eq 1.020 g (design 0.503) mass 1.573 g | max vM  25.9 MPa (press@94, r 12.7 z 5.4) P-norm  26.0 | grey 0.067 change 0.020 | f_spoke-mode 1412 Hz (>= 900) [352s]
+[22:25:04] it 389 beta   16 m_eq 1.019 g (design 0.502) mass 1.572 g | max vM  26.0 MPa (press@26, r 12.7 z 5.4) P-norm  26.0 | grey 0.067 change 0.020 | f_spoke-mode 1416 Hz (>= 900) [338s]
