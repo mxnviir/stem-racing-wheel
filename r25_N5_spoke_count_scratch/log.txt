@@ -518,3 +518,16 @@
 [14:33:04] running stiffness 10.48..10.60 um/N over the sector (spoke-passing ripple 1 %)
 [14:34:22] buckling press@46: lambda_1 = 4.02
 [14:35:42] buckling press@41: lambda_1 = 4.02
+[14:37:01] buckling press@0: lambda_1 = 4.08
+[14:38:00] natural frequencies (Hz): 2345, 2378, 2390, 3868, 5515, 5538 (rotation 333 Hz)
+[14:38:00] done [466s]
+[14:39:05] mesh 25681 nodes, 78938 tets, 466959 dof [66s]
+[14:39:38] centrifugal at 19800 rpm: peak 2.15 MPa [99s]
+[14:43:35] 80 modes: 2345 .. 19332 Hz [335s]
+[14:43:53] modal forces of the moving patch [354s]
+[14:45:15] static sweep (no spin): q_max 0.916 [436s]
+[14:46:02] 25620 candidate nodes (static q > 0.25 or most stressed by a mode) [482s]
+[14:48:18] speed sweep: 89 speeds (refined round 1 peaks) [618s]
+[14:48:18] rolling: worst q_max 0.916 at 0 rpm (static 0.916); at 19800 rpm 0.893 [618s]
+[14:48:18] rolling dynamics: worst 0.916 x allowable up to 18000 rpm (at 0 rpm); up to 19800 rpm 0.916 at 0 rpm
+[14:48:38] === r25_N5_spoke_count_scratch done
