@@ -51,5 +51,35 @@
     "m_eq_g": 1.2448535210284568
    }
   ]
+ },
+ "optimise": {
+  "iterations": 851,
+  "converged": true,
+  "final": {
+   "it": 850,
+   "beta": 16.0,
+   "meq": 1.033031712476774,
+   "mass": 1.5774582128247023,
+   "smax": 24.98003488146227,
+   "G": 25.371788581166783,
+   "grey": 0.06580819434802064,
+   "worst": "press@55",
+   "target": 25.740000000000006,
+   "f_cyc0": 1841.6916338036035
+  },
+  "minutes": 291.84386437336605
+ },
+ "extract": {
+  "triangles": 1535952,
+  "shells": 1,
+  "cavities": 0,
+  "loose_bodies": 0,
+  "watertight": true,
+  "volume_mm3": 1355.1533569329988,
+  "mass_g": 1.5584263604729485,
+  "min_wall_added_g": 0.0014076000000000002,
+  "wall_p1_mm": 0.2953372379818152,
+  "wall_median_mm": 0.4932325083330106,
+  "holes": null
  }
 }
