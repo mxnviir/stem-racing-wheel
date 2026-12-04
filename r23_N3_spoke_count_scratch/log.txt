@@ -771,3 +771,15 @@
 [20:47:29] natural frequencies (Hz): 1428, 2375, 2376, 2389, 4671, 4689 (rotation 333 Hz)
 [20:47:29] done [1018s]
 [20:49:24] mesh 39023 nodes, 117708 tets, 701949 dof [115s]
+[20:50:43] centrifugal at 19800 rpm: peak 2.22 MPa [194s]
+[20:56:52] 80 modes: 1428 .. 18608 Hz [563s]
+[20:57:41] modal forces of the moving patch [612s]
+[21:00:52] static sweep (no spin): q_max 0.975 [803s]
+[21:02:37] 45931 candidate nodes (static q > 0.25 or most stressed by a mode) [907s]
+[21:08:01] speed sweep: 91 speeds (refined round 1 peaks) [1232s]
+[21:08:01] rolling: worst q_max 1.059 at 19800 rpm (static 0.975); at 19800 rpm 1.059 [1232s]
+[21:08:02] rolling dynamics: worst 1.046 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 1.059 at 19800 rpm
+[21:08:02] calibration 3: full check 1.046 x allowable is outside [0.9, 0.99] -> stress target 26.00 -> 25.84 MPa; continuing the optimisation from its checkpoint
+[21:08:12] grid: nr 36 nt 174 nz 37 -> 219240 elements, 695304 dof, 73080 variables, 23 load cases; setup 10s; stress target 25.8 MPa (vM)
+[21:08:12] resuming from iteration 656 (beta 16.0), optimiser state restored
+[21:19:10] it 656 beta   16 m_eq 1.003 g (design 0.486) mass 1.548 g | max vM  26.0 MPa (press@26, r 13.3 z 11.8) P-norm  26.0 | grey 0.062 change 0.020 | f_spoke-mode 1428 Hz (>= 900) [658s]
