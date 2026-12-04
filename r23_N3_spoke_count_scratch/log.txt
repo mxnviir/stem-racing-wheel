@@ -790,3 +790,7 @@
 [21:59:17] it 661 beta   16 m_eq 1.003 g (design 0.486) mass 1.546 g | max vM  25.6 MPa (press@26, r 13.3 z 11.8) P-norm  25.7 | grey 0.062 change 0.020 | f_spoke-mode 1427 Hz (>= 900) [478s]
 [22:07:14] it 662 beta   16 m_eq 1.002 g (design 0.485) mass 1.545 g | max vM  25.7 MPa (press@26, r 13.3 z 11.8) P-norm  25.8 | grey 0.062 change 0.020 | f_spoke-mode 1426 Hz (>= 900) [476s]
 [22:15:12] it 663 beta   16 m_eq 1.001 g (design 0.484) mass 1.543 g | max vM  25.6 MPa (press@26, r 13.3 z 11.8) P-norm  25.8 | grey 0.062 change 0.020 | f_spoke-mode 1418 Hz (>= 900) [478s]
+[22:23:08] it 664 beta   16 m_eq 0.998 g (design 0.481) mass 1.539 g | max vM  26.0 MPa (press@26, r 13.3 z 11.8) P-norm  26.1 | grey 0.062 change 0.020 | f_spoke-mode 1404 Hz (>= 900) [475s]
+[22:30:56] it 665 beta   16 m_eq 0.996 g (design 0.479) mass 1.535 g | max vM  26.3 MPa (press@16, r 12.7 z 5.4) P-norm  26.4 | grey 0.062 change 0.020 | f_spoke-mode 1402 Hz (>= 900) [468s]
+[22:38:41] it 666 beta   16 m_eq 0.994 g (design 0.477) mass 1.533 g | max vM  26.4 MPa (press@104, r 12.7 z 5.4) P-norm  26.5 | grey 0.062 change 0.020 | f_spoke-mode 1385 Hz (>= 900) [465s]
+[22:46:33] it 667 beta   16 m_eq 0.996 g (design 0.479) mass 1.535 g | max vM  26.3 MPa (press@10, r 12.7 z 5.4) P-norm  26.2 | grey 0.062 change 0.020 | f_spoke-mode 1400 Hz (>= 900) [472s]
