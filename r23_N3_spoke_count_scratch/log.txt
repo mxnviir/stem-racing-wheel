@@ -783,3 +783,6 @@
 [21:08:12] grid: nr 36 nt 174 nz 37 -> 219240 elements, 695304 dof, 73080 variables, 23 load cases; setup 10s; stress target 25.8 MPa (vM)
 [21:08:12] resuming from iteration 656 (beta 16.0), optimiser state restored
 [21:19:10] it 656 beta   16 m_eq 1.003 g (design 0.486) mass 1.548 g | max vM  26.0 MPa (press@26, r 13.3 z 11.8) P-norm  26.0 | grey 0.062 change 0.020 | f_spoke-mode 1428 Hz (>= 900) [658s]
+[21:27:13] it 657 beta   16 m_eq 1.004 g (design 0.487) mass 1.549 g | max vM  25.7 MPa (press@26, r 13.3 z 11.8) P-norm  25.8 | grey 0.062 change 0.020 | f_spoke-mode 1434 Hz (>= 900) [483s]
+[21:35:10] it 658 beta   16 m_eq 1.004 g (design 0.487) mass 1.548 g | max vM  25.9 MPa (press@26, r 13.3 z 11.8) P-norm  25.9 | grey 0.062 change 0.020 | f_spoke-mode 1428 Hz (>= 900) [477s]
+[21:43:18] it 659 beta   16 m_eq 1.004 g (design 0.487) mass 1.548 g | max vM  25.7 MPa (press@26, r 13.3 z 11.8) P-norm  25.8 | grey 0.062 change 0.020 | f_spoke-mode 1434 Hz (>= 900) [488s]
