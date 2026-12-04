@@ -503,3 +503,6 @@
 [01:14:08] it 419 beta   16 m_eq 0.985 g (design 0.468) mass 1.517 g | max vM  37.7 MPa (press@73, r 13.6 z 1.8) P-norm  37.7 | grey 0.069 change 0.020 | f_spoke-mode 1288 Hz (>= 900) [340s]
 [01:20:13] it 420 beta   16 m_eq 1.017 g (design 0.500) mass 1.577 g | max vM  34.6 MPa (press@94, r 12.7 z 5.4) P-norm  31.9 | grey 0.068 change 0.020 | f_spoke-mode 1447 Hz (>= 900) [365s]
 [01:26:11] it 421 beta   16 m_eq 1.058 g (design 0.541) mass 1.653 g | max vM  30.6 MPa (press@104, r 12.7 z 5.4) P-norm  29.4 | grey 0.069 change 0.020 | f_spoke-mode 1655 Hz (>= 900) [357s]
+[01:31:47] it 422 beta   16 m_eq 1.098 g (design 0.581) mass 1.722 g | max vM  24.6 MPa (press@104, r 12.7 z 5.4) P-norm  25.8 | grey 0.073 change 0.020 | f_spoke-mode 1748 Hz (>= 900) [336s]
+[01:37:40] it 423 beta   16 m_eq 1.067 g (design 0.550) mass 1.667 g | max vM  24.1 MPa (press@104, r 12.7 z 5.4) P-norm  25.2 | grey 0.070 change 0.020 | f_spoke-mode 1677 Hz (>= 900) [353s]
+[01:43:19] it 424 beta   16 m_eq 1.046 g (design 0.528) mass 1.628 g | max vM  24.9 MPa (press@16, r 12.7 z 11.8) P-norm  25.5 | grey 0.068 change 0.020 | f_spoke-mode 1609 Hz (>= 900) [339s]
