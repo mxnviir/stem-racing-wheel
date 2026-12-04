@@ -934,3 +934,13 @@
 [23:25:46] mesh: 35637 nodes, 108662 tets, 644724 dof [85s]; mass 1.547 g, m_eq 1.016 g (wheel only, no bearings)
 [23:29:08] stress: q_max 0.878 (press@89); next: press@3 0.87, press@2 0.87, press@88 0.87, press@4 0.87, press@1 0.87
 [23:29:08] running stiffness 5.87..6.08 um/N over the sector (spoke-passing ripple 3 %)
+[23:31:05] buckling press@89: lambda_1 = 7.56
+[23:33:02] buckling press@3: lambda_1 = 7.66
+[23:35:01] buckling press@2: lambda_1 = 7.65
+[23:36:22] natural frequencies (Hz): 2021, 2361, 2363, 2982, 5597, 5598 (rotation 333 Hz)
+[23:36:22] done [721s]
+[23:38:01] mesh 35637 nodes, 108662 tets, 644724 dof [99s]
+[23:38:54] centrifugal at 19800 rpm: peak 3.11 MPa [152s]
+[23:45:37] 80 modes: 2021 .. 21297 Hz [554s]
+[23:46:13] modal forces of the moving patch [590s]
+[23:48:51] static sweep (no spin): q_max 0.877 [749s]
