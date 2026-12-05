@@ -997,3 +997,22 @@
 [02:39:37] it 888 beta   16 m_eq 1.025 g (design 0.508) mass 1.564 g | max vM  26.0 MPa (press@25, r 13.6 z 2.2) P-norm  26.0 | grey 0.065 change 0.020 | f_spoke-mode 1802 Hz (>= 1200) [246s]
 [02:43:44] it 889 beta   16 m_eq 1.025 g (design 0.508) mass 1.564 g | max vM  25.7 MPa (press@25, r 13.6 z 2.2) P-norm  25.9 | grey 0.065 change 0.020 | f_spoke-mode 1795 Hz (>= 1200) [247s]
 [02:47:51] it 890 beta   16 m_eq 1.024 g (design 0.507) mass 1.563 g | max vM  26.3 MPa (press@25, r 13.6 z 2.2) P-norm  26.2 | grey 0.065 change 0.020 | f_spoke-mode 1804 Hz (>= 1200) [246s]
+[02:51:57] it 891 beta   16 m_eq 1.024 g (design 0.507) mass 1.562 g | max vM  25.8 MPa (press@25, r 13.6 z 2.2) P-norm  25.9 | grey 0.065 change 0.020 | f_spoke-mode 1777 Hz (>= 1200) [246s]
+[02:56:03] it 892 beta   16 m_eq 1.023 g (design 0.506) mass 1.562 g | max vM  26.5 MPa (press@25, r 13.6 z 2.2) P-norm  26.3 | grey 0.065 change 0.020 | f_spoke-mode 1819 Hz (>= 1200) [246s]
+[03:00:10] it 893 beta   16 m_eq 1.024 g (design 0.507) mass 1.561 g | max vM  25.9 MPa (press@25, r 13.6 z 2.2) P-norm  26.1 | grey 0.065 change 0.020 | f_spoke-mode 1763 Hz (>= 1200) [247s]
+[03:04:17] it 894 beta   16 m_eq 1.023 g (design 0.506) mass 1.562 g | max vM  26.6 MPa (press@25, r 13.6 z 2.2) P-norm  26.4 | grey 0.065 change 0.020 | f_spoke-mode 1813 Hz (>= 1200) [246s]
+[03:04:17] converged (m_eq within 0.5 % over 30 iterations)
+[03:04:22] min-wall rule added 0.001 g (OK)
+[03:06:04] extract: {'triangles': 1535080, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 1348.17861580633, 'mass_g': 1.5504054081772796, 'min_wall_added_g': 0.0014490000000000002, 'wall_p1_mm': 0.29628068581529177, 'wall_median_mm': 0.4888415806344669, 'holes': None}
+[03:06:04] verification: load every 1.00 deg across the sector (90 positions)
+[03:07:15] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[03:07:15] mesh: 34776 nodes, 105640 tets, 628161 dof [71s]; mass 1.539 g, m_eq 1.011 g (wheel only, no bearings)
+[03:09:38] stress: q_max 0.940 (press@44); next: press@43 0.94, press@45 0.94, press@42 0.93, press@46 0.93, press@41 0.92
+[03:09:38] running stiffness 5.89..6.12 um/N over the sector (spoke-passing ripple 4 %)
+[03:11:26] buckling press@44: lambda_1 = 7.79
+[03:13:01] buckling press@43: lambda_1 = 7.78
+[03:14:35] buckling press@45: lambda_1 = 7.80
+[03:15:37] natural frequencies (Hz): 2013, 2358, 2359, 2963, 5587, 5587 (rotation 333 Hz)
+[03:15:37] done [573s]
+[03:16:47] mesh 34776 nodes, 105640 tets, 628161 dof [70s]
+[03:17:29] centrifugal at 19800 rpm: peak 3.57 MPa [112s]
