@@ -441,6 +441,52 @@ respond by raising margins everywhere, not by re-shaping that mode. A dynamic-st
 gradients would close that gap; it is a larger build and slower per iteration. Steady state at each speed is
 conservative where the car only passes through a speed while accelerating.
 
+## Spoke-count study r23–r28: does N matter? (from scratch, 2026-12-02 → 12-05)
+
+Six runs identical to r22 (resin, 0.3 mm rim, 20 N radial press, rolling gate to 18,000 rpm, spoke-mode rule
+N × 300 Hz, calibration band [0.90, 0.99]) except the symmetry N = 3…8, and **started from a blank, uniform design**
+(no seed), so none inherits the 5-spoke lineage of r11–r22. r25 (N = 5) is the control against r22.
+Figure: `results_verified/spoke_count_study.png`; each run in `results_verified/rNN_*_spoke_count_scratch/`.
+
+| run | N | shape | converged | m_eq (g) | mass (g) | static q | rolling q ≤18k | ≤19.8k | buckling | lowest modes (Hz) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| r22 round 1 (seeded) | 5 | 5 spokes on a 1 mm plate | yes | **0.923** (STEP) | 1.20 | 0.76 (STEP) | 0.76 (STEP) | 0.76 | 3.35 | 1705 / 1536 (spoke mode) |
+| r23 | 3 | twin sealed discs + 2 drain holes | yes (3 cal. loops, check 0.998) | 1.012 | 1.56 | 0.95 | 1.00 | 1.01 | 6.1 | 1430, 2379 |
+| r24 | 4 | twin perforated discs | yes (2 loops) | 1.011 | 1.54 | 0.94 | 0.94 | 0.94 | 7.8 | 2013, 2358 |
+| r25 | 5 | twin sealed discs + 2 drain holes | yes (1 loop) | 0.957 | 1.47 | 0.92 | 0.92 | 0.92 | 4.0 | 2345, 2378 |
+| r26 | 6 | twin sealed 0.48 mm discs + 2 drain holes | 300-iteration cap (check in band) | 0.969 | 1.44 | 0.87 | 0.93 | 0.94 | 9.0 | 1349, 1800 |
+| r27 | 7 | twin sealed discs + 2 drain holes | yes (1 loop) | 1.034 | 1.58 | 0.88 | 0.92 | 0.92 | 5.1 | 2346, 2381 |
+| r28 | 8 | one 0.5 mm disc, perforated Y-ring under the rim | yes (2 loops) | 0.942 | 1.28 | 0.87 | 0.92 | 0.92 | 4.6 | **695**, 1288 |
+
+All six pass the full check (q ≤ 1.0), but **none beats r22**, and none has spokes.
+
+Findings:
+1. **From scratch the optimiser does not find spokes.** Every N converges to an (almost) axisymmetric disc wheel:
+   two thin discs running from the two bearing-seat ends straight to the rim (N 3, 5, 6, 7: a sealed drum, so the
+   extractor drilled Ø3 drain holes; N 4: the discs are perforated), or one central disc that splits into a
+   perforated ring under the rim (N 8). With nothing varying round the circumference, N barely matters: the spread
+   (0.94–1.03 g) is the noise of where each run settled, not a trend with N.
+2. **The seed matters more than N.** N 5 from scratch: 0.957 g; N 5 seeded from the earlier spoked lineage (r22):
+   0.923 g, 3.5 % lighter and 0.27 g less mass. Spoked designs with another N need spoked seeds (or multi-start).
+3. **Why discs come close in inertia but not in mass.** m_eq counts each gram by (r/R)². Discs put their extra
+   material at small radius (r 4–11 mm: +0.27 g mass but only +0.10 g m_eq versus r22), and because they hold the
+   rim along two continuous lines they need a lighter band under it than spokes do (−0.09 g m_eq at r 11–13.8).
+   They are 0.1–0.4 g heavier in real mass, which matters if the car is not ballasted up to a minimum weight
+   (`results_verified/r26_N6_spoke_count_scratch/web_section_vs_r22.png`).
+4. **r28's 0.5 mm disc has a 695 Hz axial (wobble) mode.** The frequency rule only watches the in-plane spoke mode;
+   the rolling check covers the wobble mode, and passes.
+
+Known issues seen in this study (not fixed yet):
+- **Calibration budget slides on every CI continuation.** `run_all.py` gives each calibration loop
+  `calibrate_iters` (150) more iterations counted from the *current* iteration, and it recomputes that when a
+  320-minute job resumes, so a loop that spans job boundaries only ends by convergence (r24 ran to it 895). Fix:
+  store the loop's cap in `summary["calibration"]` when the loop starts.
+- **Limit cycle at β 16.** r23 settled at ~1.007 g but dipped 1–3 % every 20–45 iterations (max vM overshooting to
+  29–33 MPa, then recovering), which kept resetting the 0.5 %/30-iteration convergence rule for ~150 iterations.
+- **`max_attempts` (5 jobs ≈ 27 h) stopped r24 before it converged**; it was re-dispatched by hand. Slow runs
+  (N 3: 23 load cases, ~250 s/iteration) need `max_attempts` 12.
+- r24's runner was shut down by GitHub once (exit 143); a plain re-dispatch resumed it from the branch checkpoint.
+
 ## Rim thickness vs process — read this
 
 The rim skin can't be thinner than the process's minimum printable wall. Extraction forces every wall,
