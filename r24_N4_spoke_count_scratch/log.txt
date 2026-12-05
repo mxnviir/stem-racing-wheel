@@ -1016,3 +1016,11 @@
 [03:15:37] done [573s]
 [03:16:47] mesh 34776 nodes, 105640 tets, 628161 dof [70s]
 [03:17:29] centrifugal at 19800 rpm: peak 3.57 MPa [112s]
+[03:22:06] 80 modes: 2013 .. 21235 Hz [389s]
+[03:22:27] modal forces of the moving patch [410s]
+[03:24:09] static sweep (no spin): q_max 0.940 [512s]
+[03:25:04] 24282 candidate nodes (static q > 0.25 or most stressed by a mode) [567s]
+[03:27:38] speed sweep: 125 speeds (refined round 3 peaks) [721s]
+[03:27:38] rolling: worst q_max 0.940 at 0 rpm (static 0.940); at 19800 rpm 0.878 [721s]
+[03:27:38] rolling dynamics: worst 0.940 x allowable up to 18000 rpm (at 0 rpm); up to 19800 rpm 0.940 at 0 rpm
+[03:27:57] === r24_N4_spoke_count_scratch done
