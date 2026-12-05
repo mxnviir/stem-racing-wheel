@@ -8,6 +8,8 @@ accuracy. Final designs are meant to be cross-checked independently in Ansys Stu
 > **All masses and m_eq are for the wheel body only (bearings excluded).** Headline figure: moment of inertia
 > about the axle, I = m_eq · R² (g·mm²); lower is faster.
 >
+> **Overview of methods, all runs, the spoke-count study and current status: [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md).**
+>
 > Results, run list and how to run: [`fine_runs/README.md`](fine_runs/README.md). History: [`DESIGN_LOG.md`](DESIGN_LOG.md).
 
 ---
