@@ -944,3 +944,20 @@
 [23:45:37] 80 modes: 2021 .. 21297 Hz [554s]
 [23:46:13] modal forces of the moving patch [590s]
 [23:48:51] static sweep (no spin): q_max 0.877 [749s]
+[23:50:56] === r24_N4_spoke_count_scratch: SPOKE-COUNT STUDY (r23-r28: N = 3..8, identical except N): 4-fold symmetry, started from scratch (uniform 0.5, no seed, so no run inherits the 5-spoke lineage of r11-r22; r25 = N5 from scratch is the control against r22's warm start). Same resin, 0.3 mm rim and min wall, radial 20 N press, filters, eta_e 0.55, calibration on the worse of the static and rolling checks, rolling gate 18,000 rpm 2 % damping. Scaled with N: load angles n_phi 18 per 90 deg sector (~5 deg spacing as r22), resonance rule 4 spokes x 18,000 rpm / 60 = 1200 Hz (same rule as r22). | Linux-7.0.0-1020-azure-x86_64-with-glibc2.43, 4 cpus
+[23:52:07] mesh 35637 nodes, 108662 tets, 644724 dof [71s]
+[23:52:51] centrifugal at 19800 rpm: peak 3.11 MPa [115s]
+[23:57:37] 80 modes: 2021 .. 21297 Hz [402s]
+[23:57:58] modal forces of the moving patch [423s]
+[23:59:41] static sweep (no spin): q_max 0.877 [525s]
+[00:00:37] 23345 candidate nodes (static q > 0.25 or most stressed by a mode) [581s]
+[00:03:06] speed sweep: 125 speeds (refined round 3 peaks) [730s]
+[00:03:06] rolling: worst q_max 0.877 at 0 rpm (static 0.877); at 19800 rpm 0.838 [730s]
+[00:03:06] rolling dynamics: worst 0.877 x allowable up to 18000 rpm (at 0 rpm); up to 19800 rpm 0.877 at 0 rpm
+[00:03:06] calibration 2: full check 0.878 x allowable is outside [0.9, 0.99] -> stress target 25.74 -> 26.00 MPa; continuing the optimisation from its checkpoint
+[00:03:11] grid: nr 36 nt 172 nz 37 -> 216720 elements, 687312 dof, 54180 variables, 18 load cases; setup 6s; stress target 26.0 MPa (vM)
+[00:03:11] resuming from iteration 851 (beta 16.0), optimiser state restored
+[00:07:25] it 851 beta   16 m_eq 1.030 g (design 0.513) mass 1.572 g | max vM  26.4 MPa (press@25, r 13.6 z 2.2) P-norm  26.1 | grey 0.066 change 0.020 | f_spoke-mode 1817 Hz (>= 1200) [253s]
+[00:11:34] it 852 beta   16 m_eq 1.030 g (design 0.513) mass 1.573 g | max vM  25.5 MPa (press@25, r 13.6 z 2.2) P-norm  25.8 | grey 0.066 change 0.020 | f_spoke-mode 1825 Hz (>= 1200) [249s]
+[00:15:40] it 853 beta   16 m_eq 1.029 g (design 0.512) mass 1.570 g | max vM  26.2 MPa (press@25, r 13.6 z 2.2) P-norm  26.1 | grey 0.066 change 0.020 | f_spoke-mode 1813 Hz (>= 1200) [247s]
+[00:19:47] it 854 beta   16 m_eq 1.029 g (design 0.512) mass 1.571 g | max vM  26.2 MPa (press@25, r 13.6 z 2.2) P-norm  26.1 | grey 0.066 change 0.020 | f_spoke-mode 1818 Hz (>= 1200) [247s]
