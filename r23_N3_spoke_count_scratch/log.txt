@@ -889,3 +889,13 @@
 [03:09:11] natural frequencies (Hz): 1430, 2379, 2384, 2393, 4684, 4699 (rotation 333 Hz)
 [03:09:11] done [813s]
 [03:10:38] mesh 34213 nodes, 103127 tets, 615678 dof [87s]
+[03:11:23] centrifugal at 19800 rpm: peak 2.22 MPa [132s]
+[03:16:38] 80 modes: 1430 .. 18342 Hz [447s]
+[03:17:10] modal forces of the moving patch [479s]
+[03:19:44] static sweep (no spin): q_max 0.941 [634s]
+[03:21:44] 42519 candidate nodes (static q > 0.25 or most stressed by a mode) [754s]
+[03:26:29] speed sweep: 91 speeds (refined round 1 peaks) [1038s]
+[03:26:29] rolling: worst q_max 1.010 at 19800 rpm (static 0.941); at 19800 rpm 1.010 [1038s]
+[03:26:29] rolling dynamics: worst 0.998 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 1.010 at 19800 rpm
+[03:26:29] calibration: 3 loops used, check still 0.998 x allowable (band [0.9, 0.99])
+[03:26:51] === r23_N3_spoke_count_scratch done
