@@ -1,0 +1,147 @@
+name: Wheel v2 — remaining runs (migrated from GCP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Space-separated run names (blank = all 8)"
+        required: false
+        default: ""
+      no_verify:
+        description: "Skip verify_organic globally"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  wheel-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - p3_front_N7_r28
+          - c2b_N6_front_pert
+          - s2_front_N6_f23
+          - s2_front_N6_vbrace
+          - s2_front_N6_tangent
+          - s2_rear_N8_r28
+          - s2_rear_N8_vbrace
+          - s2_rear_N8_nphi3
+
+    steps:
+      - name: Determine if this run should execute
+        id: should-run
+        run: |
+          INPUT_RUNS="${{ inputs.runs }}"
+          RUN="${{ matrix.run }}"
+          if [ -n "$INPUT_RUNS" ] && ! echo " $INPUT_RUNS " | grep -q " $RUN "; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping $RUN (not in '$INPUT_RUNS')"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.should-run.outputs.skip != 'true'
+        with:
+          ref: wheel-v2
+
+      - name: Set up swap (extra 8 GB)
+        if: steps.should-run.outputs.skip != 'true'
+        run: |
+          sudo fallocate -l 8G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -g
+
+      - name: Install OpenGL libraries for gmsh
+        if: steps.should-run.outputs.skip != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
+
+      - uses: actions/setup-python@v5
+        if: steps.should-run.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        if: steps.should-run.outputs.skip != 'true'
+        run: pip install -r wheel_v2/fine_runs/requirements.txt
+
+      - name: Check dependencies
+        if: steps.should-run.outputs.skip != 'true'
+        run: python -c "import pypardiso, gmsh, fast_simplification; print('DEPS OK')"
+
+      - name: Download newer artifact checkpoint if resuming across GHA runs
+        if: steps.should-run.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME="${{ matrix.run }}-results"
+          RUN_ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NAME&per_page=1" \
+                   --jq '.artifacts[0].workflow_run.id // empty')
+          if [ -n "$RUN_ID" ] && [ "$RUN_ID" != "${{ github.run_id }}" ]; then
+            mkdir -p "wheel_v2/fine_runs/results/${{ matrix.run }}"
+            gh run download "$RUN_ID" -R "${{ github.repository }}" -n "$NAME" -D "wheel_v2/fine_runs/results/${{ matrix.run }}" \
+              && echo "Resuming from GHA run $RUN_ID" || echo "Keeping branch checkpoint"
+          else
+            echo "No newer GHA artifact; using GCP checkpoint from wheel-v2 branch"
+          fi
+
+      - name: Run optimisation
+        if: steps.should-run.outputs.skip != 'true'
+        working-directory: wheel_v2/fine_runs
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.no_verify }}" = "true" ]; then
+            FLAGS="--no-verify"
+          fi
+          timeout 320m python run_all.py --runs-file=runs_gha.json "${{ matrix.run }}" $FLAGS 2>&1 | tee /tmp/run.log || {
+            EXIT=$?
+            if [ $EXIT -eq 124 ]; then
+              echo "::warning::Run hit 320m limit — uploading checkpoint for resume"
+            else
+              echo "::error::Run exited with code $EXIT"
+              exit $EXIT
+            fi
+          }
+
+      - name: Upload run artifact (for resume & STL retrieval)
+        if: always() && steps.should-run.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.run }}-results
+          path: wheel_v2/fine_runs/results/${{ matrix.run }}/
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Commit small results to fine-run-results branch
+        if: always() && steps.should-run.outputs.skip != 'true'
+        run: |
+          set -e
+          SRC="wheel_v2/fine_runs/results/${{ matrix.run }}"
+          if [ ! -d "$SRC" ]; then exit 0; fi
+          mkdir -p "/tmp/res/${{ matrix.run }}"
+          cp "$SRC"/summary.json "$SRC"/log.txt "$SRC"/wheel.png "$SRC"/density.npz "$SRC"/cal_* "/tmp/res/${{ matrix.run }}/" 2>/dev/null || true
+          rm -f "/tmp/res/${{ matrix.run }}"/*.stl
+          REPO_URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 --branch fine-run-results "$REPO_URL" /tmp/branch
+          cd /tmp/branch
+          mkdir -p "wv2/${{ matrix.run }}"
+          cp -r "/tmp/res/${{ matrix.run }}/." "wv2/${{ matrix.run }}/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "wheel-v2 ${{ matrix.run }} (run ${{ github.run_id }})" || echo "nothing new"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:fine-run-results && break
+            git pull -q --rebase -X theirs origin fine-run-results || true
+          done
