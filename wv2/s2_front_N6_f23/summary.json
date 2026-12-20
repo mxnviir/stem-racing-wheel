@@ -1,0 +1,81 @@
+{
+ "name": "s2_front_N6_f23",
+ "spec": {
+  "name": "s2_front_N6_f23",
+  "note": "Phase2 coarse screen: front W=13.2 N=6 seed=f23 (20k resonance gate)",
+  "setup": {
+   "W": 13.2,
+   "seats": [
+    [
+     4.1,
+     9.1
+    ]
+   ],
+   "N": 6,
+   "t_rim": 0.3,
+   "rim_zone": 2.5,
+   "h": 0.8,
+   "h_rim": 0.25,
+   "rf": 1.2,
+   "iters": 160,
+   "lcs": [
+    "press"
+   ],
+   "n_phi": 12,
+   "E": 2100.0,
+   "nu": 0.38,
+   "rho": 1150.0,
+   "strength": 52.0,
+   "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+   "eta_e": 0.55,
+   "rf_rim_r": 0.5,
+   "rim_filter_depth": 1.2,
+   "freq_min_hz": 2160.0,
+   "conv_window": 25,
+   "conv_tol": 0.002
+  },
+  "t_min": 0.3,
+  "voxel": 0.12,
+  "verify_h": 0.75,
+  "verify_step_deg": 2.0,
+  "init_from": "seeds/v2_front_N6_f23.npz",
+  "beta0": 4.0,
+  "skip_verify": true
+ },
+ "calibration": {
+  "loop": 0,
+  "sigma": null,
+  "freq_min_hz": 2160.0,
+  "history": []
+ },
+ "optimise": {
+  "iterations": 160,
+  "converged": false,
+  "final": {
+   "it": 159,
+   "beta": 16.0,
+   "meq": 0.680550661162479,
+   "mass": 0.9338341023015443,
+   "smax": 23.40842297806777,
+   "G": 23.405214049279383,
+   "grey": 0.008383071946548104,
+   "worst": "press@30",
+   "target": 23.400000000000002,
+   "f_cyc0": 2242.2676568956076
+  },
+  "minutes": 5.791318150361379
+ },
+ "extract": {
+  "triangles": 614728,
+  "shells": 1,
+  "cavities": 0,
+  "loose_bodies": 0,
+  "watertight": true,
+  "volume_mm3": 798.1817028101083,
+  "mass_g": 0.9179089582316245,
+  "min_wall_added_g": 0.00015500159999999998,
+  "wall_p1_mm": 0.30510087867926927,
+  "wall_median_mm": 0.45001262849253876,
+  "holes": null
+ }
+}
