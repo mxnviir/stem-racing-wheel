@@ -1,0 +1,81 @@
+{
+ "name": "s2_front_N6_vbrace",
+ "spec": {
+  "name": "s2_front_N6_vbrace",
+  "note": "Phase2 coarse screen: front W=13.2 N=6 seed=vbrace (20k resonance gate)",
+  "setup": {
+   "W": 13.2,
+   "seats": [
+    [
+     4.1,
+     9.1
+    ]
+   ],
+   "N": 6,
+   "t_rim": 0.3,
+   "rim_zone": 2.5,
+   "h": 0.8,
+   "h_rim": 0.25,
+   "rf": 1.2,
+   "iters": 160,
+   "lcs": [
+    "press"
+   ],
+   "n_phi": 12,
+   "E": 2100.0,
+   "nu": 0.38,
+   "rho": 1150.0,
+   "strength": 52.0,
+   "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+   "eta_e": 0.55,
+   "rf_rim_r": 0.5,
+   "rim_filter_depth": 1.2,
+   "freq_min_hz": 2160.0,
+   "conv_window": 25,
+   "conv_tol": 0.002
+  },
+  "t_min": 0.3,
+  "voxel": 0.12,
+  "verify_h": 0.75,
+  "verify_step_deg": 2.0,
+  "init_from": "seeds/v2_front_N6_vbrace.npz",
+  "beta0": 2.0,
+  "skip_verify": true
+ },
+ "calibration": {
+  "loop": 0,
+  "sigma": null,
+  "freq_min_hz": 2160.0,
+  "history": []
+ },
+ "optimise": {
+  "iterations": 160,
+  "converged": false,
+  "final": {
+   "it": 159,
+   "beta": 16.0,
+   "meq": 0.8134312237302705,
+   "mass": 1.1965670429483262,
+   "smax": 23.540563710932187,
+   "G": 23.4726366334286,
+   "grey": 0.025076436246038572,
+   "worst": "press@35",
+   "target": 23.400000000000002,
+   "f_cyc0": 2293.8041755966074
+  },
+  "minutes": 44.99818522532781
+ },
+ "extract": {
+  "triangles": 703536,
+  "shells": 1,
+  "cavities": 0,
+  "loose_bodies": 0,
+  "watertight": true,
+  "volume_mm3": 1003.2364267570282,
+  "mass_g": 1.1537218907705824,
+  "min_wall_added_g": 0.00029410559999999995,
+  "wall_p1_mm": 0.3049924577211795,
+  "wall_median_mm": 0.5811683502410778,
+  "holes": null
+ }
+}
