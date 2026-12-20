@@ -1,0 +1,95 @@
+{
+ "name": "p3_front_N7_r28",
+ "spec": {
+  "name": "p3_front_N7_r28",
+  "note": "front W=13.2 N=7 rpm=20000 freq>=2520.0 seed=seeds/s2_front_N7_r28.npz",
+  "setup": {
+   "W": 13.2,
+   "seats": [
+    [
+     4.1,
+     9.1
+    ]
+   ],
+   "N": 7,
+   "t_rim": 0.3,
+   "rim_zone": 2.5,
+   "h": 0.5,
+   "h_rim": 0.15,
+   "rf": 1.2,
+   "iters": 320,
+   "lcs": [
+    "press"
+   ],
+   "n_phi": 10,
+   "E": 2100.0,
+   "nu": 0.38,
+   "rho": 1150.0,
+   "strength": 52.0,
+   "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+   "eta_e": 0.55,
+   "rf_rim_r": 0.45,
+   "rim_filter_depth": 1.4,
+   "freq_min_hz": 2520.0,
+   "conv_window": 35,
+   "conv_tol": 0.0015
+  },
+  "t_min": 0.3,
+  "voxel": 0.1,
+  "verify_h": 0.6,
+  "verify_step_deg": 1.0,
+  "calibrate": [
+   0.9,
+   0.99
+  ],
+  "calibrate_loops": 3,
+  "calibrate_iters": 140,
+  "rolling": {
+   "rpm_max": 20000.0,
+   "zeta": 0.02,
+   "n_modes": 80,
+   "rpm_step": 250.0
+  },
+  "init_from": "seeds/s2_front_N7_r28.npz",
+  "beta0": 4.0,
+  "sigma_target": 21.0,
+  "ship_max_tris": 450000
+ },
+ "calibration": {
+  "loop": 3,
+  "sigma": 22.052827004795173,
+  "freq_min_hz": 2721.6,
+  "history": [
+   {
+    "loop": 0,
+    "sigma": 21.0,
+    "freq_min_hz": 2520.0,
+    "q_max": 1.4192619305790062,
+    "q_static": 1.288653642947384,
+    "q_rolling": 1.4192619305790062,
+    "m_eq_g": 0.7900961739546817,
+    "mass_g": 1.1026641363161362
+   },
+   {
+    "loop": 1,
+    "sigma": 20.58,
+    "freq_min_hz": 2721.6,
+    "q_max": 0.851309445389597,
+    "q_static": 0.851309445389597,
+    "q_rolling": 0.8510769768242684,
+    "m_eq_g": 0.7954398492825194,
+    "mass_g": 1.1206943972991477
+   },
+   {
+    "loop": 2,
+    "sigma": 20.649284022805613,
+    "freq_min_hz": 2721.6,
+    "q_max": 0.831909345416414,
+    "q_static": 0.8317712463104534,
+    "q_rolling": 0.831909345416414,
+    "m_eq_g": 0.7945195923069982,
+    "mass_g": 1.119498549242044
+   }
+  ]
+ }
+}

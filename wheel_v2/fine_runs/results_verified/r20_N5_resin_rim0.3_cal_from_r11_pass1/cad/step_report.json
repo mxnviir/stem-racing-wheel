@@ -1,0 +1,33 @@
+{
+ "plate_z": [
+  8.098693150972384,
+  9.10130645301234
+ ],
+ "hole_shapes_per_sector": 2,
+ "unrepresented_volume_frac": 0.012345880202141227,
+ "unrepresented_meq_g": 0.01244423168273976,
+ "fillet_mm": 0.3,
+ "od_stock_mm": 0.05,
+ "plate_rule": "median",
+ "as_machined": {
+  "valid_before_fillet": true,
+  "fillets_done": 22,
+  "fillets_failed": 0,
+  "valid": true,
+  "mass_g": 1.1360142282150159,
+  "Izz_gmm2": 174.47193703140576,
+  "m_eq_g": 0.8775812938554688,
+  "volume_mm3": 987.8384593174051,
+  "step": "/tmp/claude-0/step_t1/wheel_as_machined.step",
+  "write": "IFSelect_ReturnStatus.IFSelect_RetDone"
+ },
+ "as_printed": {
+  "valid": true,
+  "mass_g": 1.2238023293286475,
+  "Izz_gmm2": 191.98298015586647,
+  "m_eq_g": 0.9656605812376966,
+  "volume_mm3": 1064.17593854665,
+  "step": "/tmp/claude-0/step_t1/wheel_as_printed.step",
+  "write": "IFSelect_ReturnStatus.IFSelect_RetDone"
+ }
+}

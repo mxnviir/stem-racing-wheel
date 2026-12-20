@@ -1,0 +1,277 @@
+[22:21:26] === r22_N5_resin_rim0.3_freq_rolling: SLA resin from the team's TDS: rho 1.15 g/cc, E 2100 MPa (ASTM D638; ISO 2500), UTS 52 MPa (ASTM; ISO 56) -> allowable 26 MPa (SF 2), nu 0.38 assumed (not in the TDS); 0.3 mm rim skin and min wall; radial press only, N5; rf 1.2 (r07 used 0.8 = 1.6 x grid and never converged); warm start from r11's converged spoked wheel (seeds/r11_final.npz): can the fixed optimiser re-size r11's layout (thin rim bands) by itself | optimiser fixes: eta_e 0.55 (stress on a design ~0.06 mm per side thinner than the built one in the bulk, ~0.02 mm in the rim band: half the old robust gap; eta_e 0.5 in r13/r14 let the optimiser build half-dense 'grey' spokes that vanish at extraction and detached the hub) and rf_rim_r 0.45 (radial filter in the rim band = 3 x h_rim, so rim bands are sized in 0.15 mm steps instead of >= ~1 mm) | rim_filter_depth 1.2 | calibrate [0.90, 0.99] on the WORSE of the static check and the rolling-dynamics check (20 N rolling, 0-18,000 rpm top speed, 2 % damping) | resonance rule: in-plane sector-repeating mode >= 1500 Hz (= 5 spokes x 18,000 rpm / 60; the optimiser grid reads this mode 12-20 % low, so ~1.12-1.2 margin in the real part) | warm start from r20 pass 1 | Linux-7.0.0-1020-azure-x86_64-with-glibc2.43, 4 cpus
+[22:21:38] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 13s; stress target 23.4 MPa (vM)
+[22:21:38] warm start from /home/runner/work/stem-racing-wheel/stem-racing-wheel/fine_runs/seeds/r20_pass1.npz: design variables mapped, mean 0.096; beta starts at 8
+[22:25:07] it   0 beta    8 m_eq 0.872 g (design 0.355) mass 1.108 g | max vM 235.5 MPa (press@0, r 9.6 z 8.8) P-norm 235.5 | grey 0.029 change 0.020 | f_spoke-mode 686 Hz (>= 1500) [209s]
+[22:28:36] it   1 beta    8 m_eq 0.880 g (design 0.363) mass 1.118 g | max vM 165.5 MPa (press@0, r 9.6 z 8.8) P-norm 167.2 | grey 0.029 change 0.020 | f_spoke-mode 733 Hz (>= 1500) [208s]
+[22:32:02] it   2 beta    8 m_eq 0.886 g (design 0.369) mass 1.125 g | max vM 123.1 MPa (press@0, r 9.6 z 8.8) P-norm 125.0 | grey 0.030 change 0.020 | f_spoke-mode 752 Hz (>= 1500) [207s]
+[22:35:28] it   3 beta    8 m_eq 0.891 g (design 0.374) mass 1.131 g | max vM  95.6 MPa (press@36, r 9.6 z 8.3) P-norm  97.3 | grey 0.031 change 0.020 | f_spoke-mode 755 Hz (>= 1500) [206s]
+[22:38:54] it   4 beta    8 m_eq 0.896 g (design 0.379) mass 1.137 g | max vM  75.6 MPa (press@36, r 9.6 z 8.3) P-norm  77.4 | grey 0.032 change 0.020 | f_spoke-mode 754 Hz (>= 1500) [206s]
+[22:42:25] it   5 beta    8 m_eq 0.902 g (design 0.385) mass 1.146 g | max vM  61.6 MPa (press@36, r 9.6 z 8.3) P-norm  63.3 | grey 0.033 change 0.020 | f_spoke-mode 813 Hz (>= 1500) [211s]
+[22:45:55] it   6 beta    8 m_eq 0.907 g (design 0.390) mass 1.157 g | max vM  50.8 MPa (press@36, r 9.6 z 8.3) P-norm  52.7 | grey 0.034 change 0.020 | f_spoke-mode 871 Hz (>= 1500) [209s]
+[22:49:22] it   7 beta    8 m_eq 0.914 g (design 0.397) mass 1.169 g | max vM  44.6 MPa (press@15, r 9.1 z 8.3) P-norm  45.3 | grey 0.035 change 0.020 | f_spoke-mode 937 Hz (>= 1500) [207s]
+[22:52:50] it   8 beta    8 m_eq 0.921 g (design 0.404) mass 1.183 g | max vM  41.3 MPa (press@15, r 9.1 z 8.3) P-norm  40.8 | grey 0.036 change 0.020 | f_spoke-mode 995 Hz (>= 1500) [208s]
+[22:56:18] it   9 beta    8 m_eq 0.928 g (design 0.411) mass 1.196 g | max vM  38.3 MPa (press@15, r 9.1 z 8.3) P-norm  37.6 | grey 0.037 change 0.020 | f_spoke-mode 1046 Hz (>= 1500) [207s]
+[22:59:45] it  10 beta    8 m_eq 0.935 g (design 0.418) mass 1.211 g | max vM  35.4 MPa (press@15, r 9.1 z 8.3) P-norm  34.9 | grey 0.039 change 0.020 | f_spoke-mode 1093 Hz (>= 1500) [208s]
+[23:03:11] it  11 beta    8 m_eq 0.943 g (design 0.426) mass 1.226 g | max vM  32.3 MPa (press@15, r 9.1 z 8.3) P-norm  32.5 | grey 0.041 change 0.020 | f_spoke-mode 1137 Hz (>= 1500) [206s]
+[23:06:39] it  12 beta    8 m_eq 0.951 g (design 0.434) mass 1.241 g | max vM  29.3 MPa (press@15, r 9.1 z 8.3) P-norm  30.0 | grey 0.042 change 0.020 | f_spoke-mode 1180 Hz (>= 1500) [208s]
+[23:10:06] it  13 beta    8 m_eq 0.958 g (design 0.441) mass 1.256 g | max vM  26.4 MPa (press@15, r 9.1 z 8.3) P-norm  27.6 | grey 0.044 change 0.020 | f_spoke-mode 1225 Hz (>= 1500) [206s]
+[23:13:31] it  14 beta    8 m_eq 0.966 g (design 0.449) mass 1.272 g | max vM  25.6 MPa (press@21, r 9.6 z 8.3) P-norm  26.2 | grey 0.046 change 0.020 | f_spoke-mode 1271 Hz (>= 1500) [205s]
+[23:16:59] it  15 beta    8 m_eq 0.971 g (design 0.454) mass 1.287 g | max vM  25.6 MPa (press@21, r 9.6 z 8.3) P-norm  25.7 | grey 0.047 change 0.020 | f_spoke-mode 1319 Hz (>= 1500) [208s]
+[23:20:27] it  16 beta    8 m_eq 0.982 g (design 0.465) mass 1.308 g | max vM  25.1 MPa (press@15, r 9.6 z 8.3) P-norm  25.2 | grey 0.050 change 0.020 | f_spoke-mode 1366 Hz (>= 1500) [208s]
+[23:23:54] it  17 beta    8 m_eq 0.994 g (design 0.477) mass 1.331 g | max vM  24.3 MPa (press@21, r 9.6 z 8.3) P-norm  24.6 | grey 0.052 change 0.020 | f_spoke-mode 1415 Hz (>= 1500) [207s]
+[23:27:22] it  18 beta    8 m_eq 1.007 g (design 0.490) mass 1.356 g | max vM  23.2 MPa (press@15, r 9.6 z 8.3) P-norm  23.7 | grey 0.054 change 0.020 | f_spoke-mode 1465 Hz (>= 1500) [208s]
+[23:30:46] it  19 beta    8 m_eq 1.023 g (design 0.506) mass 1.385 g | max vM  22.1 MPa (press@15, r 9.6 z 8.3) P-norm  22.8 | grey 0.057 change 0.020 | f_spoke-mode 1512 Hz (>= 1500) [204s]
+[23:34:10] it  20 beta    8 m_eq 0.998 g (design 0.481) mass 1.348 g | max vM  23.9 MPa (press@21, r 9.6 z 8.3) P-norm  23.6 | grey 0.054 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[23:37:37] it  21 beta    8 m_eq 0.992 g (design 0.475) mass 1.338 g | max vM  21.9 MPa (press@21, r 9.6 z 8.3) P-norm  22.7 | grey 0.052 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [207s]
+[23:41:03] it  22 beta    8 m_eq 0.973 g (design 0.456) mass 1.312 g | max vM  22.7 MPa (press@21, r 9.6 z 8.3) P-norm  23.0 | grey 0.050 change 0.020 | f_spoke-mode 1498 Hz (>= 1500) [206s]
+[23:44:28] it  23 beta    8 m_eq 0.960 g (design 0.443) mass 1.294 g | max vM  23.4 MPa (press@21, r 9.6 z 8.3) P-norm  23.4 | grey 0.048 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[23:47:53] it  24 beta    8 m_eq 0.953 g (design 0.436) mass 1.283 g | max vM  22.5 MPa (press@21, r 9.6 z 8.3) P-norm  23.0 | grey 0.046 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[23:51:20] it  25 beta   16 m_eq 0.919 g (design 0.402) mass 1.227 g | max vM  23.5 MPa (press@36, r 13.4 z 9.3) P-norm  22.6 | grey 0.017 change 0.020 | f_spoke-mode 1663 Hz (>= 1500) [207s]
+[23:54:51] it  26 beta   16 m_eq 0.906 g (design 0.389) mass 1.203 g | max vM  25.8 MPa (press@31, r 13.4 z 7.8) P-norm  24.6 | grey 0.015 change 0.020 | f_spoke-mode 1565 Hz (>= 1500) [211s]
+[23:58:19] it  27 beta   16 m_eq 0.920 g (design 0.403) mass 1.228 g | max vM  23.8 MPa (press@36, r 13.4 z 9.3) P-norm  23.8 | grey 0.017 change 0.020 | f_spoke-mode 1659 Hz (>= 1500) [208s]
+[00:01:43] it  28 beta   16 m_eq 0.922 g (design 0.405) mass 1.225 g | max vM  23.1 MPa (press@36, r 13.4 z 9.3) P-norm  23.3 | grey 0.016 change 0.020 | f_spoke-mode 1650 Hz (>= 1500) [204s]
+[00:05:10] it  29 beta   16 m_eq 0.914 g (design 0.397) mass 1.209 g | max vM  23.0 MPa (press@36, r 13.4 z 9.3) P-norm  23.2 | grey 0.014 change 0.020 | f_spoke-mode 1573 Hz (>= 1500) [207s]
+[00:08:36] it  30 beta   16 m_eq 0.908 g (design 0.391) mass 1.196 g | max vM  23.4 MPa (press@36, r 13.4 z 9.3) P-norm  23.4 | grey 0.013 change 0.020 | f_spoke-mode 1507 Hz (>= 1500) [207s]
+[00:12:01] it  31 beta   16 m_eq 0.906 g (design 0.389) mass 1.191 g | max vM  23.4 MPa (press@36, r 13.4 z 9.3) P-norm  23.4 | grey 0.012 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [205s]
+[00:15:27] it  32 beta   16 m_eq 0.904 g (design 0.387) mass 1.187 g | max vM  23.4 MPa (press@36, r 13.4 z 9.3) P-norm  23.4 | grey 0.012 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[00:18:53] it  33 beta   16 m_eq 0.902 g (design 0.385) mass 1.184 g | max vM  23.4 MPa (press@36, r 13.4 z 9.3) P-norm  23.4 | grey 0.012 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[00:22:20] it  34 beta   16 m_eq 0.900 g (design 0.383) mass 1.181 g | max vM  23.5 MPa (press@36, r 13.4 z 9.3) P-norm  23.5 | grey 0.011 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [207s]
+[00:25:46] it  35 beta   16 m_eq 0.900 g (design 0.383) mass 1.179 g | max vM  23.4 MPa (press@36, r 13.4 z 9.3) P-norm  23.4 | grey 0.011 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[00:29:12] it  36 beta   16 m_eq 0.899 g (design 0.382) mass 1.177 g | max vM  23.4 MPa (press@36, r 13.4 z 9.3) P-norm  23.4 | grey 0.011 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[00:32:38] it  37 beta   16 m_eq 0.898 g (design 0.381) mass 1.176 g | max vM  23.4 MPa (press@36, r 13.4 z 9.3) P-norm  23.4 | grey 0.011 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[00:36:06] it  38 beta   16 m_eq 0.898 g (design 0.381) mass 1.175 g | max vM  23.4 MPa (press@36, r 13.4 z 7.8) P-norm  23.4 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [208s]
+[00:39:33] it  39 beta   16 m_eq 0.897 g (design 0.380) mass 1.173 g | max vM  23.3 MPa (press@36, r 13.4 z 7.8) P-norm  23.4 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [207s]
+[00:42:59] it  40 beta   16 m_eq 0.896 g (design 0.379) mass 1.171 g | max vM  23.1 MPa (press@36, r 13.4 z 7.8) P-norm  23.3 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[00:46:26] it  41 beta   16 m_eq 0.893 g (design 0.376) mass 1.168 g | max vM  23.1 MPa (press@0, r 13.4 z 9.3) P-norm  23.3 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [208s]
+[00:49:52] it  42 beta   16 m_eq 0.891 g (design 0.374) mass 1.165 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[00:53:18] it  43 beta   16 m_eq 0.890 g (design 0.373) mass 1.164 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[00:56:44] it  44 beta   16 m_eq 0.890 g (design 0.373) mass 1.164 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.3 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[01:00:10] it  45 beta   16 m_eq 0.889 g (design 0.372) mass 1.162 g | max vM  23.5 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[01:03:35] it  46 beta   16 m_eq 0.889 g (design 0.372) mass 1.162 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.010 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[01:06:58] it  47 beta   16 m_eq 0.888 g (design 0.371) mass 1.162 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [203s]
+[01:10:22] it  48 beta   16 m_eq 0.888 g (design 0.371) mass 1.161 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[01:13:45] it  49 beta   16 m_eq 0.888 g (design 0.371) mass 1.161 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[01:17:09] it  50 beta   16 m_eq 0.887 g (design 0.370) mass 1.160 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [203s]
+[01:20:33] it  51 beta   16 m_eq 0.886 g (design 0.369) mass 1.159 g | max vM  23.5 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[01:23:56] it  52 beta   16 m_eq 0.887 g (design 0.370) mass 1.159 g | max vM  23.3 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [203s]
+[01:27:19] it  53 beta   16 m_eq 0.886 g (design 0.369) mass 1.159 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [203s]
+[01:30:43] it  54 beta   16 m_eq 0.886 g (design 0.369) mass 1.158 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[01:34:06] it  55 beta   16 m_eq 0.885 g (design 0.368) mass 1.158 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [203s]
+[01:37:32] it  56 beta   16 m_eq 0.885 g (design 0.368) mass 1.157 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[01:40:59] it  57 beta   16 m_eq 0.885 g (design 0.368) mass 1.157 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[01:44:25] it  58 beta   16 m_eq 0.885 g (design 0.368) mass 1.157 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [207s]
+[01:47:51] it  59 beta   16 m_eq 0.884 g (design 0.367) mass 1.156 g | max vM  23.5 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[01:51:17] it  60 beta   16 m_eq 0.884 g (design 0.367) mass 1.156 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[01:54:42] it  61 beta   16 m_eq 0.884 g (design 0.367) mass 1.155 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[01:58:06] it  62 beta   16 m_eq 0.884 g (design 0.367) mass 1.156 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[02:01:30] it  63 beta   16 m_eq 0.883 g (design 0.366) mass 1.155 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[02:04:55] it  64 beta   16 m_eq 0.883 g (design 0.366) mass 1.155 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[02:08:19] it  65 beta   16 m_eq 0.883 g (design 0.366) mass 1.155 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[02:11:43] it  66 beta   16 m_eq 0.883 g (design 0.366) mass 1.155 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[02:15:07] it  67 beta   16 m_eq 0.883 g (design 0.366) mass 1.155 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[02:18:33] it  68 beta   16 m_eq 0.883 g (design 0.366) mass 1.155 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[02:21:58] it  69 beta   16 m_eq 0.883 g (design 0.366) mass 1.154 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[02:25:27] it  70 beta   16 m_eq 0.883 g (design 0.366) mass 1.154 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [208s]
+[02:28:56] it  71 beta   16 m_eq 0.882 g (design 0.365) mass 1.154 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [209s]
+[02:32:21] it  72 beta   16 m_eq 0.882 g (design 0.365) mass 1.154 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[02:35:47] it  73 beta   16 m_eq 0.882 g (design 0.365) mass 1.154 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[02:39:15] it  74 beta   16 m_eq 0.882 g (design 0.365) mass 1.154 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [208s]
+[02:42:40] it  75 beta   16 m_eq 0.882 g (design 0.365) mass 1.154 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[02:46:07] it  76 beta   16 m_eq 0.882 g (design 0.365) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [207s]
+[02:49:33] it  77 beta   16 m_eq 0.882 g (design 0.365) mass 1.154 g | max vM  23.3 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[02:52:57] it  78 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[02:56:23] it  79 beta   16 m_eq 0.882 g (design 0.365) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[02:59:48] it  80 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[03:03:13] it  81 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.4 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[03:06:39] it  82 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.3 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[03:10:06] it  83 beta   16 m_eq 0.881 g (design 0.364) mass 1.152 g | max vM  23.5 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [206s]
+[03:13:32] it  84 beta   16 m_eq 0.881 g (design 0.364) mass 1.153 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [207s]
+[03:16:58] it  85 beta   16 m_eq 0.881 g (design 0.363) mass 1.152 g | max vM  23.5 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [205s]
+[03:20:21] it  86 beta   16 m_eq 0.881 g (design 0.364) mass 1.152 g | max vM  23.3 MPa (press@0, r 13.4 z 7.8) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [204s]
+[03:20:21] converged (m_eq within 0.5 % over 30 iterations)
+[03:20:27] min-wall rule added 0.000 g (OK)
+[03:21:14] extract: {'triangles': 1018168, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 996.8177397330215, 'mass_g': 1.1463404006929747, 'min_wall_added_g': 0.0, 'wall_p1_mm': 0.3010724448071369, 'wall_median_mm': 0.32863998918892623, 'holes': None}
+[03:21:14] verification: load every 1.00 deg across the sector (72 positions)
+[03:22:06] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[03:22:06] mesh: 22676 nodes, 71174 tets, 413598 dof [53s]; mass 1.135 g, m_eq 0.873 g (wheel only, no bearings)
+[03:23:42] stress: q_max 1.022 (press@50); next: press@51 1.02, press@49 1.01, press@52 1.00, press@48 0.98, press@53 0.97
+[03:23:42] running stiffness 2.08..4.84 um/N over the sector (spoke-passing ripple 85 %)
+[03:24:51] buckling press@50: lambda_1 = 3.30
+[03:26:00] buckling press@51: lambda_1 = 3.31
+[03:27:09] buckling press@49: lambda_1 = 3.29
+[03:27:42] natural frequencies (Hz): 622, 626, 994, 1101, 1102, 1680 (rotation 333 Hz)
+[03:27:42] done [389s]
+[03:28:35] mesh 22676 nodes, 71174 tets, 413598 dof [52s]
+[03:28:45] centrifugal at 19800 rpm: peak 2.14 MPa [63s]
+[03:32:13] 80 modes: 622 .. 18000 Hz [271s]
+[03:32:42] modal forces of the moving patch [300s]
+[03:33:42] static sweep (no spin): q_max 1.022 [360s]
+[03:34:32] 34522 candidate nodes (static q > 0.25 or most stressed by a mode) [410s]
+[03:39:10] speed sweep: 127 speeds (refined round 3 peaks) [687s]
+[03:39:10] rolling: worst q_max 1.889 at 19800 rpm (static 1.022); at 19800 rpm 1.889 [687s]
+[03:39:10] rolling dynamics: worst 1.238 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 1.889 at 19800 rpm
+[03:39:10] calibration 1: full check 1.238 x allowable is outside [0.9, 0.99] -> stress target 23.40 -> 20.63 MPa; continuing the optimisation from its checkpoint
+[03:39:22] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 12s; stress target 20.6 MPa (vM)
+[03:39:22] resuming from iteration 87 (beta 16.0), optimiser state restored
+[03:42:17] === r22_N5_resin_rim0.3_freq_rolling: SLA resin from the team's TDS: rho 1.15 g/cc, E 2100 MPa (ASTM D638; ISO 2500), UTS 52 MPa (ASTM; ISO 56) -> allowable 26 MPa (SF 2), nu 0.38 assumed (not in the TDS); 0.3 mm rim skin and min wall; radial press only, N5; rf 1.2 (r07 used 0.8 = 1.6 x grid and never converged); warm start from r11's converged spoked wheel (seeds/r11_final.npz): can the fixed optimiser re-size r11's layout (thin rim bands) by itself | optimiser fixes: eta_e 0.55 (stress on a design ~0.06 mm per side thinner than the built one in the bulk, ~0.02 mm in the rim band: half the old robust gap; eta_e 0.5 in r13/r14 let the optimiser build half-dense 'grey' spokes that vanish at extraction and detached the hub) and rf_rim_r 0.45 (radial filter in the rim band = 3 x h_rim, so rim bands are sized in 0.15 mm steps instead of >= ~1 mm) | rim_filter_depth 1.2 | calibrate [0.90, 0.99] on the WORSE of the static check and the rolling-dynamics check (20 N rolling, 0-18,000 rpm top speed, 2 % damping) | resonance rule: in-plane sector-repeating mode >= 1500 Hz (= 5 spokes x 18,000 rpm / 60; the optimiser grid reads this mode 12-20 % low, so ~1.12-1.2 margin in the real part) | warm start from r20 pass 1 | Linux-7.0.0-1020-azure-x86_64-with-glibc2.43, 4 cpus
+[03:42:28] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 11s; stress target 20.6 MPa (vM)
+[03:42:28] resuming from iteration 87 (beta 16.0), optimiser state restored
+[03:45:05] it  87 beta   16 m_eq 0.881 g (design 0.364) mass 1.152 g | max vM  23.4 MPa (press@0, r 13.4 z 9.3) P-norm  23.4 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [156s]
+[03:47:39] it  88 beta   16 m_eq 0.887 g (design 0.370) mass 1.162 g | max vM  22.5 MPa (press@0, r 13.4 z 7.8) P-norm  22.8 | grey 0.010 change 0.020 | f_spoke-mode 1530 Hz (>= 1500) [154s]
+[03:50:10] it  89 beta   16 m_eq 0.894 g (design 0.377) mass 1.173 g | max vM  21.8 MPa (press@0, r 13.4 z 7.8) P-norm  22.2 | grey 0.012 change 0.020 | f_spoke-mode 1559 Hz (>= 1500) [151s]
+[03:52:40] it  90 beta   16 m_eq 0.902 g (design 0.385) mass 1.187 g | max vM  21.3 MPa (press@57, r 13.9 z 4.1) P-norm  21.7 | grey 0.014 change 0.020 | f_spoke-mode 1588 Hz (>= 1500) [150s]
+[03:55:07] it  91 beta   16 m_eq 0.913 g (design 0.396) mass 1.202 g | max vM  21.3 MPa (press@57, r 13.9 z 4.1) P-norm  21.4 | grey 0.016 change 0.020 | f_spoke-mode 1616 Hz (>= 1500) [147s]
+[03:57:38] it  92 beta   16 m_eq 0.925 g (design 0.408) mass 1.221 g | max vM  21.2 MPa (press@57, r 13.9 z 4.1) P-norm  21.3 | grey 0.019 change 0.020 | f_spoke-mode 1647 Hz (>= 1500) [150s]
+[04:00:09] it  93 beta   16 m_eq 0.940 g (design 0.423) mass 1.244 g | max vM  21.2 MPa (press@57, r 13.9 z 4.1) P-norm  21.2 | grey 0.023 change 0.020 | f_spoke-mode 1679 Hz (>= 1500) [151s]
+[04:02:42] it  94 beta   16 m_eq 0.956 g (design 0.439) mass 1.268 g | max vM  21.3 MPa (press@36, r 13.4 z 7.8) P-norm  21.2 | grey 0.025 change 0.020 | f_spoke-mode 1707 Hz (>= 1500) [153s]
+[04:05:15] it  95 beta   16 m_eq 0.971 g (design 0.454) mass 1.294 g | max vM  21.0 MPa (press@57, r 13.9 z 4.1) P-norm  21.0 | grey 0.028 change 0.020 | f_spoke-mode 1739 Hz (>= 1500) [153s]
+[04:07:45] it  96 beta   16 m_eq 0.990 g (design 0.473) mass 1.324 g | max vM  21.5 MPa (press@36, r 13.4 z 9.3) P-norm  21.2 | grey 0.030 change 0.020 | f_spoke-mode 1766 Hz (>= 1500) [150s]
+[04:10:12] it  97 beta   16 m_eq 1.006 g (design 0.489) mass 1.350 g | max vM  20.9 MPa (press@0, r 13.4 z 9.3) P-norm  20.9 | grey 0.031 change 0.020 | f_spoke-mode 1792 Hz (>= 1500) [146s]
+[04:12:41] it  98 beta   16 m_eq 1.026 g (design 0.509) mass 1.383 g | max vM  21.1 MPa (press@36, r 13.4 z 7.8) P-norm  20.9 | grey 0.032 change 0.020 | f_spoke-mode 1819 Hz (>= 1500) [149s]
+[04:15:07] it  99 beta   16 m_eq 1.042 g (design 0.525) mass 1.410 g | max vM  20.8 MPa (press@0, r 13.4 z 9.3) P-norm  20.8 | grey 0.033 change 0.020 | f_spoke-mode 1845 Hz (>= 1500) [146s]
+[04:17:32] it 100 beta   16 m_eq 1.027 g (design 0.510) mass 1.380 g | max vM  20.7 MPa (press@0, r 13.4 z 7.8) P-norm  20.7 | grey 0.031 change 0.020 | f_spoke-mode 1802 Hz (>= 1500) [145s]
+[04:19:57] it 101 beta   16 m_eq 1.011 g (design 0.494) mass 1.349 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.028 change 0.020 | f_spoke-mode 1756 Hz (>= 1500) [145s]
+[04:22:21] it 102 beta   16 m_eq 0.996 g (design 0.479) mass 1.320 g | max vM  21.0 MPa (press@0, r 13.4 z 9.3) P-norm  20.8 | grey 0.025 change 0.020 | f_spoke-mode 1699 Hz (>= 1500) [144s]
+[04:24:49] it 103 beta   16 m_eq 0.994 g (design 0.477) mass 1.311 g | max vM  20.2 MPa (press@15, r 13.9 z 13.1) P-norm  20.4 | grey 0.023 change 0.020 | f_spoke-mode 1672 Hz (>= 1500) [148s]
+[04:27:12] it 104 beta   16 m_eq 0.978 g (design 0.461) mass 1.284 g | max vM  21.1 MPa (press@0, r 13.4 z 7.8) P-norm  20.9 | grey 0.020 change 0.020 | f_spoke-mode 1608 Hz (>= 1500) [143s]
+[04:29:37] it 105 beta   16 m_eq 0.982 g (design 0.465) mass 1.289 g | max vM  20.2 MPa (press@15, r 13.9 z 13.1) P-norm  20.4 | grey 0.020 change 0.020 | f_spoke-mode 1641 Hz (>= 1500) [145s]
+[04:32:02] it 106 beta   16 m_eq 0.969 g (design 0.452) mass 1.267 g | max vM  20.8 MPa (press@0, r 13.4 z 7.8) P-norm  20.7 | grey 0.017 change 0.020 | f_spoke-mode 1578 Hz (>= 1500) [144s]
+[04:34:28] it 107 beta   16 m_eq 0.968 g (design 0.451) mass 1.266 g | max vM  20.5 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.017 change 0.020 | f_spoke-mode 1608 Hz (>= 1500) [146s]
+[04:36:53] it 108 beta   16 m_eq 0.962 g (design 0.445) mass 1.256 g | max vM  20.7 MPa (press@0, r 13.4 z 7.8) P-norm  20.7 | grey 0.015 change 0.020 | f_spoke-mode 1579 Hz (>= 1500) [144s]
+[04:39:17] it 109 beta   16 m_eq 0.959 g (design 0.442) mass 1.253 g | max vM  20.6 MPa (press@0, r 13.4 z 7.8) P-norm  20.6 | grey 0.015 change 0.020 | f_spoke-mode 1604 Hz (>= 1500) [145s]
+[04:41:42] it 110 beta   16 m_eq 0.954 g (design 0.437) mass 1.246 g | max vM  20.6 MPa (press@0, r 13.4 z 7.8) P-norm  20.6 | grey 0.014 change 0.020 | f_spoke-mode 1584 Hz (>= 1500) [144s]
+[04:44:05] it 111 beta   16 m_eq 0.951 g (design 0.434) mass 1.241 g | max vM  20.7 MPa (press@0, r 13.4 z 7.8) P-norm  20.7 | grey 0.013 change 0.020 | f_spoke-mode 1597 Hz (>= 1500) [144s]
+[04:46:28] it 112 beta   16 m_eq 0.949 g (design 0.432) mass 1.239 g | max vM  20.6 MPa (press@0, r 13.4 z 7.8) P-norm  20.6 | grey 0.013 change 0.020 | f_spoke-mode 1593 Hz (>= 1500) [143s]
+[04:48:53] it 113 beta   16 m_eq 0.946 g (design 0.429) mass 1.235 g | max vM  20.7 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.012 change 0.020 | f_spoke-mode 1595 Hz (>= 1500) [144s]
+[04:51:16] it 114 beta   16 m_eq 0.945 g (design 0.428) mass 1.233 g | max vM  20.7 MPa (press@0, r 13.4 z 9.3) P-norm  20.7 | grey 0.012 change 0.020 | f_spoke-mode 1585 Hz (>= 1500) [144s]
+[04:53:38] it 115 beta   16 m_eq 0.944 g (design 0.427) mass 1.233 g | max vM  20.7 MPa (press@0, r 13.4 z 9.3) P-norm  20.7 | grey 0.012 change 0.020 | f_spoke-mode 1595 Hz (>= 1500) [142s]
+[04:56:01] it 116 beta   16 m_eq 0.944 g (design 0.427) mass 1.232 g | max vM  20.6 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.011 change 0.020 | f_spoke-mode 1591 Hz (>= 1500) [143s]
+[04:58:22] it 117 beta   16 m_eq 0.942 g (design 0.425) mass 1.229 g | max vM  20.6 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.011 change 0.020 | f_spoke-mode 1585 Hz (>= 1500) [141s]
+[05:00:41] it 118 beta   16 m_eq 0.941 g (design 0.424) mass 1.228 g | max vM  20.7 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.011 change 0.020 | f_spoke-mode 1580 Hz (>= 1500) [139s]
+[05:03:02] it 119 beta   16 m_eq 0.941 g (design 0.424) mass 1.227 g | max vM  20.7 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.011 change 0.020 | f_spoke-mode 1577 Hz (>= 1500) [141s]
+[05:05:25] it 120 beta   16 m_eq 0.940 g (design 0.423) mass 1.227 g | max vM  20.7 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1574 Hz (>= 1500) [142s]
+[05:07:48] it 121 beta   16 m_eq 0.940 g (design 0.423) mass 1.226 g | max vM  20.6 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1572 Hz (>= 1500) [143s]
+[05:10:12] it 122 beta   16 m_eq 0.940 g (design 0.423) mass 1.225 g | max vM  20.6 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1567 Hz (>= 1500) [144s]
+[05:12:33] it 123 beta   16 m_eq 0.939 g (design 0.422) mass 1.224 g | max vM  20.6 MPa (press@0, r 13.4 z 9.3) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1563 Hz (>= 1500) [142s]
+[05:14:55] it 124 beta   16 m_eq 0.938 g (design 0.421) mass 1.223 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1556 Hz (>= 1500) [142s]
+[05:17:17] it 125 beta   16 m_eq 0.938 g (design 0.421) mass 1.223 g | max vM  20.7 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1555 Hz (>= 1500) [142s]
+[05:19:40] it 126 beta   16 m_eq 0.938 g (design 0.421) mass 1.222 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1552 Hz (>= 1500) [142s]
+[05:22:03] it 127 beta   16 m_eq 0.938 g (design 0.421) mass 1.222 g | max vM  20.7 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1550 Hz (>= 1500) [143s]
+[05:24:26] it 128 beta   16 m_eq 0.938 g (design 0.421) mass 1.222 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1549 Hz (>= 1500) [143s]
+[05:26:49] it 129 beta   16 m_eq 0.938 g (design 0.421) mass 1.221 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1548 Hz (>= 1500) [143s]
+[05:29:12] it 130 beta   16 m_eq 0.938 g (design 0.421) mass 1.221 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.010 change 0.020 | f_spoke-mode 1546 Hz (>= 1500) [143s]
+[05:31:33] it 131 beta   16 m_eq 0.937 g (design 0.420) mass 1.220 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1545 Hz (>= 1500) [141s]
+[05:33:55] it 132 beta   16 m_eq 0.937 g (design 0.420) mass 1.220 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1544 Hz (>= 1500) [142s]
+[05:36:15] it 133 beta   16 m_eq 0.937 g (design 0.420) mass 1.220 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1546 Hz (>= 1500) [140s]
+[05:38:36] it 134 beta   16 m_eq 0.937 g (design 0.420) mass 1.219 g | max vM  20.7 MPa (press@31, r 13.4 z 7.8) P-norm  20.7 | grey 0.009 change 0.020 | f_spoke-mode 1539 Hz (>= 1500) [141s]
+[05:40:57] it 135 beta   16 m_eq 0.937 g (design 0.420) mass 1.220 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1546 Hz (>= 1500) [141s]
+[05:43:20] it 136 beta   16 m_eq 0.936 g (design 0.419) mass 1.219 g | max vM  20.7 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1537 Hz (>= 1500) [143s]
+[05:45:43] it 137 beta   16 m_eq 0.937 g (design 0.420) mass 1.219 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1542 Hz (>= 1500) [143s]
+[05:48:05] it 138 beta   16 m_eq 0.936 g (design 0.419) mass 1.218 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1540 Hz (>= 1500) [142s]
+[05:50:28] it 139 beta   16 m_eq 0.936 g (design 0.419) mass 1.217 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1536 Hz (>= 1500) [143s]
+[05:52:50] it 140 beta   16 m_eq 0.936 g (design 0.419) mass 1.218 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1537 Hz (>= 1500) [142s]
+[05:55:12] it 141 beta   16 m_eq 0.936 g (design 0.419) mass 1.217 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1539 Hz (>= 1500) [142s]
+[05:57:34] it 142 beta   16 m_eq 0.936 g (design 0.419) mass 1.217 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1537 Hz (>= 1500) [142s]
+[05:59:55] it 143 beta   16 m_eq 0.936 g (design 0.419) mass 1.217 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1538 Hz (>= 1500) [141s]
+[06:02:14] it 144 beta   16 m_eq 0.936 g (design 0.419) mass 1.217 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1537 Hz (>= 1500) [139s]
+[06:04:35] it 145 beta   16 m_eq 0.935 g (design 0.418) mass 1.216 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1536 Hz (>= 1500) [141s]
+[06:06:59] it 146 beta   16 m_eq 0.935 g (design 0.418) mass 1.216 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1538 Hz (>= 1500) [144s]
+[06:09:21] it 147 beta   16 m_eq 0.935 g (design 0.418) mass 1.216 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1535 Hz (>= 1500) [142s]
+[06:11:43] it 148 beta   16 m_eq 0.935 g (design 0.418) mass 1.216 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1538 Hz (>= 1500) [141s]
+[06:14:05] it 149 beta   16 m_eq 0.935 g (design 0.418) mass 1.216 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1537 Hz (>= 1500) [143s]
+[06:16:28] it 150 beta   16 m_eq 0.935 g (design 0.418) mass 1.215 g | max vM  20.7 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1536 Hz (>= 1500) [142s]
+[06:18:50] it 151 beta   16 m_eq 0.935 g (design 0.418) mass 1.215 g | max vM  20.6 MPa (press@31, r 13.4 z 9.3) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1539 Hz (>= 1500) [142s]
+[06:21:14] it 152 beta   16 m_eq 0.934 g (design 0.417) mass 1.215 g | max vM  20.7 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1536 Hz (>= 1500) [144s]
+[06:23:37] it 153 beta   16 m_eq 0.935 g (design 0.418) mass 1.215 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1540 Hz (>= 1500) [142s]
+[06:23:37] converged (m_eq within 0.5 % over 30 iterations)
+[06:23:46] min-wall rule added 0.000 g (OK)
+[06:24:35] extract: {'triangles': 1025764, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 1050.4660569582832, 'mass_g': 1.2080359655020254, 'min_wall_added_g': 0.0, 'wall_p1_mm': 0.3010826225109112, 'wall_median_mm': 0.42785120295287227, 'holes': None}
+[06:24:35] verification: load every 1.00 deg across the sector (72 positions)
+[06:25:28] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[06:25:28] mesh: 20401 nodes, 64240 tets, 372735 dof [53s]; mass 1.196 g, m_eq 0.926 g (wheel only, no bearings)
+[06:27:25] stress: q_max 0.795 (press@65); next: press@64 0.79, press@49 0.79, press@63 0.79, press@48 0.79, press@8 0.79
+[06:27:25] running stiffness 1.88..3.96 um/N over the sector (spoke-passing ripple 76 %)
+[06:28:34] buckling press@65: lambda_1 = 3.35
+[06:29:42] buckling press@64: lambda_1 = 3.37
+[06:30:50] buckling press@49: lambda_1 = 3.46
+[06:31:19] natural frequencies (Hz): 598, 600, 968, 1198, 1201, 1705 (rotation 333 Hz)
+[06:31:19] done [404s]
+[06:32:11] mesh 20401 nodes, 64240 tets, 372735 dof [51s]
+[06:32:23] centrifugal at 19800 rpm: peak 2.21 MPa [64s]
+[06:35:29] 80 modes: 598 .. 18594 Hz [249s]
+[06:35:54] modal forces of the moving patch [275s]
+[06:37:18] static sweep (no spin): q_max 0.795 [359s]
+[06:38:38] 31735 candidate nodes (static q > 0.25 or most stressed by a mode) [439s]
+[06:43:30] speed sweep: 127 speeds (refined round 3 peaks) [731s]
+[06:43:30] rolling: worst q_max 1.129 at 19800 rpm (static 0.795); at 19800 rpm 1.129 [731s]
+[06:43:30] rolling dynamics: worst 0.852 x allowable up to 18000 rpm (at 18000 rpm); up to 19800 rpm 1.129 at 19800 rpm
+[06:43:30] calibration 2: full check 0.852 x allowable is outside [0.9, 0.99] -> stress target 20.63 -> 21.30 MPa; continuing the optimisation from its checkpoint
+[06:43:41] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 11s; stress target 21.3 MPa (vM)
+[06:43:41] resuming from iteration 154 (beta 16.0), optimiser state restored
+[06:48:56] it 154 beta   16 m_eq 0.934 g (design 0.417) mass 1.215 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  20.6 | grey 0.009 change 0.020 | f_spoke-mode 1538 Hz (>= 1500) [315s]
+[06:52:40] it 155 beta   16 m_eq 0.930 g (design 0.413) mass 1.208 g | max vM  21.7 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [223s]
+[06:56:17] it 156 beta   16 m_eq 0.930 g (design 0.413) mass 1.208 g | max vM  21.7 MPa (press@0, r 13.4 z 9.3) P-norm  21.5 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [217s]
+[06:59:59] it 157 beta   16 m_eq 0.933 g (design 0.416) mass 1.212 g | max vM  20.8 MPa (press@31, r 13.4 z 9.3) P-norm  21.1 | grey 0.009 change 0.020 | f_spoke-mode 1524 Hz (>= 1500) [222s]
+[07:03:40] it 158 beta   16 m_eq 0.928 g (design 0.411) mass 1.205 g | max vM  22.1 MPa (press@0, r 13.4 z 9.3) P-norm  21.7 | grey 0.009 change 0.020 | f_spoke-mode 1499 Hz (>= 1500) [222s]
+[07:07:22] it 159 beta   16 m_eq 0.934 g (design 0.417) mass 1.215 g | max vM  20.6 MPa (press@31, r 13.4 z 7.8) P-norm  21.0 | grey 0.009 change 0.020 | f_spoke-mode 1542 Hz (>= 1500) [222s]
+[07:11:03] it 160 beta   16 m_eq 0.928 g (design 0.411) mass 1.206 g | max vM  22.0 MPa (press@0, r 13.4 z 9.3) P-norm  21.7 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [221s]
+[07:14:42] it 161 beta   16 m_eq 0.934 g (design 0.417) mass 1.216 g | max vM  20.7 MPa (press@31, r 13.4 z 7.8) P-norm  21.0 | grey 0.009 change 0.020 | f_spoke-mode 1547 Hz (>= 1500) [218s]
+[07:18:19] it 162 beta   16 m_eq 0.928 g (design 0.411) mass 1.206 g | max vM  21.9 MPa (press@0, r 13.4 z 9.3) P-norm  21.6 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [218s]
+[07:21:57] it 163 beta   16 m_eq 0.934 g (design 0.417) mass 1.215 g | max vM  20.9 MPa (press@31, r 13.4 z 9.3) P-norm  21.1 | grey 0.009 change 0.020 | f_spoke-mode 1546 Hz (>= 1500) [217s]
+[07:25:33] it 164 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.5 MPa (press@0, r 13.4 z 9.3) P-norm  21.4 | grey 0.009 change 0.020 | f_spoke-mode 1503 Hz (>= 1500) [216s]
+[07:29:10] it 165 beta   16 m_eq 0.931 g (design 0.414) mass 1.209 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1518 Hz (>= 1500) [217s]
+[07:32:39] it 166 beta   16 m_eq 0.930 g (design 0.413) mass 1.209 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1510 Hz (>= 1500) [209s]
+[07:36:08] it 167 beta   16 m_eq 0.930 g (design 0.413) mass 1.209 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1506 Hz (>= 1500) [208s]
+[07:39:42] it 168 beta   16 m_eq 0.930 g (design 0.413) mass 1.209 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1508 Hz (>= 1500) [214s]
+[07:43:10] it 169 beta   16 m_eq 0.930 g (design 0.413) mass 1.209 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1506 Hz (>= 1500) [208s]
+[07:46:37] it 170 beta   16 m_eq 0.930 g (design 0.413) mass 1.208 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1503 Hz (>= 1500) [207s]
+[07:50:09] it 171 beta   16 m_eq 0.930 g (design 0.413) mass 1.208 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [211s]
+[07:53:41] it 172 beta   16 m_eq 0.930 g (design 0.413) mass 1.208 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [213s]
+[07:57:17] it 173 beta   16 m_eq 0.930 g (design 0.413) mass 1.208 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [216s]
+[08:00:51] it 174 beta   16 m_eq 0.930 g (design 0.413) mass 1.208 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [214s]
+[08:04:22] it 175 beta   16 m_eq 0.930 g (design 0.413) mass 1.208 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [211s]
+[08:07:54] it 176 beta   16 m_eq 0.930 g (design 0.413) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [212s]
+[08:11:33] it 177 beta   16 m_eq 0.930 g (design 0.413) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [219s]
+[08:15:07] it 178 beta   16 m_eq 0.930 g (design 0.413) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [213s]
+[08:18:42] it 179 beta   16 m_eq 0.930 g (design 0.413) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1502 Hz (>= 1500) [215s]
+[08:22:17] it 180 beta   16 m_eq 0.930 g (design 0.413) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1502 Hz (>= 1500) [215s]
+[08:25:54] it 181 beta   16 m_eq 0.930 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1503 Hz (>= 1500) [217s]
+[08:29:26] it 182 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1503 Hz (>= 1500) [212s]
+[08:32:59] it 183 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1503 Hz (>= 1500) [213s]
+[08:36:29] it 184 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1502 Hz (>= 1500) [210s]
+[08:39:58] it 185 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1502 Hz (>= 1500) [209s]
+[08:43:32] it 186 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [214s]
+[08:47:05] it 187 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1502 Hz (>= 1500) [213s]
+[08:50:45] it 188 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1500 Hz (>= 1500) [220s]
+[08:54:26] it 189 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [221s]
+[08:58:12] it 190 beta   16 m_eq 0.929 g (design 0.412) mass 1.207 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [225s]
+[09:01:51] it 191 beta   16 m_eq 0.929 g (design 0.412) mass 1.206 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [220s]
+[09:03:17] === r22_N5_resin_rim0.3_freq_rolling: SLA resin from the team's TDS: rho 1.15 g/cc, E 2100 MPa (ASTM D638; ISO 2500), UTS 52 MPa (ASTM; ISO 56) -> allowable 26 MPa (SF 2), nu 0.38 assumed (not in the TDS); 0.3 mm rim skin and min wall; radial press only, N5; rf 1.2 (r07 used 0.8 = 1.6 x grid and never converged); warm start from r11's converged spoked wheel (seeds/r11_final.npz): can the fixed optimiser re-size r11's layout (thin rim bands) by itself | optimiser fixes: eta_e 0.55 (stress on a design ~0.06 mm per side thinner than the built one in the bulk, ~0.02 mm in the rim band: half the old robust gap; eta_e 0.5 in r13/r14 let the optimiser build half-dense 'grey' spokes that vanish at extraction and detached the hub) and rf_rim_r 0.45 (radial filter in the rim band = 3 x h_rim, so rim bands are sized in 0.15 mm steps instead of >= ~1 mm) | rim_filter_depth 1.2 | calibrate [0.90, 0.99] on the WORSE of the static check and the rolling-dynamics check (20 N rolling, 0-18,000 rpm top speed, 2 % damping) | resonance rule: in-plane sector-repeating mode >= 1500 Hz (= 5 spokes x 18,000 rpm / 60; the optimiser grid reads this mode 12-20 % low, so ~1.12-1.2 margin in the real part) | warm start from r20 pass 1 | Linux-7.0.0-1020-azure-x86_64-with-glibc2.43, 4 cpus
+[09:03:27] grid: nr 36 nt 175 nz 37 -> 220500 elements, 699300 dof, 44100 variables, 14 load cases; setup 10s; stress target 21.3 MPa (vM)
+[09:03:27] resuming from iteration 191 (beta 16.0), optimiser state restored
+[09:07:27] it 191 beta   16 m_eq 0.929 g (design 0.412) mass 1.206 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [240s]
+[09:11:32] it 192 beta   16 m_eq 0.929 g (design 0.412) mass 1.206 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [244s]
+[09:15:33] it 193 beta   16 m_eq 0.928 g (design 0.411) mass 1.206 g | max vM  21.3 MPa (press@0, r 13.4 z 9.3) P-norm  21.3 | grey 0.009 change 0.020 | f_spoke-mode 1501 Hz (>= 1500) [241s]
+[09:15:33] converged (m_eq within 0.5 % over 30 iterations)
+[09:15:41] min-wall rule added 0.000 g (OK)
+[09:16:41] extract: {'triangles': 1022740, 'shells': 1, 'cavities': 0, 'loose_bodies': 0, 'watertight': True, 'volume_mm3': 1043.6758503150752, 'mass_g': 1.2002272278623365, 'min_wall_added_g': 0.0, 'wall_p1_mm': 0.30108259475082055, 'wall_median_mm': 0.42568111010748944, 'holes': None}
+[09:16:41] verification: load every 1.00 deg across the sector (72 positions)
+[09:17:51] material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+[09:17:52] mesh: 24360 nodes, 76745 tets, 444921 dof [71s]; mass 1.190 g, m_eq 0.922 g (wheel only, no bearings)
+[09:20:04] stress: q_max 0.889 (press@57); next: press@58 0.88, press@56 0.88, press@59 0.87, press@55 0.86, press@60 0.84
+[09:20:04] running stiffness 1.91..4.14 um/N over the sector (spoke-passing ripple 80 %)
+[09:21:34] buckling press@57: lambda_1 = 3.44
+[09:23:04] buckling press@58: lambda_1 = 3.43
+[09:24:33] buckling press@56: lambda_1 = 3.45
+[09:25:20] natural frequencies (Hz): 594, 597, 963, 1196, 1198, 1679 (rotation 333 Hz)
+[09:25:20] done [519s]
+[09:26:30] mesh 24360 nodes, 76745 tets, 444921 dof [70s]
+[09:26:44] centrifugal at 19800 rpm: peak 1.85 MPa [84s]
+[09:30:20] 80 modes: 594 .. 18576 Hz [300s]
+[09:31:07] modal forces of the moving patch [347s]
+[09:32:28] static sweep (no spin): q_max 0.889 [428s]
+[09:33:35] 33860 candidate nodes (static q > 0.25 or most stressed by a mode) [495s]
+[09:39:21] speed sweep: 127 speeds (refined round 3 peaks) [841s]
+[09:39:21] rolling: worst q_max 1.388 at 19800 rpm (static 0.889); at 19800 rpm 1.388 [841s]
+[09:39:22] rolling dynamics: worst 0.922 x allowable up to 18000 rpm (at 10950 rpm); up to 19800 rpm 1.388 at 19800 rpm
+[09:39:42] === r22_N5_resin_rim0.3_freq_rolling done

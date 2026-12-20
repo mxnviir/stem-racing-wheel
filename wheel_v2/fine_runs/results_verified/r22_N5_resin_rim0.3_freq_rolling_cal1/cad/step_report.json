@@ -1,0 +1,34 @@
+{
+ "plate_z": [
+  8.098858307563667,
+  9.101201013157725
+ ],
+ "hole_shapes_per_sector": 2,
+ "unrepresented_volume_frac": 0.011098709032552506,
+ "unrepresented_meq_g": 0.012281473995917723,
+ "fillet_mm": 0.3,
+ "od_stock_mm": 0.05,
+ "plate_rule": "median",
+ "as_printed_method": "profile grown by od_stock",
+ "as_machined": {
+  "valid_before_fillet": true,
+  "fillets_done": 22,
+  "fillets_failed": 0,
+  "valid": true,
+  "mass_g": 1.2010734086912285,
+  "Izz_gmm2": 183.48879579119952,
+  "m_eq_g": 0.9229354448528722,
+  "volume_mm3": 1044.411659731503,
+  "step": "../fine_runs/results_verified/r22_N5_resin_rim0.3_freq_rolling_cal1/cad/wheel_as_machined.step",
+  "write": "IFSelect_ReturnStatus.IFSelect_RetDone"
+ },
+ "as_printed": {
+  "valid": true,
+  "mass_g": 1.2883982513897883,
+  "Izz_gmm2": 200.91220207938213,
+  "m_eq_g": 1.010573925252161,
+  "volume_mm3": 1120.3463055563377,
+  "step": "../fine_runs/results_verified/r22_N5_resin_rim0.3_freq_rolling_cal1/cad/wheel_as_printed.step",
+  "write": "IFSelect_ReturnStatus.IFSelect_RetDone"
+ }
+}

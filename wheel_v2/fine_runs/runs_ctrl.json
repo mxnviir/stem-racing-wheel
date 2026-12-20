@@ -1,0 +1,216 @@
+{
+ "runs": [
+  {
+   "name": "c1a_N5_rear_r20_18k",
+   "note": "rear W=17.2 N=5 rpm=18000 freq>=1500.0 seed=seeds/r20_pass1.npz",
+   "setup": {
+    "W": 17.2,
+    "seats": [
+     [
+      6.1,
+      11.1
+     ]
+    ],
+    "N": 5,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.5,
+    "h_rim": 0.15,
+    "rf": 1.2,
+    "iters": 450,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 14,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.45,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 1500.0,
+    "conv_window": 45,
+    "conv_tol": 0.001
+   },
+   "t_min": 0.3,
+   "voxel": 0.1,
+   "verify_h": 0.6,
+   "verify_step_deg": 1.0,
+   "calibrate": [
+    0.9,
+    0.99
+   ],
+   "calibrate_loops": 4,
+   "calibrate_iters": 180,
+   "rolling": {
+    "rpm_max": 18000.0,
+    "zeta": 0.02,
+    "n_modes": 80,
+    "rpm_step": 250.0
+   },
+   "init_from": "seeds/r20_pass1.npz",
+   "beta0": 8.0
+  },
+  {
+   "name": "c1b_N5_rear_r20_20k",
+   "note": "rear W=17.2 N=5 rpm=20000 freq>=1800.0 seed=seeds/r20_pass1.npz",
+   "setup": {
+    "W": 17.2,
+    "seats": [
+     [
+      6.1,
+      11.1
+     ]
+    ],
+    "N": 5,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.5,
+    "h_rim": 0.15,
+    "rf": 1.2,
+    "iters": 450,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 14,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.45,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 1800.0,
+    "conv_window": 45,
+    "conv_tol": 0.001
+   },
+   "t_min": 0.3,
+   "voxel": 0.1,
+   "verify_h": 0.6,
+   "verify_step_deg": 1.0,
+   "calibrate": [
+    0.9,
+    0.99
+   ],
+   "calibrate_loops": 4,
+   "calibrate_iters": 180,
+   "rolling": {
+    "rpm_max": 20000.0,
+    "zeta": 0.02,
+    "n_modes": 80,
+    "rpm_step": 250.0
+   },
+   "init_from": "seeds/r20_pass1.npz",
+   "beta0": 8.0
+  },
+  {
+   "name": "c2a_N6_rear_pert",
+   "note": "rear W=17.2 N=6 rpm=20000 freq>=2160.0 seed=seeds/v2_rear_N6_pert_hi.npz",
+   "setup": {
+    "W": 17.2,
+    "seats": [
+     [
+      6.1,
+      11.1
+     ]
+    ],
+    "N": 6,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.5,
+    "h_rim": 0.15,
+    "rf": 1.2,
+    "iters": 450,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 12,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.45,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2160.0,
+    "conv_window": 45,
+    "conv_tol": 0.001
+   },
+   "t_min": 0.3,
+   "voxel": 0.1,
+   "verify_h": 0.6,
+   "verify_step_deg": 1.0,
+   "calibrate": [
+    0.9,
+    0.99
+   ],
+   "calibrate_loops": 4,
+   "calibrate_iters": 180,
+   "rolling": {
+    "rpm_max": 20000.0,
+    "zeta": 0.02,
+    "n_modes": 80,
+    "rpm_step": 250.0
+   },
+   "init_from": "seeds/v2_rear_N6_pert_hi.npz",
+   "beta0": 1.0
+  },
+  {
+   "name": "c2b_N6_front_pert",
+   "note": "front W=13.2 N=6 rpm=20000 freq>=2160.0 seed=seeds/v2_front_N6_pert_hi.npz",
+   "setup": {
+    "W": 13.2,
+    "seats": [
+     [
+      4.1,
+      9.1
+     ]
+    ],
+    "N": 6,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.5,
+    "h_rim": 0.15,
+    "rf": 1.2,
+    "iters": 450,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 12,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.45,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2160.0,
+    "conv_window": 45,
+    "conv_tol": 0.001
+   },
+   "t_min": 0.3,
+   "voxel": 0.1,
+   "verify_h": 0.6,
+   "verify_step_deg": 1.0,
+   "calibrate": [
+    0.9,
+    0.99
+   ],
+   "calibrate_loops": 4,
+   "calibrate_iters": 180,
+   "rolling": {
+    "rpm_max": 20000.0,
+    "zeta": 0.02,
+    "n_modes": 80,
+    "rpm_step": 250.0
+   },
+   "init_from": "seeds/v2_front_N6_pert_hi.npz",
+   "beta0": 1.0
+  }
+ ]
+}

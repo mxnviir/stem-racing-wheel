@@ -1,0 +1,365 @@
+{
+ "runs": [
+  {
+   "name": "p3_front_N7_r28",
+   "note": "front W=13.2 N=7 rpm=20000 freq>=2520.0 seed=seeds/s2_front_N7_r28.npz",
+   "setup": {
+    "W": 13.2,
+    "seats": [
+     [
+      4.1,
+      9.1
+     ]
+    ],
+    "N": 7,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.5,
+    "h_rim": 0.15,
+    "rf": 1.2,
+    "iters": 320,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 10,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.45,
+    "rim_filter_depth": 1.4,
+    "freq_min_hz": 2520.0,
+    "conv_window": 35,
+    "conv_tol": 0.0015
+   },
+   "t_min": 0.3,
+   "voxel": 0.1,
+   "verify_h": 0.6,
+   "verify_step_deg": 1.0,
+   "calibrate": [
+    0.9,
+    0.99
+   ],
+   "calibrate_loops": 3,
+   "calibrate_iters": 140,
+   "rolling": {
+    "rpm_max": 20000.0,
+    "zeta": 0.02,
+    "n_modes": 80,
+    "rpm_step": 250.0
+   },
+   "init_from": "seeds/s2_front_N7_r28.npz",
+   "beta0": 4.0,
+   "sigma_target": 21.0,
+   "ship_max_tris": 450000
+  },
+  {
+   "name": "c2b_N6_front_pert",
+   "note": "front W=13.2 N=6 rpm=20000 freq>=2160.0 seed=seeds/v2_front_N6_pert_hi.npz",
+   "setup": {
+    "W": 13.2,
+    "seats": [
+     [
+      4.1,
+      9.1
+     ]
+    ],
+    "N": 6,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.5,
+    "h_rim": 0.15,
+    "rf": 1.2,
+    "iters": 450,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 12,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.45,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2160.0,
+    "conv_window": 45,
+    "conv_tol": 0.001
+   },
+   "t_min": 0.3,
+   "voxel": 0.1,
+   "verify_h": 0.6,
+   "verify_step_deg": 1.0,
+   "calibrate": [
+    0.9,
+    0.99
+   ],
+   "calibrate_loops": 4,
+   "calibrate_iters": 180,
+   "rolling": {
+    "rpm_max": 20000.0,
+    "zeta": 0.02,
+    "n_modes": 80,
+    "rpm_step": 250.0
+   },
+   "init_from": "seeds/v2_front_N6_pert_hi.npz",
+   "beta0": 1.0
+  },
+  {
+   "name": "s2_front_N6_f23",
+   "note": "Phase2 coarse screen: front W=13.2 N=6 seed=f23 (20k resonance gate)",
+   "setup": {
+    "W": 13.2,
+    "seats": [
+     [
+      4.1,
+      9.1
+     ]
+    ],
+    "N": 6,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.8,
+    "h_rim": 0.25,
+    "rf": 1.2,
+    "iters": 160,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 12,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.5,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2160.0,
+    "conv_window": 25,
+    "conv_tol": 0.002
+   },
+   "t_min": 0.3,
+   "voxel": 0.12,
+   "verify_h": 0.75,
+   "verify_step_deg": 2.0,
+   "init_from": "seeds/v2_front_N6_f23.npz",
+   "beta0": 4.0,
+   "skip_verify": true
+  },
+  {
+   "name": "s2_front_N6_vbrace",
+   "note": "Phase2 coarse screen: front W=13.2 N=6 seed=vbrace (20k resonance gate)",
+   "setup": {
+    "W": 13.2,
+    "seats": [
+     [
+      4.1,
+      9.1
+     ]
+    ],
+    "N": 6,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.8,
+    "h_rim": 0.25,
+    "rf": 1.2,
+    "iters": 160,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 12,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.5,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2160.0,
+    "conv_window": 25,
+    "conv_tol": 0.002
+   },
+   "t_min": 0.3,
+   "voxel": 0.12,
+   "verify_h": 0.75,
+   "verify_step_deg": 2.0,
+   "init_from": "seeds/v2_front_N6_vbrace.npz",
+   "beta0": 2.0,
+   "skip_verify": true
+  },
+  {
+   "name": "s2_front_N6_tangent",
+   "note": "Phase2 coarse screen: front W=13.2 N=6 seed=tangent (20k resonance gate)",
+   "setup": {
+    "W": 13.2,
+    "seats": [
+     [
+      4.1,
+      9.1
+     ]
+    ],
+    "N": 6,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.8,
+    "h_rim": 0.25,
+    "rf": 1.2,
+    "iters": 160,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 12,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.5,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2160.0,
+    "conv_window": 25,
+    "conv_tol": 0.002
+   },
+   "t_min": 0.3,
+   "voxel": 0.12,
+   "verify_h": 0.75,
+   "verify_step_deg": 2.0,
+   "init_from": "seeds/v2_front_N6_tangent.npz",
+   "beta0": 2.0,
+   "skip_verify": true
+  },
+  {
+   "name": "s2_rear_N8_r28",
+   "note": "Phase2 coarse screen: rear W=17.2 N=8 seed=r28 (20k resonance gate)",
+   "setup": {
+    "W": 17.2,
+    "seats": [
+     [
+      6.1,
+      11.1
+     ]
+    ],
+    "N": 8,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.8,
+    "h_rim": 0.25,
+    "rf": 1.2,
+    "iters": 160,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 9,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.5,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2880.0,
+    "conv_window": 25,
+    "conv_tol": 0.002
+   },
+   "t_min": 0.3,
+   "voxel": 0.12,
+   "verify_h": 0.75,
+   "verify_step_deg": 2.0,
+   "init_from": "seeds/v2_rear_N8_r28.npz",
+   "beta0": 4.0,
+   "skip_verify": true
+  },
+  {
+   "name": "s2_rear_N8_vbrace",
+   "note": "Phase2 coarse screen: rear W=17.2 N=8 seed=vbrace (20k resonance gate)",
+   "setup": {
+    "W": 17.2,
+    "seats": [
+     [
+      6.1,
+      11.1
+     ]
+    ],
+    "N": 8,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.8,
+    "h_rim": 0.25,
+    "rf": 1.2,
+    "iters": 160,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 9,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.5,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2880.0,
+    "conv_window": 25,
+    "conv_tol": 0.002
+   },
+   "t_min": 0.3,
+   "voxel": 0.12,
+   "verify_h": 0.75,
+   "verify_step_deg": 2.0,
+   "init_from": "seeds/v2_rear_N8_vbrace.npz",
+   "beta0": 2.0,
+   "skip_verify": true
+  },
+  {
+   "name": "s2_rear_N8_nphi3",
+   "note": "Phase2 coarse screen: rear W=17.2 N=8 seed=nphi3 (20k resonance gate)",
+   "setup": {
+    "W": 17.2,
+    "seats": [
+     [
+      6.1,
+      11.1
+     ]
+    ],
+    "N": 8,
+    "t_rim": 0.3,
+    "rim_zone": 2.5,
+    "h": 0.8,
+    "h_rim": 0.25,
+    "rf": 1.2,
+    "iters": 160,
+    "lcs": [
+     "press"
+    ],
+    "n_phi": 9,
+    "E": 2100.0,
+    "nu": 0.38,
+    "rho": 1150.0,
+    "strength": 52.0,
+    "material": "SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638)",
+    "eta_e": 0.55,
+    "rf_rim_r": 0.5,
+    "rim_filter_depth": 1.2,
+    "freq_min_hz": 2880.0,
+    "conv_window": 25,
+    "conv_tol": 0.002
+   },
+   "t_min": 0.3,
+   "voxel": 0.12,
+   "verify_h": 0.75,
+   "verify_step_deg": 2.0,
+   "stage1_n_phi_iters": 25,
+   "stage1_n_phi": 3,
+   "beta0": 2.0,
+   "skip_verify": true
+  }
+ ]
+}

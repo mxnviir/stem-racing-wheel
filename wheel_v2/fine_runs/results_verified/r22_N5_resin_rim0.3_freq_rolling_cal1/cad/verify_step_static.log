@@ -1,0 +1,4 @@
+material: SLA resin (TDS: 1.15 g/cc, E 2100 MPa, UTS 52 MPa ASTM D638): E 2100 MPa, nu 0.38, rho 1150 kg/m3, UTS 52.0 MPa -> allowable 26.0 MPa
+mesh: 31383 nodes, 101010 tets, 575391 dof [23s]; mass 1.202 g, m_eq 0.924 g (wheel only, no bearings)
+stress: q_max 0.763 (press@54); next: press@60 0.76, press@59 0.76, press@63 0.76, press@58 0.76, press@52 0.76
+running stiffness 1.61..3.43 um/N over the sector (spoke-passing ripple 77 %)
